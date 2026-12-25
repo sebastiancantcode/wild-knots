@@ -1,0 +1,14 @@
+'WildKnot.cardinal_path_components_embeddings_circle_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Track.short_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.tube_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.outerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Clasp.branch_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Track.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Tube.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Chains.Lifting.OrdinaryStep.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Layers.layer_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Checked 10486 declarations in 317 project modules against the axiom allowlist.

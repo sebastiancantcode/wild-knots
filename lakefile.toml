@@ -1,0 +1,14 @@
+name = "wildKnot"
+version = "0.1.0"
+defaultTargets = ["Simple"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "e0c9948c9a026d0ec4127fb1b9869c43aac2c83c"
+
+[[lean_lib]]
+name = "WildKnot"
+
+[[lean_lib]]
+name = "Simple"

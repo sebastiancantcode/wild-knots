@@ -1,0 +1,100 @@
+Path components of the space of knots
+======================================
+
+Lean 4.37.0-rc1
+Tau Ceti  e0c9948c9a026d0ec4127fb1b9869c43aac2c83c
+Mathlib   9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52
+
+The target propositions as checked in Check.lean
+------------------------------------------------
+
+example : #(ZerothHomotopy
+    {f : C(Circle, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) //
+      IsEmbedding f}) = 𝔠 :=
+  WildKnot.cardinal_path_components_embeddings_circle_sphere
+
+example : ¬ PathConnectedSpace
+    {f : C(Circle, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) //
+      IsEmbedding f} :=
+  WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere
+
+Size comparison
+---------------
+
+| Result | Lines in reachable declarations | Lines in all imported project files |
+|---|---:|---:|
+| Original Euclidean nonisotopy | 26,792 | 51,655 |
+| Original sphere non-path-connectedness | 27,103 | 52,211 |
+| New sphere non-path-connectedness | 22,129 | 44,587 |
+| New sphere continuum theorem | 22,119 | 44,587 |
+| Original local rank equality | 16,817 | 48,439 |
+| New local isomorphism | 7,106 | 39,975 |
+
+The two local rows are subproofs. Their dependencies overlap the global rows. The non-path-connectedness corollary uses the continuum theorem and adds ten covered lines.
+
+The 311 project source files imported by the new theorem contain 4,956 lines in 30 `Simple` files and 39,631 in 281 `WildKnot` files. The former includes adaptations of previous code. The latter reuses 280 files unchanged, plus a shortened coordinate module. Of the 22,119 reachable lines, 3,347 are in `Simple` and 18,772 in `WildKnot`. The five supplementary files add 1,016 physical lines outside the main import tree. Counting all library module files in both distributions gives 45,603 here and 54,942 in the original sphere project, excluding root import lists and checking scripts.
+
+The declaration counts use the union of Lean source ranges reached in
+the kernel types and proof bodies of the indicated theorems. Both counts
+exclude external libraries. The zip file contains the measurement code
+and the six lists of reachable declarations.
+
+Final build using cached dependencies and unchanged modules
+-----------------------------------------------------------
+
+$ lake build
+✔ [10528/10540] Built Simple.Axis (2.0s)
+✔ [10530/10540] Built Simple.Controlled (2.2s)
+✔ [10532/10540] Built Simple.Invariant (1.2s)
+✔ [10534/10540] Built Simple.Separation (1.5s)
+✔ [10536/10540] Built Simple.Components (1.4s)
+✔ [10538/10540] Built Simple (1.4s)
+Build completed successfully (10540 jobs).
+
+$ lake env lean Check.lean
+theorem WildKnot.cardinal_path_components_embeddings_circle_sphere : #(ZerothHomotopy { f // IsEmbedding ⇑f }) = 𝔠 :=
+le_antisymm WildKnot.Simple.continuum_upper WildKnot.Simple.continuum_lower
+theorem WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere : ¬PathConnectedSpace { f // IsEmbedding ⇑f } :=
+fun h =>
+  have h₁ := le_one_iff_subsingleton.mpr inferInstance;
+  LT.lt.not_ge (LT.lt.trans one_lt_aleph0 aleph0_lt_continuum)
+    (Eq.mp (congrArg (fun _a => _a ≤ 1) WildKnot.cardinal_path_components_embeddings_circle_sphere) h₁)
+'WildKnot.cardinal_path_components_embeddings_circle_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Track.local_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.tube_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean Audit.lean
+'WildKnot.cardinal_path_components_embeddings_circle_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Track.short_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.tube_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.outerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Clasp.branch_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Track.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Tube.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Chains.Lifting.OrdinaryStep.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Layers.layer_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Checked 10486 declarations in 317 project modules against the axiom allowlist.
+
+Independent kernel check
+------------------------
+
+$ lake env leanexport Simple.Components -- WildKnot.cardinal_path_components_embeddings_circle_sphere WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere > components.jsonl
+$ sha256sum components.jsonl
+0dc0d2e2325670cad27db61ca6b47543e1fae264e5ef03d3831e17d8046bfdab  components.jsonl
+$ lake env nanoda_bin check.json
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 65125 declarations with no errors
