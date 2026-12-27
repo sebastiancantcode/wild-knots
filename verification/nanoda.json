@@ -1,5 +1,5 @@
 {
-  "export_file_path": "components.jsonl",
+  "export_file_path": ".lake/build/components.jsonl",
   "num_threads": 2,
   "stack_size_bytes": 67108864,
   "permitted_axioms": [

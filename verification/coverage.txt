@@ -1,0 +1,9 @@
+WildKnot.cardinal_path_components_embeddings_product_of_open: 322 modules, 6317 kernel constants, 4253 with source ranges, 4251 distinct ranges, 25445 unique lines
+Product.Components imports 360 project files containing 52974 lines.
+Reached 322 project modules covering 25445 lines.
+WildKnot 272 files, 39118 physical lines, 18274 covered lines.
+Simple 29 files, 4868 physical lines, 1110 covered lines.
+Product 59 files, 8988 physical lines, 6061 covered lines.
+WildKnot.cardinal_path_components_embeddings_circle_prod_sphere: 322 modules, 6340 kernel constants, 4262 with source ranges, 4260 distinct ranges, 25503 unique lines
+WildKnot.Rolfsen.cardinal_path_components_embeddings_circle_sphere: 323 modules, 6319 kernel constants, 4255 with source ranges, 4253 distinct ranges, 25471 unique lines
+Product.Components	WildKnot.cardinal_path_components_embeddings_product_of_open	76	82

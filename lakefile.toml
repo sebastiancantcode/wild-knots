@@ -1,6 +1,6 @@
 name = "wildKnot"
 version = "0.1.0"
-defaultTargets = ["Simple"]
+defaultTargets = ["Product", "Simple", "WildKnot"]
 
 [[require]]
 name = "TauCeti"
@@ -12,3 +12,6 @@ name = "WildKnot"
 
 [[lean_lib]]
 name = "Simple"
+
+[[lean_lib]]
+name = "Product"

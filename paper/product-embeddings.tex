@@ -1,0 +1,364 @@
+% Run pdflatex twice. The diagram is drawn in TikZ.
+%
+% Guide to the accompanying Lean project. All module paths are relative
+% to the project root. The two statements of the theorem are in
+% Product/Components.lean, namespace WildKnot.
+%   cardinal_path_components_embeddings_product_of_open
+%   cardinal_path_components_embeddings_circle_prod_sphere
+% The cases F = point and F = S^1 are in Product/Rolfsen.lean and Product/Torus.lean.
+%
+% Section 2   WildKnot/Coefficients, Completion, Contraction
+% Section 3   Product/Transfer, Integral/Motion, Continue, Local, Ambient
+% Section 4   Product/MEndpoint, MProduct, WildKnot/SingularSingle,
+%             CompactLineMotion, GraphExcision, Simple/WholeCylinder
+% Section 5   WildKnot/TubeLiftDiagram, Pattern, Fox, Cover, ClaspQuotient,
+%             Simple/Blocks, Product/MInitial, Multiplicity, MFusion, Examples
+%
+% The presentation uses ordinary topology to package several constructions.
+% Lean realizes an integral winding cocycle by averaging local primitives.
+% For the initial linking character it uses an explicit Berry phase.
+% In the diagram calculation we retain a single seam generator and
+% pair an explicit two-loop cycle with the affine cocycle. The full
+% calculation keeps three seam labels and works with the lifted relations.
+% The binary argument here orders a pair of words at a differing bit.
+% MFusion also tests complementary bits so either ordering works.
+%
+\documentclass[10pt,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.65in,textheight=9.65in,centering,
+            headheight=13pt,headsep=15pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathbb K}
+\newcommand{\sm}{\setminus}
+\newcommand{\HH}{\widehat H}
+\newcommand{\pr}{\operatorname{pr}_1}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Int}{int}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1em}
+\title[Embeddings in codimension two]{Embeddings of $S^1\times F$ in codimension two}
+\hypersetup{pdftitle={Embeddings of the product of a circle and F in codimension two},
+pdfsubject={Path components of spaces of topological embeddings}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $F$ be a nonempty, compact, path-connected, separable Hausdorff space. If $\R^3\times F$
+embeds as an open subset of $S^{k+3}$, then $\Emb(S^1\times F,S^{k+3})$ has continuum many path
+components. We distinguish products of wild knots with $F$ by completed twisted homology.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We give the space $\Emb(X,Y)$ of topological embeddings the compact-open topology.
+An isotopy is a path in this space, with no local flatness assumption.
+
+\begin{theorem}
+Let $k\ge0$ and let $F$ be a nonempty, compact, path-connected, separable Hausdorff
+space. If $\R^3\times F$ embeds as an open subset of $S^{k+3}$, then
+\[
+ \bigl|\pi_0\Emb(S^1\times F,S^{k+3})\bigr|=2^{\aleph_0}.
+\]
+In particular this holds for every closed connected topological $k$-manifold
+$F$ for which $D^3\times F$ embeds in $S^{k+3}$.
+\end{theorem}
+
+The second assertion follows by invariance of domain. For example,
+$\R^3\times S^1\cong\mathbb C\times\mathbb C^\times$ gives the torus in $S^4$.
+Taking $F$ to be a point answers a question of Rolfsen~\cite[p.~983, (2)]{Rolfsen} and Freedman~\cite[Problem~1.81(a)]{K3}.
+
+\begin{corollary}
+$\Emb(S^1,S^3)$ has $2^{\aleph_0}$ path components. In particular some knots are not isotopic to the unknot.
+\end{corollary}
+
+We nest solid tori of winding number one, using cyclic lifts of a single
+clasp as in the Bing sling~\cite{Bing,Melikhov}. Each layer of degree $r$ contributes to a twisted Betti number $b_r$. We can make $b_r$ large by
+repeating that layer, or keep it small by staying close to the preceding
+core. Iterating this choice gives a binary tree of knots.
+
+An isotopy can change the complement. We compare both ends with the
+complement of the track. Completion gives isomorphisms on short intervals,
+and changes of neighborhood introduce an error bounded independently of $r$.
+For products we prescribe the twist at one end only. At the other end our bound
+holds for every continuation of the twist, even one nontrivial on $F$.
+
+\section{Completed chains}
+
+Let $\T=\R/\Z$, $\K=\Q((h))$, $t=1+h$, $s=1-t^{-1}$, and let $\nu$ be the $h$-adic valuation.
+For $x,m:Y\to\T$ and an integer $r\ge1$ take the local system with loop
+transport $s^{r\deg x}t^{\deg m}$. Pull back $\R\to\T$ by $x$, with height
+$X$ and deck translation $\tau$ raising $X$ by one. Use one lift $\sigma$
+per singular simplex and identify $\tau\sigma=s^r\sigma$. Base coefficients
+at the first vertex. In the zeroth face multiply by $t^j$, where $j$ is the
+transported minus the chosen real lift of $m$ at the second vertex.
+Allow sums $\sum c_\sigma\sigma$ with only finitely many terms of weight
+$\nu(c_\sigma)+r\min_\sigma X$ below each real bound. The weight is independent
+of the lift. Denote the resulting homology by $\HH_*$, using quotient chains for pairs.
+
+Faces, subdivision and the subdivision homotopy do not decrease weight,
+so the small chain proof of Mayer--Vietoris applies. Prisms work for bounded
+change of lifted height. Adding a continuous real function to $m$, or a
+bounded one to $x$, gives isomorphic complexes. On compact
+polyhedra $\HH_*$ agrees with ordinary twisted homology by Mayer--Vietoris
+on small open stars with bounded lifts.
+
+Let $N=\T\times F$, $n=k+3$ and $K=f(N)$ for an embedding $f:N\to S^n$.
+Since $N$ retracts onto a circle, $K$ misses a pole. In this chart take a compact smooth neighborhood $U$ of $K$ and $x:U\to\T$ with $xf\simeq\pr$,
+using the neighborhood extension property of $\T$. For $m:S^n\sm K\to\T$ set
+$b_r(f,m)=\dim_\K\HH_1(U\sm K;x,m,r)$.
+
+\begin{lemma}\label{cut}
+Fix $P=1$ or $1-\tau$ and $0\le\delta<1/(3r)$. Suppose for every $a$ and every finite rational
+relative cycle $z$ upstairs in $X>a$ of degree at most two, $Pz$ bounds
+in $X>a-\delta$. Then $\HH_i=0$ for $0\le i\le2$.
+\end{lemma}
+\begin{proof}
+Write $\partial_0$ for the ordinary boundary upstairs. Starting with $L_{-1}=0$ choose fillings equivariantly
+\[
+ \partial_0 L_i\sigma=P(P^i\sigma-L_{i-1}\partial_0\sigma).
+\]
+The parenthesis is a cycle by induction. For $\delta<\epsilon<1/(3r)$ cut just below
+$\min_\sigma X-i\epsilon$, losing at most $(i+1)\epsilon$ in height. Setting
+$\tau=s^r$ gives a contraction $B_i=L_i/P(s^r)^{i+1}$ through degree two,
+losing at most $3r\epsilon$ in weight, so it extends to the completion.
+Restoring $m$ gives a boundary $\partial$ with $\partial-\partial_0$ gaining
+at least one since $t^j\equiv1\bmod h$. Thus $R=1-\partial B-B\partial$
+gains at least $1-3r\epsilon>0$. For a cycle $z$, $\sum_{n\ge0}BR^nz$ fills $z$.
+\end{proof}
+
+\section{Comparison along an isotopy}
+
+We use a motion of the closed track to obtain fillings in its complement.
+\begin{lemma}\label{move}
+Let $(U,A),(V,B)$ be open pairs in a Euclidean space $E$.
+Suppose a homotopy $G_\lambda:E\to E$ of uniformly bounded displacement
+starts at the identity and satisfies
+$G_\lambda^{-1}U\subset V$, $G_\lambda^{-1}A\subset B$.
+If $G_1^{-1}U\subset B$, inclusion induces zero on ordinary integral homology.
+\end{lemma}
+\begin{proof}
+Put $Q(V)=\{(w,y)\in E^2:w\ne0\text{ or }y\in V\}$. Excision and suspension
+give $H_{*+\dim E}(Q(V),Q(B))\cong H_*(V,B)$.
+Suspend a relative cycle using an oriented ball about zero of radius
+greater than the displacement bound, with ball coordinate $v$ first. Apply
+\[
+               (v,z)\longmapsto (z-G_\lambda(z-v),z-v).
+\]
+When the first coordinate vanishes, $z=G_\lambda(z-v)$, impossible on the
+side of the ball. This gives a homotopy of relative cycles ending in $Q(B)$.
+The initial shear $(v,z-v)$ deforms to $(v,z)$ by scaling the subtracted
+$v$, so the suspended inclusion induces zero.
+\end{proof}
+
+\begin{prop}\label{comparison}
+Along an isotopy from $f$ to $f'$ each $m$ with all $b_r(f,m)$ finite
+continues to some $m'$ at $f'$ with all ranks finite and
+$\sup_r |b_r(f,m)-b_r(f',m')|<\infty$.
+\end{prop}
+\begin{proof}
+First compare two choices of $(U,x)$.
+On a smaller common smooth neighborhood $D$ the difference of the angles
+lifts to $\R$. Extend its lift from $K$ and correct by a short logarithm.
+In cutting along $\partial D$, the exterior and boundary have finite
+triangulations. Mayer--Vietoris thus bounds the change independently of
+$r,m$ and preserves finiteness in both directions. Collars allow us to use $\Int U$ as well.
+
+By compactness subdivide into finitely many intervals with a common chart
+and $(U,x)$ on each. Rescale one to $[0,1]$ and extend $f_u$ constantly
+beyond the ends. For open $W$ containing the images put
+\[
+ Y_W=\{(u,z):-2<u<3,\ z\in W\sm f_u(N)\},\qquad A_W=Y_W\cap\{u<-1/2\}.
+\]
+For $W=\R^n$ use Lemma~\ref{move} with the motion
+$(u,z)\mapsto(v,H_{u,v}(z))$ where $v=u+4\lambda\min(1,\max(0,u+2))$.
+Prescribe $H_{u,v}(f_u(p))=f_v(p)$ and extend the displacement by Tietze,
+bounded and zero for $u=v$, using times clamped to $[0,1]$. This moves the
+closed track forward. Inverse images preserve the pair, and finally the
+inverse image of $Y_W$ lies in $A_W$. Hence $H_*(Y_W,A_W;\Z)=0$.
+
+Thus $H^1(Y_W;\Z)\to H^1(A_W;\Z)$ is an isomorphism. Since integral
+$H^1$ classifies maps to $\T$ on open manifolds, $m$ extends from $A_W$ over $Y_W$ up to homotopy. The final restriction lifts outside a large ball since
+$n\ge3$. Cut off this lift to obtain a map zero near the pole, allowing a
+different pole on the next interval.
+
+Fix $r$ and put $\eta=1/(32r)$. Subdivide further so the displacement
+can be supported in $W=\Int U$ and changes $x$ by less than $\eta/2$,
+by uniform continuity and bounded Tietze extension. On each piece restrict
+the same extended $m$, clamping time to that piece. Realize the cyclic cover
+of $Y_W$ by adjoining $y\in\R$ with $y\bmod1=x(z)$. Above $y>a$ thicken
+this equality to $d_\T(y\bmod1,x(z))<\eta/2$ and then to $<\eta$, relative
+to the initial collar. The same motion fixing $y$ satisfies Lemma~\ref{move}
+from the smaller pair to the larger. Project the resulting fillings back
+by nearest height, losing less than $\eta$. Lemma~\ref{cut} with $P=1$
+identifies completed $H_1$ with that of the collar, hence the initial slice.
+Reverse time for the other end. Only changes of $(U,x)$ in the first subdivision contribute to the error.
+\end{proof}
+
+\section{Products and thin tubes}
+
+In the given product chart put $V=\mathbb C^\times\times\R\cong\T\times\R^2$ with angle $\theta$.
+For a winding one knot $J$ in $V$ compute $b_r$ of $J\times\mathrm{id}_F$
+using $V\times F$ and $\theta$. To compare with $D$, clamp
+log radius and height to a square enclosing the projection of $D$. This
+preserves angle and the exterior, so exterior homology factors through
+a compact smooth ambient neighborhood of the clamped image minus $\Int D$.
+
+Put $Z=V\sm J$. A slice $Z\times\{c\}$ surjects on $\HH_1(Z\times F)$
+for any $m$ and gives an isomorphism for $m$ pulled back from $Z$, by
+projection. Indeed, work relative to the slice. Split edges into
+horizontal and vertical edges. Slide horizontal edges to the slice
+by squares along chosen paths in $F$ to $c$. This leaves vertical
+relative cycles over individual points of $Z$ without lowering height.
+Sweep each around a loop of winding one based there in $Z$. The prism
+bounds the cycle times $\lambda-1$ modulo the slice, with holonomy
+$\lambda$ constant along the fiber and $\nu(\lambda)=r$. Division costs
+no weight. Ascend above $J$ within a sector narrower than half a turn,
+turn once positively and retrace the ascent. This is possible since a
+closed one-dimensional set cannot separate an open $3$-cell. Thus the
+loss is at most $r/2$, as required for completed chains.
+
+For each smooth parametrized knot $C$ of winding one there is a constant
+$B(C)$ such that for each $r$, every sufficiently close $J$ satisfies
+$b_r\le B(C)$ for all $m$. By the slice argument it suffices to work in $V$.
+On a fixed tube about $C$ replace $\theta$ by the tube angle, a change with
+bounded lift. For $J$ sufficiently close its full lift in the open tube is
+a line $L(u)$ in $\R\times\R^2$ with $|X(L(u))-u|<\eta=1/(32r)$.
+
+Split $L$ into rays $L_-,L_+$ at the last $u_0$ with $X(L(u_0))=a$.
+In $H=\{X>a\}$ let $A$ be the exterior of a closed vertical cylinder
+enclosing $L$. We claim $H_*(H\sm L_+,A)=0$. On the cylinder truncated
+to $X\ge a$ extend the parameter $q$ of $L_+$ with value $u_0$ on the
+base and $|q-X|\le\eta$ by Tietze applied to $q-X$. Move this cylinder
+linearly to $L(q)$. Extend the bounded displacement to space with zero
+vertical component below the base. This fixes $L_+$, preserves cylinder
+and lower half-space and finally maps the truncated cylinder into
+$L_+$. Lemma~\ref{move} proves the claim.
+
+A cycle off $L$ above $a+2\eta$ is therefore homologous in $H\sm L_+$
+to one in $A$, which we may raise above $a+2\eta$. They agree also in
+$H\sm L_-$ since $L_-$ misses this higher half-space. Mayer--Vietoris for
+the two complements covering $H$ gives agreement in $H\sm L$.
+On $A$ the translation $\tau$ is homotopic to the identity. Lemma~\ref{cut}
+with $P=1-\tau$ and $\delta=2\eta$ gives vanishing in the punctured tube.
+Mayer--Vietoris now bounds the rank by a fixed collar and the exterior
+of a smaller tube, which compresses as above.
+
+\section{The construction}
+
+\noindent
+\begin{minipage}{.424\linewidth}
+\centering
+\begin{tikzpicture}[x=.063cm,y=.068cm,>=stealth,
+  strand/.style={black,line width=.82pt,line join=round,line cap=round},
+  track/.style={strand,->},every node/.style={font=\footnotesize}]
+ \foreach \x in {0,100} \draw[densely dashed] (\x,-24)--(\x,26);
+ \draw[strand] (100,20)--(70,20)--(70,10)--(40,10)--(40,-10)--(100,-10);
+ \draw[strand] (0,-10)--(30,-10)--(30,-20)--(100,-20);
+ \draw[strand] (0,-20)--(20,-20)--(20,0)--(60,0)--(60,20)--(0,20);
+ \foreach \x/\y in {20/-10,40/0,60/10} {
+  \draw[white,line width=3pt] (\x,\y-3)--(\x,\y+3);
+  \draw[strand] (\x,\y-3.5)--(\x,\y+3.5);
+ }
+ \foreach \x/\y in {7/-10,7/-20,24/0,46/0,71/-10,46/-20}
+   \draw[track] (\x,\y)--(\x+6,\y);
+ \foreach \x/\y in {33/20,87/20,53/10}
+   \draw[track] (\x,\y)--(\x-6,\y);
+ \draw[track] (20,-9)--(20,-3);
+ \draw[track] (40,-1)--(40,-7);
+ \draw[track] (60,1)--(60,7);
+ \draw[track] (70,18)--(70,12);
+ \draw[track] (30,-12)--(30,-18);
+ \foreach \x/\y/\k in {29/20/2,84/20/3,50/10/4,29/0/1,50/0/2,
+  9/-10/5,76/-10/4,10/-20/1,51/-20/0}
+    \node[above,inner sep=2.1pt] at (\x,\y) {$p_{\k}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.556\linewidth}
+Identify the dashed sides and round the corners to obtain a
+pattern $P$ in a solid torus. Read crossings of the walls below the
+strands with sign given by the ordered tangents of strand and path
+in the plane. A rightward seam crossing reads $b^{-1}$. At wall
+intersections impose $p_{i+1}=c_ip_ic_i^{-1}$ cyclically, with
+\[
+              (c_i)=(b,p_4^{-1},b^{-1},p_2^{-1},b,p_1).
+\]
+By general position the product in path order is then homotopy invariant.
+\end{minipage}\par\smallskip
+The affine maps $b(w)=s^{-1}w$ and $p_i(w)=t^{-1}w+D_i$ with
+$(D_i)=(1,s^{-1},t/s,t,0,0)$ satisfy these relations.
+The linear part $\chi$ sends the longitude above the diagram to $s$
+and a positive disk meridian to $t^{-1}$ (disk coordinates up the page and
+towards the reader). The translation part satisfies $D(uv)=D(u)+\chi(u)D(v)$,
+so respects the twisted chain relation $[uv]=[u]+\chi(u)[v]$. Two loops based above the diagram read $p_2$ and $b$.
+For the first cross the wall just beneath the rightward arc $p_2$ and
+return above. For the second cross the seam leftwards. The cycle
+$(s^{-1}-1)[p_2]-(t^{-1}-1)[b]$ pairs with $D$ to give $(s^{-1}-1)t/s\ne0$.
+The full lift $P_d$ under the longitudinal $d$-fold cover is connected
+since $P$ winds once. Transfer preserves the class since projection
+multiplies it by $d$. The longitudinal multiplier becomes $s^d$.
+
+Starting with the standard core of $V$, insert $P_d$ in nested zero-framed
+tubes with consistent disk orientations. Call the compact region between
+consecutive tubes a layer of degree $d$. If $P(u)=(u+g(u),z(u))$, then
+$P_d(u)=(u+g(du)/d,z(du))$. A fixed number of insertions can therefore move
+the parametrization arbitrarily little. Take $d$ large and the tubes so thin
+that each angular error is at most $(\|g\|_\infty+1)/d$. These errors
+add under composition. Use summable
+displacements, making the tail after step $i$ smaller than a third of
+the minimum separation of images of parameters at distance at least
+$2^{-i}$. The limit $J$ is embedded and has degree one in each tube.
+
+Take the linking class of $J$ in $H^1(\R^3\sm J;\Z)$, given by the
+Gauss map and normalized to be $-1$ on
+positive disk meridians. Cut off a circle representative $m$ near infinity,
+pull back across $F$ and extend by zero using compactness of $F$.
+The outer longitude and inner meridian generate the integral first homology
+of each layer, a two-component link exterior. On them $\theta$ has degrees
+$(1,0)$ and $m$ has degrees $(0,-1)$ by zero framing and winding one.
+Thus at $r=d$ the character is the lifted $\chi$. All cutting tori are acyclic
+by their meridional holonomy. Mayer--Vietoris injects the classes from any
+$j$ degree-$d$ layers into $\HH_1$, and the slice isomorphism preserves them.
+
+At round $i\ge1$ test one digit of an infinite binary word, testing
+each digit infinitely often. Choose $j>i+\max_C B(C)$ over the finitely
+many current cores. On branches reading $1$ insert $j$ layers of a common
+large degree $d$. On those reading $0$ use a still larger degree to keep
+the entire tail close enough to $C$ for its bound at $r=d$. Impose also
+the bound at $r=i$ on both sides for finiteness.
+
+Fix a digit at which two words differ. At each test of that digit
+the branch reading $1$ has $b_d\ge j$ for the prescribed $m$. The branch
+reading $0$ has $b_d\le B(C)<j-i$ for every $m'$. Proposition~\ref{comparison}
+precludes an isotopy. Evaluation on a countable dense set gives the reverse
+cardinal bound.\qed
+\begin{thebibliography}{99}
+\bibitem{K3}
+R.~{\.I}nan{\c c} Baykur, R.~C. Kirby, and D. Ruberman (eds.),
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf\#page=74}{\emph{K3: A new problem list in low-dimensional topology}},
+Math. Surveys Monogr., vol.~295, Amer. Math. Soc., Providence, RI, 2026.
+
+\bibitem{Bing}
+R.~H. Bing, \emph{A simple closed curve that pierces no disk},
+J. Math. Pures Appl. (9) \textbf{35} (1956), 337--343.
+
+\bibitem{Melikhov}
+S.~A. Melikhov, \href{https://arxiv.org/pdf/2406.09365v1}{\emph{Is every knot isotopic to the unknot?}},
+\texttt{arXiv:2406.09365v1} (2024).
+
+\bibitem{Rolfsen}
+D. Rolfsen, \href{https://doi.org/10.4153/CJM-1974-091-6}{\emph{Some counterexamples in link theory}},
+Canad. J. Math. \textbf{26} (1974), 978--984.
+
+\end{thebibliography}
+\end{document}

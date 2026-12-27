@@ -1,5 +1,5 @@
 """Measure source files imported by a Lean module or ranges reported by Reach.lean.
-Usage: python3 measure.py Simple.Components counts/track.tsv
+Usage: python3 scripts/measure.py Product.Components verification/counts/product.tsv
 Run from the root of the relevant project. No dependencies outside Python 3.
 """
 import re
@@ -16,7 +16,7 @@ def imports(root):
             return
         src = path(name).read_text(encoding='utf8')
         seen[name] = len(src.splitlines())
-        for mod in re.findall(r'^(?:public )?import ((?:WildKnot|Simple)\.\w+)', src, flags=re.M):
+        for mod in re.findall(r'^(?:public )?import ((?:WildKnot|Simple|Product)\.[\w.]+)', src, flags=re.M):
             visit(mod)
     visit(root)
     return seen
@@ -38,7 +38,7 @@ def compare(root,filename):
     print('Reached',len(mods),'project modules covering',len(lines),'lines.')
     assert mods.issubset(files), mods.difference(files)
     assert all(1 <= i <= files[m] for m,i in lines)
-    for lib in ['WildKnot.', 'Simple.']:
+    for lib in ['WildKnot.', 'Simple.', 'Product.']:
         ns = [m for m in files if m.startswith(lib)]
         if ns:
             print(lib[:-1],len(ns),'files,',sum(files[m] for m in ns),'physical lines,',

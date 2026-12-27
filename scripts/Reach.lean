@@ -2,7 +2,7 @@ import Lean
 
 /-!
 Count project constants reachable from one theorem by following dependencies
-in its kernel type and body. Use `lean --run Reach.lean MODULE THEOREM [--list]`.
+in its kernel type and body. Use `lean --run scripts/Reach.lean MODULE THEOREM [--list]`.
 The optional list prints TSV rows giving module, name, first and last line.
 -/
 
@@ -10,7 +10,7 @@ open Lean
 
 namespace Reach
 
-def project (m : Name) : Bool := (`WildKnot).isPrefixOf m || (`Simple).isPrefixOf m
+def project (m : Name) : Bool := (`WildKnot).isPrefixOf m || (`Simple).isPrefixOf m || (`Product).isPrefixOf m
 
 def declModule (env : Environment) (n : Name) : Option Name := do
   let i ← env.getModuleIdxFor? n
@@ -56,7 +56,7 @@ end Reach
 
 def main (args : List String) : IO Unit := do
   let moduleName :: thm :: options := args |
-    throw (IO.userError "usage: lean --run Reach.lean MODULE THEOREM [--list]")
+    throw (IO.userError "usage: lean --run scripts/Reach.lean MODULE THEOREM [--list]")
   initSearchPath (← findSysroot)
   let env ← importModules #[{module := moduleName.toName}] {} (loadExts := false) (level := .private)
   Reach.report env thm.toName (options.contains "--list")

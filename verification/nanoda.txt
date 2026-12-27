@@ -1,0 +1,12 @@
+Exporting WildKnot.cardinal_path_components_embeddings_product_of_open
+Exporting WildKnot.cardinal_path_components_embeddings_circle_prod_sphere
+Exporting WildKnot.Rolfsen.cardinal_path_components_embeddings_circle_sphere
+Exporting WildKnot.Rolfsen.not_pathConnectedSpace_embeddings_circle_sphere
+Exporting WildKnot.cardinal_path_components_embeddings_torus_four_sphere
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 66429 declarations with no errors

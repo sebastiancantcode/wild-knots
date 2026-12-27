@@ -1,0 +1,54 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+✔ [10665/10677] Built Product.Ambient (3.4s)
+✔ [10667/10677] Built Product.Examples (7.3s)
+✔ [10669/10677] Built Product.Components (9.3s)
+✔ [10671/10677] Built Product.Torus (7.8s)
+✔ [10673/10677] Built Product.Rolfsen (7.9s)
+✔ [10675/10677] Built Product (4.1s)
+Build completed successfully (10677 jobs).
+WildKnot.cardinal_path_components_embeddings_product_of_open {k : ℕ} {F : Type} [TopologicalSpace F] [T2Space F]
+  [CompactSpace F] [PathConnectedSpace F] [TopologicalSpace.SeparableSpace F]
+  {j : (ℂ × ℝ) × F → WildKnot.Poles.Sphere k} (hj : IsOpenEmbedding j) : #(ZerothHomotopy { f // IsEmbedding ⇑f }) = 𝔠
+WildKnot.cardinal_path_components_embeddings_circle_prod_sphere {k : ℕ} {F : Type} [TopologicalSpace F] [T2Space F]
+  [CompactSpace F] [ConnectedSpace F] [ChartedSpace (EuclideanSpace ℝ (Fin k)) F]
+  {j : ↑(Metric.closedBall 0 1) × F → ↑(Metric.sphere 0 1)} (hj : IsEmbedding j) :
+  #(ZerothHomotopy { f // IsEmbedding ⇑f }) = 𝔠
+WildKnot.Rolfsen.cardinal_path_components_embeddings_circle_sphere : #(ZerothHomotopy { f // IsEmbedding ⇑f }) = 𝔠
+WildKnot.Rolfsen.not_pathConnectedSpace_embeddings_circle_sphere : ¬PathConnectedSpace { f // IsEmbedding ⇑f }
+WildKnot.cardinal_path_components_embeddings_torus_four_sphere : #(ZerothHomotopy { f // IsEmbedding ⇑f }) = 𝔠
+'WildKnot.cardinal_path_components_embeddings_product_of_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.cardinal_path_components_embeddings_circle_prod_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Rolfsen.cardinal_path_components_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Rolfsen.not_pathConnectedSpace_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.cardinal_path_components_embeddings_torus_four_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.ProductTrack.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Integral.track_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.ProductTrack.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Ambient.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Multiplicity.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Examples.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.DiskChart.of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.cardinal_path_components_embeddings_circle_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WildKnot.Track.short_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.tube_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.outerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Clasp.branch_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Simple.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Track.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Slides.Tube.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Chains.Lifting.OrdinaryStep.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WildKnot.Layers.layer_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Checked 11806 declarations in 380 project modules against the axiom allowlist.

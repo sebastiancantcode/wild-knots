@@ -1,21 +1,40 @@
-# Path components of the space of knots
+# Embeddings of S¹ × F in codimension two
 
-Lean proves that the compact-open space of all topological embeddings of the circle in the unit three-sphere has exactly continuum many path components. No local flatness, smoothness or extension to an ambient isotopy is assumed.
+[Paper · 3 pages](paper/product-embeddings.pdf) · [LaTeX](paper/product-embeddings.tex) · [Main theorem](Product/Components.lean#L77) · [Rolfsen’s corollary](Product/Rolfsen.lean#L34) · [Verification](verification/README.md)
 
-The main theorem is in [Simple/Components.lean](Simple/Components.lean), in the namespace `WildKnot`.
+This repository contains a Lean 4 proof that certain spaces of **topological embeddings** have continuum many path components. We give $\operatorname{Emb}(X,Y)$ the compact-open topology. An isotopy is a path in this space. It may pass through wild embeddings, and it need not extend to an ambient isotopy.
 
-```lean
-theorem cardinal_path_components_embeddings_circle_sphere :
-    #(ZerothHomotopy
-      {f : C(Circle, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) //
-        Topology.IsEmbedding f}) = 𝔠
-```
+## Main theorem
 
-Here `ZerothHomotopy` is Mathlib's quotient by paths. The subtype has the topology induced by the compact-open topology on the space of continuous maps. The same file proves `WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere` as a corollary.
+Let $k\geq 0$ be an integer and let $F$ be a nonempty, compact, path-connected, separable Hausdorff space. If $\mathbb{R}^3\times F$ embeds as an open subset of $S^{k+3}$, then
 
-## Build and check
+$$
+\left|\pi_0\operatorname{Emb}(S^1\times F,S^{k+3})\right|=2^{\aleph_0}.
+$$
 
-Use the Lean version specified by `lean-toolchain` and keep the exact dependency revisions in `lake-manifest.json`. From the directory containing this file, run
+In particular, the conclusion holds for every **closed connected topological $k$-manifold** $F$ for which $D^3\times F$ embeds in $S^{k+3}$. Invariance of domain gives the required open embedding on the interior. No smoothness or orientability assumption is needed.
+
+### Corollary · Rolfsen’s question
+
+Taking $k=0$ and $F$ to be a point gives $2^{\aleph_0}$ path components of $\operatorname{Emb}(S^1,S^3)$. In particular, **some knots are not isotopic to the unknot**. This answers [Rolfsen’s question (2), p. 983](https://doi.org/10.4153/CJM-1974-091-6) and [Freedman’s Problem 1.81(a)](https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf#page=74).
+
+For another example, taking $F=S^1$ gives continuum many isotopy classes of [embedded tori in the four-sphere](Product/Torus.lean#L47). The open chart comes from $\mathbb{R}^3\times S^1\cong\mathbb{C}\times\mathbb{C}^{\times}$.
+
+## How the knots are distinguished
+
+![Three successive finite stages of a nested clasp construction, with an enlargement of the upper clasp at each stage](paper/finite-stages.png)
+
+*Three finite stages, with the upper clasp enlarged below. The degrees 6, 36 and 36 illustrate how a layer can be repeated. The proof chooses degrees inductively and distinguishes the limiting embeddings.*
+
+Start with a solid torus. At each step, replace its core by a cyclic lift of a winding-one pattern and take a thinner torus around the new core. A layer of degree $r$ contributes at least one class to a completed twisted homology group of rank $b_r$. Repeating the layer makes $b_r$ large. Staying sufficiently close to the preceding core keeps it bounded.
+
+An isotopy can change a knot complement. Comparing the two ends with the complement of the track shows that the ranks can change by only a bounded amount as $r$ varies. For products, the lower bound uses one chosen twist, while the upper bound holds for every twist that could reach the other end. A binary tree of choices then gives an unbounded discrepancy for each pair of distinct branches.
+
+The [proof guide](docs/proof.md) matches the paper to the Lean files. The argument leaves the isotopy class of the particular Bing sling open.
+
+## Check the proof
+
+Install [Elan](https://github.com/leanprover/elan#installation) and run the following in the repository root. The [toolchain](lean-toolchain) and [dependency revisions](lake-manifest.json) are pinned.
 
 ```sh
 lake build
@@ -23,66 +42,14 @@ lake env lean Check.lean
 lake env lean Audit.lean
 ```
 
-Lake needs the pinned dependencies on the first run. The source archive omits generated build files, external packages and the large JSONL proof export. The recorded checks are in [verification.txt](verification.txt). [Check.lean](Check.lean) states both targets directly in Mathlib terms. [Audit.lean](Audit.lean) checks every declaration in the imported project against the axiom allowlist, including generated and private declarations.
+[Check.lean](Check.lean) restates the results directly in Mathlib notation. [Audit.lean](Audit.lean) checks project declarations against the three permitted axioms `propext`, `Classical.choice` and `Quot.sound`. See the [verification records](verification/README.md) for dependency caches and a second check using Nanoda.
 
-For independent checking with `leanexport` and Nanoda installed, run
+To use the results in Lean, import `Product`. All names below are in the `WildKnot` namespace.
 
-```sh
-lake env leanexport Simple.Components -- \
-  WildKnot.cardinal_path_components_embeddings_circle_sphere \
-  WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere > components.jsonl
-lake env nanoda_bin check.json
-```
-
-## How the proof works
-
-1. **Compare the ends of an isotopy.** [Local](Simple/Local.lean) compares each endpoint with the complement of the same short track. In the lifted angular cover, [Spatial](Simple/Spatial.lean) extends a small displacement prescribed on the track. [Motion](Simple/Motion.lean) slides along the track while holding the knot parameter fixed. The extension need not be injective. [Transfer](Simple/Transfer.lean) uses suspension and a diagonal shear to fill ordinary relative cycles. [Retraction](Simple/Retraction.lean) puts the fillings back in the cover with controlled loss of height. [Compare](Simple/Compare.lean) passes to the completed twisted chains. The result is an isomorphism of first homology groups, which implies equality of ranks.
-2. **Change the angular coordinate.** [Axis](Simple/Axis.lean) and [Invariant](Simple/Invariant.lean) bound the effect of changing neighborhoods and angular coordinates uniformly in the exponent. They also prove that finiteness agrees on both sides of a coordinate change. This avoids a global finiteness theorem for arbitrary wild knots.
-3. **Remove the tail.** [WholeCylinder](Simple/WholeCylinder.lean) uses the ordinary cylinder filling for a cycle minus its positive translate. The deck difference is invertible after completion. [Vanishing](Simple/Vanishing.lean) deduces vanishing of the first homology in a sufficiently close tube. [OuterBound](Simple/OuterBound.lean) applies Mayer–Vietoris. The rank bound is chosen before the exponent, although the required closeness can depend on the exponent.
-4. **Separate a continuum of examples.** [Branch](Simple/Branch.lean) supplies independent classes from a block of repeated cyclic lifts of the clasp. [Controlled](Simple/Controlled.lean) chooses nested tubes with prescribed bounds for the remaining motion. At stage n the bound also guarantees finiteness at exponent n + 1. [Fusion](Simple/Fusion.lean) repeatedly tests each binary digit. For the finitely many current branches with digit one, choose long blocks. For those with digit zero, keep the tail close enough to the current core at all the finitely many test exponents. The discrepancies at a differing digit grow without bound. [Separation](Simple/Separation.lean) assembles this into pairwise nonisotopic embeddings indexed by binary sequences, all with finite ranks in the chosen axis.
-5. **Pass to the sphere.** [SpherePassage](WildKnot/SpherePassage.lean) shows that stereographic inclusion reflects isotopy using a moving pole. [Components](Simple/Components.lean) injects the binary sequences into the set of components. Evaluation on a countable dense subset gives the matching upper bound.
-
-## Relation to the three-page paper
-
-This formalizes the circle theorem by a variant of the simplified track argument. The geometric graph approximation and the finite-graph rank-continuity theorem from the original proof have been eliminated. Some source files and algebraic names still contain `Graph`. They supply previously developed tools for ordinary chains, deck transformations, labels, finite covers and exact sequences. For the track, the subspace used in the relative chain complex is an end slice. For the tube, the omitted subspace is empty.
-
-The paper uses relative Alexander duality. Lean proves the needed filling statement directly, in a five-dimensional thickening of the lifted track, and uses the earlier Laurent-series implementation of the twist. The paper calculates every layer's exact rank. Lean combines lower bounds from classes in the clasp blocks with the upper bounds near earlier cores. Thus it does not require the exact off-diagonal rank formula.
-
-The additional modules [Slides](Simple/Slides.lean), [LiftedChains](Simple/LiftedChains.lean), [Lifting](Simple/Lifting.lean), [SquareTwist](Simple/SquareTwist.lean) and [Eigenvalues](Simple/Eigenvalues.lean) check separate ingredients of the paper's presentation. These include the two slides, the lifting argument using the square of the formal variable and a dimension calculation given the characteristic polynomial. They are built and audited separately from the main theorem's dependency tree. The higher-dimensional product extension and the final backtracking remark are outside the formalized theorem. The examples here are limits of clasp blocks. There is no assertion about the ordinary Bing sling.
-
-## Size comparison
-
-| Result | Lines in reachable declarations | Lines in all imported project files |
-|---|---:|---:|
-| Original Euclidean nonisotopy | 26,792 | 51,655 |
-| Original sphere non-path-connectedness | 27,103 | 52,211 |
-| New sphere non-path-connectedness | 22,129 | 44,587 |
-| New sphere continuum theorem | 22,119 | 44,587 |
-| Original local rank equality | 16,817 | 48,439 |
-| New local isomorphism | 7,106 | 39,975 |
-
-The two local rows are subproofs. Their dependencies overlap the global rows. The non-path-connectedness corollary uses the continuum theorem and adds ten covered lines.
-
-The 311 project source files imported by the new theorem contain 4,956 lines in 30 `Simple` files and 39,631 in 281 `WildKnot` files. The former includes adaptations of previous code. The latter reuses 280 files unchanged, plus a shortened coordinate module. Of the 22,119 reachable lines, 3,347 are in `Simple` and 18,772 in `WildKnot`. The five supplementary files add 1,016 physical lines outside the main import tree. Counting all library module files in both distributions gives 45,603 here and 54,942 in the original sphere project, excluding root import lists and checking scripts.
-
-[Reach.lean](Reach.lean) follows constants in kernel types and proof bodies, including private declarations. It counts each project source line covered by at least one recorded declaration range once. This includes comments inside the ranges and omits imports and any generated declarations with no source location of their own. This is a source coverage measure. It does not estimate the effort of writing the proof. The physical count includes comments, blank lines and unused declarations in transitively imported project files. Both measures exclude Lean, Mathlib, Tau Ceti and other external dependencies.
-
-To reproduce the main counts, run
-
-```sh
-lake env lean --run Reach.lean Simple.Components WildKnot.cardinal_path_components_embeddings_circle_sphere --list > track.tsv
-python3 measure.py Simple.Components track.tsv
-lake env lean --run Reach.lean Simple.Components WildKnot.Simple.not_pathConnectedSpace_embeddings_circle_sphere
-lake env lean --run Reach.lean Simple.Local WildKnot.Track.local_equivalence
-```
-
-For the old proof, copy `Reach.lean` and `measure.py` into the original sphere project and run the following after its build.
-
-```sh
-lake env lean --run Reach.lean WildKnot.SphereStatement WildKnot.not_pathConnectedSpace_embeddings_circle_sphere --list > old.tsv
-python3 measure.py WildKnot.SphereStatement old.tsv
-lake env lean --run Reach.lean WildKnot.GraphChartContinuity WildKnot.Energy.local_ranks
-lake env lean --run Reach.lean WildKnot.Statement WildKnot.exists_nonisotopic_circle
-```
-
-The [counts](counts) directory contains the six declaration lists used for the comparison. Columns give module, constant, first line and last line. Zeroes mark constants without a recorded source range.
+| Result | Lean declaration |
+| --- | --- |
+| Main theorem | [`cardinal_path_components_embeddings_product_of_open`](Product/Components.lean#L77) |
+| Closed manifold case | [`cardinal_path_components_embeddings_circle_prod_sphere`](Product/Components.lean#L87) |
+| Rolfsen’s corollary | [`Rolfsen.cardinal_path_components_embeddings_circle_sphere`](Product/Rolfsen.lean#L34) |
+| Failure of path connectedness | [`Rolfsen.not_pathConnectedSpace_embeddings_circle_sphere`](Product/Rolfsen.lean#L49) |
+| Two-torus in the four-sphere | [`cardinal_path_components_embeddings_torus_four_sphere`](Product/Torus.lean#L47) |
