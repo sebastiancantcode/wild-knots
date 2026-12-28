@@ -2,21 +2,21 @@
 
 [Paper · 3 pages](paper/product-embeddings.pdf) · [LaTeX](paper/product-embeddings.tex) · [Main theorem](Product/Components.lean#L77) · [Rolfsen’s corollary](Product/Rolfsen.lean#L34) · [Verification](verification/README.md)
 
-This repository contains a Lean 4 proof that certain spaces of **topological embeddings** have continuum many path components. We give $\operatorname{Emb}(X,Y)$ the compact-open topology. An isotopy is a path in this space. It may pass through wild embeddings, and it need not extend to an ambient isotopy.
+This repository contains a Lean 4 proof that certain spaces of **topological embeddings** have continuum many path components. We give $\mathrm{Emb}(X,Y)$ the compact-open topology. An isotopy is a path in this space. It may pass through wild embeddings, and it need not extend to an ambient isotopy.
 
 ## Main theorem
 
 Let $k\geq 0$ be an integer and let $F$ be a nonempty, compact, path-connected, separable Hausdorff space. If $\mathbb{R}^3\times F$ embeds as an open subset of $S^{k+3}$, then
 
 $$
-\left|\pi_0\operatorname{Emb}(S^1\times F,S^{k+3})\right|=2^{\aleph_0}.
+\left|\pi_0 \mathrm{Emb}(S^1\times F,S^{k+3})\right|=2^{\aleph_0}.
 $$
 
 In particular, the conclusion holds for every **closed connected topological $k$-manifold** $F$ for which $D^3\times F$ embeds in $S^{k+3}$. Invariance of domain gives the required open embedding on the interior. No smoothness or orientability assumption is needed.
 
 ### Corollary · Rolfsen’s question
 
-Taking $k=0$ and $F$ to be a point gives $2^{\aleph_0}$ path components of $\operatorname{Emb}(S^1,S^3)$. In particular, **some knots are not isotopic to the unknot**. This answers [Rolfsen’s question (2), p. 983](https://doi.org/10.4153/CJM-1974-091-6) and [Freedman’s Problem 1.81(a)](https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf#page=74).
+Taking $k=0$ and $F$ to be a point gives $2^{\aleph_0}$ path components of $\mathrm{Emb}(S^1,S^3)$. In particular, **some knots are not isotopic to the unknot**. This answers [Rolfsen’s question (2), p. 983](https://doi.org/10.4153/CJM-1974-091-6) and [Freedman’s Problem 1.81(a)](https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf#page=74).
 
 For another example, taking $F=S^1$ gives continuum many isotopy classes of [embedded tori in the four-sphere](Product/Torus.lean#L47). The open chart comes from $\mathbb{R}^3\times S^1\cong\mathbb{C}\times\mathbb{C}^{\times}$.
 
