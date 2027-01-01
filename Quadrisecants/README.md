@@ -2,18 +2,39 @@
 
 The project covers both counting and the local topology of wild curves. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
+## A conditional theorem for wild curves
+
+[Wild.infinite_of_bands](Quadrisecants/WildCuts.lean) concludes that the set of marked collinear quadruples is infinite for an embedded one-manifold with a wild point in a three-dimensional real inner product space. A mark specifies four distinct points. Different marks may lie on the same line. This theorem imposes no alternating-order condition.
+
+**Six hypotheses remain.** Lean checks the implication. It does not yet prove the wild-knot conjecture unconditionally.
+
+| Input | Where it enters |
+| --- | --- |
+| [Face.DiskTheorem](Quadrisecants/RawDisk.lean) | Parametrize complementary domains of planar path images by disks with continuous boundary values. |
+| [Indicate.GridCriterion](Quadrisecants/IndicateGrid.lean) | Obtain local indicability for the group associated with a finite cubical region. |
+| [Wild.CannonCriterion](Quadrisecants/FlatIntervals.lean) | Infer local flatness at interior parameters from uniform control of local commutators. |
+| [TreeForIndicable](Quadrisecants/FiniteInterior.lean) | Use the crossed-map [splitting statement](Quadrisecants/CutImage.lean) for locally indicable groups. |
+| [LevelBands](Quadrisecants/SeparatorCut.lean) | Construct separating bands whose components meeting the arc have free, finitely generated groups after the arc is removed. |
+| [EndCollar.CompactificationCriterion](Quadrisecants/EndCollarComplete.lean) | Compactify the complement with one or two balls attached at endpoints and retain the specified boundary data. |
+
+### How the proof uses the hypotheses
+
+[Family.ParamArc.duality](Quadrisecants/ArcIntegral.lean) constructs integral arc duality in dimension three. Its proof uses a [Mayer–Vietoris sequence](Quadrisecants/MeshMV.lean) for dyadic approximations and a [polygonal description of abelianized loops](Quadrisecants/PolygonGroupHurewicz.lean). In particular, the abelianization of the whole arc complement is trivial. This alone does not imply triviality of the fundamental group.
+
+[Family.box_condition_of_grid](Quadrisecants/GridBox.lean) uses integral duality and finite models of the punctured overlap to obtain the box condition under the disk theorem and cubical criterion. [Wild.flat_of_grid](Quadrisecants/GridBox.lean) also uses Cannon’s criterion to get a flat point in every nondegenerate subinterval. At this stage the wild set might still be nonempty.
+
+[CutHeight](Quadrisecants/CutHeight.lean) places two zeros on flat subarcs. [SeparatorSelect](Quadrisecants/SeparatorSelect.lean) uses parallel transport to select one component of a band as a separating overlap. [OpenCutRange](Quadrisecants/OpenCutRange.lean) applies the tree hypothesis to obtain finite generation of an image group. [FiniteInterior](Quadrisecants/FiniteInterior.lean) and [FiniteSubarc](Quadrisecants/FiniteSubarc.lean) then put small local loop images inside finitely generated subgroups. This controls both endpoints of a smaller arc because they lie in the interior of the original one. The [collar argument](Quadrisecants/EndCollarComplete.lean) uses the compactification hypothesis to rule out residual wild points.
+
 ## Local boxes and flat points
 
-The main deduction in this snapshot is [Wild.flat_in_every_interval](Quadrisecants/FlatIntervals.lean). For an embedded compact arc without a marked quadrisecant in three dimensions, each nondegenerate parameter interval contains a point locally flat in the full arc, **assuming** the planar disk theorem, the box condition and the indicated implication of Cannon’s criterion. The conclusion gives density. There is still a separate problem at points of the residual wild set.
-
-[Family.box_condition](Quadrisecants/SurfaceCondition.lean) reduces the box condition to four inputs. They are integral Alexander duality in the form [ArcDuality](Quadrisecants/ArcDuality.lean), local indicability of the ambient group, freeness of the punctured frontier group and injectivity of the signed map on overlap cycles. The last hypothesis concerns the rebased van Kampen square of the actual complements.
+The following steps explain the earlier [flat interval theorem](Quadrisecants/FlatIntervals.lean) used in this proof.
 
 1. [ConeContact](Quadrisecants/ConeContact.lean) turns a remote arc with injective radial directions into an interior flat point. On a wholly wild interval this forces a singleton core. [ConeFaces](Quadrisecants/ConeFaces.lean) obtains three independent linear forms from a single strict height inequality. [LocalBox](Quadrisecants/LocalBox.lean) then constructs the boxes and a common inner ball at **every** point of a compact subarc strictly inside the viewing interval. This covers the endpoints of the smaller subarc. It requires the planar disk hypothesis. [PlaneContactBox](Quadrisecants/PlaneContactBox.lean) describes the compact contact set as an inverse limit of finite partitions.
 2. [ConePatchPaths](Quadrisecants/ConePatchPaths.lean) proves path connectedness of open connected three-dimensional regions after deleting compact subsets of an embedded arc. [BoxBoundaryProduct](Quadrisecants/BoxBoundaryProduct.lean) supplies an inward collar disjoint from the arc. [VanKampen](Quadrisecants/VanKampen.lean) proves the group pushout theorem for a two-set cover by interiors, with the stated path-connectedness assumptions. [VanKampenCollarApply](Quadrisecants/VanKampenCollarApply.lean) applies it in the small ball and the whole space.
 3. [LiftedSplit](Quadrisecants/LiftedSplit.lean) constructs the equivariant period lift from a group pushout, a free basis on the overlap and injectivity on overlap cycles. [LiftedPathsCharts](Quadrisecants/LiftedPathsCharts.lean) uses the two contractions to produce the sheets and chart comparisons. [ConeContractsPresentation](Quadrisecants/ConeContractsPresentation.lean) connects them with affine transfer.
 4. [BoxDuality](Quadrisecants/BoxDuality.lean) derives the rational tail tests and the integral unit-height loop from one integral input. [BoxContraction](Quadrisecants/BoxContraction.lean) gives the local condition for the round inner ball at every basepoint. [CannonUniform](Quadrisecants/CannonUniform.lean) passes from local to uniform control by a Lebesgue number argument.
 
-The formalization of the wild-knot conjecture remains incomplete. In addition to the stated hypotheses, the passage from dense flat points to full local flatness requires more work. The result about endpoints of the smaller subarc does not treat a genuine endpoint lacking an extension.
+The proof uses smaller subarcs with extensions at both ends. An isolated endpoint of an arc without an extension is outside the scope of this argument.
 
 ## From a secant box to the local abelianization criterion
 
