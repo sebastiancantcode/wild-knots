@@ -2138,3 +2138,439 @@ open Quadrisecants
 #print axioms Quadrisecants.Family.Patch.Faces.tailCut
 #print axioms Quadrisecants.Family.Patch.Faces.box_sub
 #print axioms Quadrisecants.Family.Patch.Faces.extends_period
+
+-- Convex secant boxes, van Kampen, kernel periods and the flat interval reduction
+
+#check Quadrisecants.Trace.fundamental_comp
+#check Quadrisecants.Trace.AbelianImage.pre
+#check Quadrisecants.Trace.AbelianImage.post
+#check Quadrisecants.Trace.abelian_of_kills
+#check Quadrisecants.Trace.AbelianIn.mono
+#check Quadrisecants.Trace.abelian_of_relative
+#check Quadrisecants.Family.ArcDuality.acyclic
+#check Quadrisecants.Family.ParamArc.frontier_connected
+#check Quadrisecants.Family.BoxBoundary.outside_connected
+#check Quadrisecants.Family.BoxBoundary.continuous_width
+#check Quadrisecants.Family.BoxBoundary.width_pos
+#check Quadrisecants.Family.BoxBoundary.continuous_project
+#check Quadrisecants.Family.BoxBoundary.open_outer
+#check Quadrisecants.Family.BoxBoundary.cover_outer
+#check Quadrisecants.Family.BoxBoundary.gauge_project
+#check Quadrisecants.Family.BoxBoundary.inward_free
+#check Quadrisecants.Family.BoxBoundary.inward_data
+#check Quadrisecants.Family.BoxBoundary.depth_data
+#check Quadrisecants.Family.BoxBoundary.overlap_connected
+#check Quadrisecants.Family.ParamArc.exterior_cover
+#check Quadrisecants.Family.LocalBox.inner_sub
+#check Quadrisecants.Family.LocalBox.inclusion
+#check Quadrisecants.Family.LocalBox.kills
+#check Quadrisecants.Family.LocalBox.abelian
+#check Quadrisecants.Family.ArcDuality.rational
+#check Quadrisecants.Family.LocalBox.abelian_of_duality
+#check Quadrisecants.Family.LocalBox.height
+#check Quadrisecants.Family.ParamArc.exterior_restrict
+#check Quadrisecants.Family.IntegralEvaluations.unit
+#check Quadrisecants.Family.LocalBox.whole_sub
+#check Quadrisecants.Family.LocalBox.restricts
+#check Quadrisecants.Projective.rational_multiple
+#check Quadrisecants.Projective.rationalization
+#check Quadrisecants.Wild.uncenter
+#check Quadrisecants.Wild.local_of_centered
+#check Quadrisecants.Wild.uniform_of_local
+#check Quadrisecants.Family.ParamArc.zero_mem
+#check Quadrisecants.Family.ParamArc.symmetric
+#check Quadrisecants.Family.ParamArc.window
+#check Quadrisecants.Family.ParamArc.wild_centered
+#check Quadrisecants.Family.ParamArc.parameter
+#check Quadrisecants.Family.ParamArc.interval_in_image
+#check Quadrisecants.Family.ParamArc.subarc_germ
+#check Quadrisecants.Family.ParamArc.flat_of_interval
+#check Quadrisecants.Family.ParamArc.flat_of_remote
+#check Quadrisecants.ConeContact.radial_graph
+#check Quadrisecants.ConeContact.sphere_chord
+#check Quadrisecants.ConeContact.flat_spherical
+#check Quadrisecants.ConeContact.flat_of_direction
+#check Quadrisecants.Family.Patch.contracting_cover
+#check Quadrisecants.LiftedPaths.loop_kernel
+#check Quadrisecants.LiftedPaths.KernelPeriods.lifted
+#check Quadrisecants.LiftedPaths.LiftedPeriods.lift_loop
+#check Quadrisecants.LiftedPaths.LiftedPeriods.comparisons
+#check Quadrisecants.Family.Patch.Moving.projective_of_open_kernel
+#check Quadrisecants.Family.Patch.Moving.images_of_open_kernel
+#check Quadrisecants.Family.Patch.Moving.projective_of_lift
+#check Quadrisecants.Family.Patch.Moving.projective_of_kernel
+#check Quadrisecants.Family.Patch.Moving.principal_of_lift
+#check Quadrisecants.Family.Patch.presentation_of_kernel
+#check Quadrisecants.Family.Patch.faces_compact
+#check Quadrisecants.Family.Patch.faces_of_height
+#check Quadrisecants.ConeFaces.perturb_apply
+#check Quadrisecants.ConeFaces.perturb_injective
+#check Quadrisecants.ConeFaces.heights
+#check Quadrisecants.Family.Window.point_core
+#check Quadrisecants.Family.Window.patch_positive
+#check Quadrisecants.Family.Window.patch_caps
+#check Quadrisecants.Trace.BasedFrame.open_cover
+#check Quadrisecants.Family.path_connected_sdiff
+#check Quadrisecants.Family.ParamArc.path_connected
+#check Quadrisecants.Family.Window.core_injective
+#check Quadrisecants.Family.Window.core_convex
+#check Quadrisecants.Family.Window.remote_of_nontrivial
+#check Quadrisecants.Family.sphere_missing
+#check Quadrisecants.Family.sphere_avoid
+#check Quadrisecants.Wild.germ_of_subarc
+#check Quadrisecants.Wild.uniform_of_wild_interval
+#check Quadrisecants.Wild.exists_flat
+#check Quadrisecants.Wild.flat_in_every_interval
+#check Quadrisecants.LiftedPaths.comp_path
+#check Quadrisecants.LiftedPaths.endpoint
+#check Quadrisecants.LiftedPaths.ext
+#check Quadrisecants.LiftedPaths.deck_path
+#check Quadrisecants.LiftedPaths.cast_path
+#check Quadrisecants.LiftedPaths.Routes.chart_cover
+#check Quadrisecants.LiftedPaths.Routes.leg_word
+#check Quadrisecants.LiftedPaths.Routes.chart_open
+#check Quadrisecants.LiftedPaths.Routes.leg_along
+#check Quadrisecants.LiftedPaths.Routes.coordinate
+#check Quadrisecants.LiftedPaths.Routes.sheet_linear
+#check Quadrisecants.LiftedPaths.Routes.sheet_target
+#check Quadrisecants.LiftedPaths.Routes.chart_linear
+#check Quadrisecants.LiftedPaths.Routes.chart_origin
+#check Quadrisecants.LiftedPaths.Routes.charts
+#check Quadrisecants.LiftedPaths.route_of_loops
+#check Quadrisecants.LiftedPaths.routes_of_contractions
+#check Quadrisecants.LiftedPaths.Routes.label_along
+#check Quadrisecants.LiftedPaths.Routes.label_point
+#check Quadrisecants.LiftedPaths.compat
+#check Quadrisecants.LiftedSplit.rho_one
+#check Quadrisecants.LiftedSplit.d_conj
+#check Quadrisecants.LiftedSplit.overlap
+#check Quadrisecants.LiftedSplit.kernel_periods
+#check Quadrisecants.LiftedSplit.of_pushout
+#check Quadrisecants.LiftedSplit.glue_crossed
+#check Quadrisecants.LiftedSplit.potential_single
+#check Quadrisecants.LiftedSplit.potential_diff
+#check Quadrisecants.LiftedSplit.potential_boundary
+#check Quadrisecants.LiftedSplit.boundary_outside
+#check Quadrisecants.LiftedSplit.exact_iff
+#check Quadrisecants.LiftedSplit.cycles_surjective
+#check Quadrisecants.LiftedSplit.lift_cycles
+#check Quadrisecants.LiftedSplit.Extension.ext
+#check Quadrisecants.LiftedSplit.free_lift
+#check Quadrisecants.LiftedSplit.signed_d
+#check Quadrisecants.LiftedSplit.boundary_signed
+#check Quadrisecants.LiftedSplit.injective
+#check Quadrisecants.LiftedSplit.kernel_preimage
+#check Quadrisecants.Family.ParamArc.local_box
+#check Quadrisecants.Family.local_boxes
+#check Quadrisecants.Family.ParamArc.avoid_ends
+#check Quadrisecants.Family.ParamArc.orient
+#check Quadrisecants.Family.ParamArc.sub_wild
+#check Quadrisecants.ConeContact.flat_of_plane
+#check Quadrisecants.Family.ParamArc.no_plane_interval
+#check Quadrisecants.Family.ParamArc.totallyDisconnected_planes
+#check Quadrisecants.Family.ParamArc.frontier_nonempty
+#check Quadrisecants.Family.LocalBox.contacts_image
+#check Quadrisecants.Family.LocalBox.frontier_nonempty
+#check Quadrisecants.Family.LocalBox.contacts_nonempty
+#check Quadrisecants.Family.LocalBox.contacts_compact
+#check Quadrisecants.Family.LocalBox.frontier_compact
+#check Quadrisecants.Family.LocalBox.continuous_contact
+#check Quadrisecants.Family.LocalBox.stage_nonempty
+#check Quadrisecants.Family.LocalBox.contacts_totallyDisconnected
+#check Quadrisecants.Family.LocalBox.frontier_totallyDisconnected
+#check Quadrisecants.Family.LocalBox.partitions_separate
+#check Quadrisecants.Family.LocalBox.partitions_small
+#check Quadrisecants.Family.LocalBox.ambient_limit
+#check Quadrisecants.Family.ParamArc.contacts
+#check Quadrisecants.Family.Patch.Faces.open_box
+#check Quadrisecants.Family.Patch.Faces.frontier_face
+#check Quadrisecants.Family.Patch.Faces.frontier_parameters
+#check Quadrisecants.Family.Patch.Faces.frontier_contacts
+#check Quadrisecants.Family.ContactSequence.exists_sequence
+#check Quadrisecants.Family.ContactSequence.continuous_bit
+#check Quadrisecants.Family.ContactSequence.proj_continuous
+#check Quadrisecants.Family.ContactSequence.proj_surjective
+#check Quadrisecants.Family.ContactSequence.finite
+#check Quadrisecants.Family.ContactSequence.fiber
+#check Quadrisecants.Family.ContactSequence.earlier
+#check Quadrisecants.Family.ContactSequence.resolves
+#check Quadrisecants.Family.ContactSequence.drop_proj
+#check Quadrisecants.Family.ContactSequence.onto
+#check Quadrisecants.Family.ContactSequence.continuous_code
+#check Quadrisecants.Family.ContactSequence.surjective_code
+#check Quadrisecants.Family.ContactSequence.separates
+#check Quadrisecants.Family.ContactSequence.injective_code
+#check Quadrisecants.Family.ContactSequence.small
+#check Quadrisecants.Family.SecantBox.zero_mem
+#check Quadrisecants.Family.SecantBox.sub_ball
+#check Quadrisecants.Family.SecantBox.inside
+#check Quadrisecants.Family.SecantBox.sub
+#check Quadrisecants.Family.SecantBox.ball_sub
+#check Quadrisecants.Family.ParamArc.box
+#check Quadrisecants.Family.LocalBox.kernel_periods
+#check Quadrisecants.Family.LocalBox.abelian_of_surface
+#check Quadrisecants.Family.box_condition
+#check Quadrisecants.VanKampen.existsUnique_extension
+#check Quadrisecants.VanKampen.isPushout_fundamentalGroup
+#check Quadrisecants.VanKampen.induced_hom
+#check Quadrisecants.VanKampen.CollarCover.cut_inclusion
+#check Quadrisecants.VanKampen.CollarCover.pushout
+#check Quadrisecants.Family.ArcDuality.acyclic_univ
+#check Quadrisecants.Family.LocalBox.local_pushout
+#check Quadrisecants.Family.LocalBox.whole_pushout
+#check Quadrisecants.Family.LocalBox.surface_surjective
+#check Quadrisecants.Family.LocalBox.finite_range
+#check Quadrisecants.VanKampen.map_conj
+#check Quadrisecants.Family.BoxBoundary.PushoutAt.rebase
+#check Quadrisecants.Family.BoxBoundary.intoBox_val
+#check Quadrisecants.Family.BoxBoundary.intoExterior_val
+#check Quadrisecants.Family.BoxBoundary.pushout
+#check Quadrisecants.Family.BoxBoundary.localSub
+#check Quadrisecants.Family.BoxBoundary.globalSub
+#check Quadrisecants.Family.ParamArc.pushout_complement
+#check Quadrisecants.Family.ParamArc.pushout_local
+#check Quadrisecants.Family.ParamArc.pushout_global
+#check Quadrisecants.VanKampen.CollarCover.pushout_slice
+#check Quadrisecants.VanKampen.CollarCover.overlap_fg
+#check Quadrisecants.VanKampen.Cut.pushout
+#check Quadrisecants.VanKampen.Cut.generates
+#check Quadrisecants.VanKampen.Cut.test
+#check Quadrisecants.Family.Patch.Moving.finite_range_of_covers
+#check Quadrisecants.VanKampen.LocalRule.value_eq
+#check Quadrisecants.VanKampen.LocalRule.value_small
+#check Quadrisecants.VanKampen.LocalRule.value_const
+#check Quadrisecants.VanKampen.LocalRule.value_homotopic
+#check Quadrisecants.VanKampen.LocalRule.value_trans
+#check Quadrisecants.VanKampen.LocalRule.desc_mk
+#check Quadrisecants.VanKampen.Matches.exact
+#check Quadrisecants.VanKampen.LocalRule.restrict
+#check Quadrisecants.VanKampen.LocalRule.restrict_right
+#check Quadrisecants.VanKampen.exists_matches
+#check Quadrisecants.VanKampen.extension_unique
+#check Quadrisecants.VanKampen.Primitive.comp
+#check Quadrisecants.VanKampen.ExactOn.change
+#check Quadrisecants.VanKampen.Primitive.increment
+#check Quadrisecants.VanKampen.primitive_of_cover
+#check Quadrisecants.VanKampen.exists_roads
+#check Quadrisecants.VanKampen.Roads.word_trans
+#check Quadrisecants.VanKampen.Roads.read_path
+#check Quadrisecants.VanKampen.Roads.read_loop
+#check Quadrisecants.VanKampen.Roads.read_map
+#check Quadrisecants.VanKampen.Roads.exact
+
+#print axioms Quadrisecants.Trace.fundamental_comp
+#print axioms Quadrisecants.Trace.AbelianImage.pre
+#print axioms Quadrisecants.Trace.AbelianImage.post
+#print axioms Quadrisecants.Trace.abelian_of_kills
+#print axioms Quadrisecants.Trace.AbelianIn.mono
+#print axioms Quadrisecants.Trace.abelian_of_relative
+#print axioms Quadrisecants.Family.ArcDuality.acyclic
+#print axioms Quadrisecants.Family.ParamArc.frontier_connected
+#print axioms Quadrisecants.Family.BoxBoundary.outside_connected
+#print axioms Quadrisecants.Family.BoxBoundary.continuous_width
+#print axioms Quadrisecants.Family.BoxBoundary.width_pos
+#print axioms Quadrisecants.Family.BoxBoundary.continuous_project
+#print axioms Quadrisecants.Family.BoxBoundary.open_outer
+#print axioms Quadrisecants.Family.BoxBoundary.cover_outer
+#print axioms Quadrisecants.Family.BoxBoundary.gauge_project
+#print axioms Quadrisecants.Family.BoxBoundary.inward_free
+#print axioms Quadrisecants.Family.BoxBoundary.inward_data
+#print axioms Quadrisecants.Family.BoxBoundary.depth_data
+#print axioms Quadrisecants.Family.BoxBoundary.overlap_connected
+#print axioms Quadrisecants.Family.ParamArc.exterior_cover
+#print axioms Quadrisecants.Family.LocalBox.inner_sub
+#print axioms Quadrisecants.Family.LocalBox.inclusion
+#print axioms Quadrisecants.Family.LocalBox.kills
+#print axioms Quadrisecants.Family.LocalBox.abelian
+#print axioms Quadrisecants.Family.ArcDuality.rational
+#print axioms Quadrisecants.Family.LocalBox.abelian_of_duality
+#print axioms Quadrisecants.Family.LocalBox.height
+#print axioms Quadrisecants.Family.ParamArc.exterior_restrict
+#print axioms Quadrisecants.Family.IntegralEvaluations.unit
+#print axioms Quadrisecants.Family.LocalBox.whole_sub
+#print axioms Quadrisecants.Family.LocalBox.restricts
+#print axioms Quadrisecants.Projective.rational_multiple
+#print axioms Quadrisecants.Projective.rationalization
+#print axioms Quadrisecants.Wild.uncenter
+#print axioms Quadrisecants.Wild.local_of_centered
+#print axioms Quadrisecants.Wild.uniform_of_local
+#print axioms Quadrisecants.Family.ParamArc.zero_mem
+#print axioms Quadrisecants.Family.ParamArc.symmetric
+#print axioms Quadrisecants.Family.ParamArc.window
+#print axioms Quadrisecants.Family.ParamArc.wild_centered
+#print axioms Quadrisecants.Family.ParamArc.parameter
+#print axioms Quadrisecants.Family.ParamArc.interval_in_image
+#print axioms Quadrisecants.Family.ParamArc.subarc_germ
+#print axioms Quadrisecants.Family.ParamArc.flat_of_interval
+#print axioms Quadrisecants.Family.ParamArc.flat_of_remote
+#print axioms Quadrisecants.ConeContact.radial_graph
+#print axioms Quadrisecants.ConeContact.sphere_chord
+#print axioms Quadrisecants.ConeContact.flat_spherical
+#print axioms Quadrisecants.ConeContact.flat_of_direction
+#print axioms Quadrisecants.Family.Patch.contracting_cover
+#print axioms Quadrisecants.LiftedPaths.loop_kernel
+#print axioms Quadrisecants.LiftedPaths.KernelPeriods.lifted
+#print axioms Quadrisecants.LiftedPaths.LiftedPeriods.lift_loop
+#print axioms Quadrisecants.LiftedPaths.LiftedPeriods.comparisons
+#print axioms Quadrisecants.Family.Patch.Moving.projective_of_open_kernel
+#print axioms Quadrisecants.Family.Patch.Moving.images_of_open_kernel
+#print axioms Quadrisecants.Family.Patch.Moving.projective_of_lift
+#print axioms Quadrisecants.Family.Patch.Moving.projective_of_kernel
+#print axioms Quadrisecants.Family.Patch.Moving.principal_of_lift
+#print axioms Quadrisecants.Family.Patch.presentation_of_kernel
+#print axioms Quadrisecants.Family.Patch.faces_compact
+#print axioms Quadrisecants.Family.Patch.faces_of_height
+#print axioms Quadrisecants.ConeFaces.perturb_apply
+#print axioms Quadrisecants.ConeFaces.perturb_injective
+#print axioms Quadrisecants.ConeFaces.heights
+#print axioms Quadrisecants.Family.Window.point_core
+#print axioms Quadrisecants.Family.Window.patch_positive
+#print axioms Quadrisecants.Family.Window.patch_caps
+#print axioms Quadrisecants.Trace.BasedFrame.open_cover
+#print axioms Quadrisecants.Family.path_connected_sdiff
+#print axioms Quadrisecants.Family.ParamArc.path_connected
+#print axioms Quadrisecants.Family.Window.core_injective
+#print axioms Quadrisecants.Family.Window.core_convex
+#print axioms Quadrisecants.Family.Window.remote_of_nontrivial
+#print axioms Quadrisecants.Family.sphere_missing
+#print axioms Quadrisecants.Family.sphere_avoid
+#print axioms Quadrisecants.Wild.germ_of_subarc
+#print axioms Quadrisecants.Wild.uniform_of_wild_interval
+#print axioms Quadrisecants.Wild.exists_flat
+#print axioms Quadrisecants.Wild.flat_in_every_interval
+#print axioms Quadrisecants.LiftedPaths.comp_path
+#print axioms Quadrisecants.LiftedPaths.endpoint
+#print axioms Quadrisecants.LiftedPaths.ext
+#print axioms Quadrisecants.LiftedPaths.deck_path
+#print axioms Quadrisecants.LiftedPaths.cast_path
+#print axioms Quadrisecants.LiftedPaths.Routes.chart_cover
+#print axioms Quadrisecants.LiftedPaths.Routes.leg_word
+#print axioms Quadrisecants.LiftedPaths.Routes.chart_open
+#print axioms Quadrisecants.LiftedPaths.Routes.leg_along
+#print axioms Quadrisecants.LiftedPaths.Routes.coordinate
+#print axioms Quadrisecants.LiftedPaths.Routes.sheet_linear
+#print axioms Quadrisecants.LiftedPaths.Routes.sheet_target
+#print axioms Quadrisecants.LiftedPaths.Routes.chart_linear
+#print axioms Quadrisecants.LiftedPaths.Routes.chart_origin
+#print axioms Quadrisecants.LiftedPaths.Routes.charts
+#print axioms Quadrisecants.LiftedPaths.route_of_loops
+#print axioms Quadrisecants.LiftedPaths.routes_of_contractions
+#print axioms Quadrisecants.LiftedPaths.Routes.label_along
+#print axioms Quadrisecants.LiftedPaths.Routes.label_point
+#print axioms Quadrisecants.LiftedPaths.compat
+#print axioms Quadrisecants.LiftedSplit.rho_one
+#print axioms Quadrisecants.LiftedSplit.d_conj
+#print axioms Quadrisecants.LiftedSplit.overlap
+#print axioms Quadrisecants.LiftedSplit.kernel_periods
+#print axioms Quadrisecants.LiftedSplit.of_pushout
+#print axioms Quadrisecants.LiftedSplit.glue_crossed
+#print axioms Quadrisecants.LiftedSplit.potential_single
+#print axioms Quadrisecants.LiftedSplit.potential_diff
+#print axioms Quadrisecants.LiftedSplit.potential_boundary
+#print axioms Quadrisecants.LiftedSplit.boundary_outside
+#print axioms Quadrisecants.LiftedSplit.exact_iff
+#print axioms Quadrisecants.LiftedSplit.cycles_surjective
+#print axioms Quadrisecants.LiftedSplit.lift_cycles
+#print axioms Quadrisecants.LiftedSplit.Extension.ext
+#print axioms Quadrisecants.LiftedSplit.free_lift
+#print axioms Quadrisecants.LiftedSplit.signed_d
+#print axioms Quadrisecants.LiftedSplit.boundary_signed
+#print axioms Quadrisecants.LiftedSplit.injective
+#print axioms Quadrisecants.LiftedSplit.kernel_preimage
+#print axioms Quadrisecants.Family.ParamArc.local_box
+#print axioms Quadrisecants.Family.local_boxes
+#print axioms Quadrisecants.Family.ParamArc.avoid_ends
+#print axioms Quadrisecants.Family.ParamArc.orient
+#print axioms Quadrisecants.Family.ParamArc.sub_wild
+#print axioms Quadrisecants.ConeContact.flat_of_plane
+#print axioms Quadrisecants.Family.ParamArc.no_plane_interval
+#print axioms Quadrisecants.Family.ParamArc.totallyDisconnected_planes
+#print axioms Quadrisecants.Family.ParamArc.frontier_nonempty
+#print axioms Quadrisecants.Family.LocalBox.contacts_image
+#print axioms Quadrisecants.Family.LocalBox.frontier_nonempty
+#print axioms Quadrisecants.Family.LocalBox.contacts_nonempty
+#print axioms Quadrisecants.Family.LocalBox.contacts_compact
+#print axioms Quadrisecants.Family.LocalBox.frontier_compact
+#print axioms Quadrisecants.Family.LocalBox.continuous_contact
+#print axioms Quadrisecants.Family.LocalBox.stage_nonempty
+#print axioms Quadrisecants.Family.LocalBox.contacts_totallyDisconnected
+#print axioms Quadrisecants.Family.LocalBox.frontier_totallyDisconnected
+#print axioms Quadrisecants.Family.LocalBox.partitions_separate
+#print axioms Quadrisecants.Family.LocalBox.partitions_small
+#print axioms Quadrisecants.Family.LocalBox.ambient_limit
+#print axioms Quadrisecants.Family.ParamArc.contacts
+#print axioms Quadrisecants.Family.Patch.Faces.open_box
+#print axioms Quadrisecants.Family.Patch.Faces.frontier_face
+#print axioms Quadrisecants.Family.Patch.Faces.frontier_parameters
+#print axioms Quadrisecants.Family.Patch.Faces.frontier_contacts
+#print axioms Quadrisecants.Family.ContactSequence.exists_sequence
+#print axioms Quadrisecants.Family.ContactSequence.continuous_bit
+#print axioms Quadrisecants.Family.ContactSequence.proj_continuous
+#print axioms Quadrisecants.Family.ContactSequence.proj_surjective
+#print axioms Quadrisecants.Family.ContactSequence.finite
+#print axioms Quadrisecants.Family.ContactSequence.fiber
+#print axioms Quadrisecants.Family.ContactSequence.earlier
+#print axioms Quadrisecants.Family.ContactSequence.resolves
+#print axioms Quadrisecants.Family.ContactSequence.drop_proj
+#print axioms Quadrisecants.Family.ContactSequence.onto
+#print axioms Quadrisecants.Family.ContactSequence.continuous_code
+#print axioms Quadrisecants.Family.ContactSequence.surjective_code
+#print axioms Quadrisecants.Family.ContactSequence.separates
+#print axioms Quadrisecants.Family.ContactSequence.injective_code
+#print axioms Quadrisecants.Family.ContactSequence.small
+#print axioms Quadrisecants.Family.SecantBox.zero_mem
+#print axioms Quadrisecants.Family.SecantBox.sub_ball
+#print axioms Quadrisecants.Family.SecantBox.inside
+#print axioms Quadrisecants.Family.SecantBox.sub
+#print axioms Quadrisecants.Family.SecantBox.ball_sub
+#print axioms Quadrisecants.Family.ParamArc.box
+#print axioms Quadrisecants.Family.LocalBox.kernel_periods
+#print axioms Quadrisecants.Family.LocalBox.abelian_of_surface
+#print axioms Quadrisecants.Family.box_condition
+#print axioms Quadrisecants.VanKampen.existsUnique_extension
+#print axioms Quadrisecants.VanKampen.isPushout_fundamentalGroup
+#print axioms Quadrisecants.VanKampen.induced_hom
+#print axioms Quadrisecants.VanKampen.CollarCover.cut_inclusion
+#print axioms Quadrisecants.VanKampen.CollarCover.pushout
+#print axioms Quadrisecants.Family.ArcDuality.acyclic_univ
+#print axioms Quadrisecants.Family.LocalBox.local_pushout
+#print axioms Quadrisecants.Family.LocalBox.whole_pushout
+#print axioms Quadrisecants.Family.LocalBox.surface_surjective
+#print axioms Quadrisecants.Family.LocalBox.finite_range
+#print axioms Quadrisecants.VanKampen.map_conj
+#print axioms Quadrisecants.Family.BoxBoundary.PushoutAt.rebase
+#print axioms Quadrisecants.Family.BoxBoundary.intoBox_val
+#print axioms Quadrisecants.Family.BoxBoundary.intoExterior_val
+#print axioms Quadrisecants.Family.BoxBoundary.pushout
+#print axioms Quadrisecants.Family.BoxBoundary.localSub
+#print axioms Quadrisecants.Family.BoxBoundary.globalSub
+#print axioms Quadrisecants.Family.ParamArc.pushout_complement
+#print axioms Quadrisecants.Family.ParamArc.pushout_local
+#print axioms Quadrisecants.Family.ParamArc.pushout_global
+#print axioms Quadrisecants.VanKampen.CollarCover.pushout_slice
+#print axioms Quadrisecants.VanKampen.CollarCover.overlap_fg
+#print axioms Quadrisecants.VanKampen.Cut.pushout
+#print axioms Quadrisecants.VanKampen.Cut.generates
+#print axioms Quadrisecants.VanKampen.Cut.test
+#print axioms Quadrisecants.Family.Patch.Moving.finite_range_of_covers
+#print axioms Quadrisecants.VanKampen.LocalRule.value_eq
+#print axioms Quadrisecants.VanKampen.LocalRule.value_small
+#print axioms Quadrisecants.VanKampen.LocalRule.value_const
+#print axioms Quadrisecants.VanKampen.LocalRule.value_homotopic
+#print axioms Quadrisecants.VanKampen.LocalRule.value_trans
+#print axioms Quadrisecants.VanKampen.LocalRule.desc_mk
+#print axioms Quadrisecants.VanKampen.Matches.exact
+#print axioms Quadrisecants.VanKampen.LocalRule.restrict
+#print axioms Quadrisecants.VanKampen.LocalRule.restrict_right
+#print axioms Quadrisecants.VanKampen.exists_matches
+#print axioms Quadrisecants.VanKampen.extension_unique
+#print axioms Quadrisecants.VanKampen.Primitive.comp
+#print axioms Quadrisecants.VanKampen.ExactOn.change
+#print axioms Quadrisecants.VanKampen.Primitive.increment
+#print axioms Quadrisecants.VanKampen.primitive_of_cover
+#print axioms Quadrisecants.VanKampen.exists_roads
+#print axioms Quadrisecants.VanKampen.Roads.word_trans
+#print axioms Quadrisecants.VanKampen.Roads.read_path
+#print axioms Quadrisecants.VanKampen.Roads.read_loop
+#print axioms Quadrisecants.VanKampen.Roads.read_map
+#print axioms Quadrisecants.VanKampen.Roads.exact

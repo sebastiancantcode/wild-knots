@@ -1,8 +1,14 @@
 # Public Lean sources for the wild-knot argument
 
-The current [moving viewpoint proof](Quadrisecants/MovingTransfer.lean) uses planar winding for transfer. The sections below on second cohomology and suspension record an earlier approach. Neither is a prerequisite for the present formalization of affine descent. The period atlas and tail atlases now have formal constructions from the inputs in the README. The geometry of the lifted cover and the homology calculations remain external. See the [current scope](README.md) for the distinction between inputs and conclusions.
+The current [moving viewpoint proof](Quadrisecants/MovingTransfer.lean) uses planar winding for transfer. The sections below on second cohomology and suspension record an earlier approach. Neither is a prerequisite for the present formalization of affine descent. The period atlas and tail atlases now have formal constructions from the inputs in the README. The paths in the lifted cover are constructed in this snapshot. The remaining homological inputs are listed in the README. See the [current scope](README.md) for the distinction between inputs and conclusions.
 
 This is a source-level comparison of declarations and hypotheses. The library builds against Mathlib. No Tau Ceti theorem is imported by this package. A gap below means the inspected sources did not yield a theorem with all the required hypotheses. It makes no claim about every public repository.
+
+## Complement topology
+
+The two-set van Kampen theorem in this project uses local path primitives and a homotopy square. The proof is independent of Tau Ceti. The new argument for a convex box uses the actual punctured frontier and transports its based pushout along a path.
+
+For the next step, [Tau Ceti’s local homology comparison](https://github.com/TauCetiProject/TauCeti/blob/5434c912132b5018c8595730abaa13164a69a990/TauCeti/AlgebraicTopology/Singular/LocalHomology/Duality.lean) relates relative homology along a closed subset to compactly supported Čech cohomology. Its formulation involves the local orientation sheaf. [Degree-one Hurewicz naturality](https://github.com/TauCetiProject/TauCeti/blob/5434c912132b5018c8595730abaa13164a69a990/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Naturality.lean) addresses the comparison with abelianization. A proof of the integral arc model would have to identify the exterior evaluations and check naturality under both enlargement of the region and restriction of the arc. These comparisons have not been imported into this build.
 
 ## Affine transfer and local images
 

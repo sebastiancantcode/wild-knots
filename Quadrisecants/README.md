@@ -2,9 +2,22 @@
 
 The project covers both counting and the local topology of wild curves. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
+## Local boxes and flat points
+
+The main deduction in this snapshot is [Wild.flat_in_every_interval](Quadrisecants/FlatIntervals.lean). For an embedded compact arc without a marked quadrisecant in three dimensions, each nondegenerate parameter interval contains a point locally flat in the full arc, **assuming** the planar disk theorem, the box condition and the indicated implication of Cannon’s criterion. The conclusion gives density. There is still a separate problem at points of the residual wild set.
+
+[Family.box_condition](Quadrisecants/SurfaceCondition.lean) reduces the box condition to four inputs. They are integral Alexander duality in the form [ArcDuality](Quadrisecants/ArcDuality.lean), local indicability of the ambient group, freeness of the punctured frontier group and injectivity of the signed map on overlap cycles. The last hypothesis concerns the rebased van Kampen square of the actual complements.
+
+1. [ConeContact](Quadrisecants/ConeContact.lean) turns a remote arc with injective radial directions into an interior flat point. On a wholly wild interval this forces a singleton core. [ConeFaces](Quadrisecants/ConeFaces.lean) obtains three independent linear forms from a single strict height inequality. [LocalBox](Quadrisecants/LocalBox.lean) then constructs the boxes and a common inner ball at **every** point of a compact subarc strictly inside the viewing interval. This covers the endpoints of the smaller subarc. It requires the planar disk hypothesis. [PlaneContactBox](Quadrisecants/PlaneContactBox.lean) describes the compact contact set as an inverse limit of finite partitions.
+2. [ConePatchPaths](Quadrisecants/ConePatchPaths.lean) proves path connectedness of open connected three-dimensional regions after deleting compact subsets of an embedded arc. [BoxBoundaryProduct](Quadrisecants/BoxBoundaryProduct.lean) supplies an inward collar disjoint from the arc. [VanKampen](Quadrisecants/VanKampen.lean) proves the group pushout theorem for a two-set cover by interiors, with the stated path-connectedness assumptions. [VanKampenCollarApply](Quadrisecants/VanKampenCollarApply.lean) applies it in the small ball and the whole space.
+3. [LiftedSplit](Quadrisecants/LiftedSplit.lean) constructs the equivariant period lift from a group pushout, a free basis on the overlap and injectivity on overlap cycles. [LiftedPathsCharts](Quadrisecants/LiftedPathsCharts.lean) uses the two contractions to produce the sheets and chart comparisons. [ConeContractsPresentation](Quadrisecants/ConeContractsPresentation.lean) connects them with affine transfer.
+4. [BoxDuality](Quadrisecants/BoxDuality.lean) derives the rational tail tests and the integral unit-height loop from one integral input. [BoxContraction](Quadrisecants/BoxContraction.lean) gives the local condition for the round inner ball at every basepoint. [CannonUniform](Quadrisecants/CannonUniform.lean) passes from local to uniform control by a Lebesgue number argument.
+
+The formalization of the wild-knot conjecture remains incomplete. In addition to the stated hypotheses, the passage from dense flat points to full local flatness requires more work. The result about endpoints of the smaller subarc does not treat a genuine endpoint lacking an extension.
+
 ## From a secant box to the local abelianization criterion
 
-[LocalContraction](Quadrisecants/LocalContraction.lean) is the entry point. Under the geometric and homological inputs below, both `Family.Patch.Moving.endpoint_contraction` and `interior_contraction` prove `Trace.KillsNullHomology`. If a based loop becomes trivial under abelianization in the small open set, its class maps to the identity in the ambient fundamental group. The endpoint theorem is written with the distinguished parameter at the left end.
+[LocalContraction](Quadrisecants/LocalContraction.lean) gives the earlier formulation. Under the geometric and homological inputs below, both `Family.Patch.Moving.endpoint_contraction` and `interior_contraction` prove `Trace.KillsNullHomology`. If a based loop becomes trivial under abelianization in the small open set, its class maps to the identity in the ambient fundamental group. The endpoint theorem is written with the distinguished parameter at the left end.
 
 The following constructions produce the affine lifts used by transfer.
 
@@ -15,7 +28,7 @@ The following constructions produce the affine lifts used by transfer.
 5. [TailRestriction](Quadrisecants/TailRestriction.lean) proves extension of the scalar period by subtracting two evaluations. [TailImages](Quadrisecants/TailImages.lean) obtains a trivial image at the endpoint and an isomorphism onto the integers by height in the interior. [EvaluationHeight](Quadrisecants/EvaluationHeight.lean) realizes a unit-height loop from integral evaluations. [LoopAbelian](Quadrisecants/LoopAbelian.lean) proves both cases of the abelianization criterion.
 6. For the separate finite cut, [CutPushoutRange](Quadrisecants/CutPushoutRange.lean) proves finite generation from two pushout squares of groups, trivial whole-complement abelianization, a finitely generated surface image, local indicability, the universal presentation and the stated tree input. [CutPushout](Quadrisecants/CutPushout.lean) allows changes of the inside and surface models by isomorphisms.
 
-**Scope.** The results are conditional. One must construct the geometry of the three heights, the base charts and the two sheets on the lifted cover, and realize the period and comparison data. The local theorems assume natural evaluation models modulo constants, the corresponding injectivity or realization properties, and local indicability. The finite cut still needs the geometric pushouts and tree theorem. The disk theorem, the angular argument at genuine endpoints and the final tameness criterion also remain outstanding. This package does not yet prove the wild-knot conjecture.
+The local calculation above now uses the geometric constructions in the preceding section. The finite-cut argument still needs its separate geometric and tree inputs.
 
 ## From the transferred charts to local fundamental groups
 
