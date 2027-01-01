@@ -32,4 +32,5 @@ import Quadrisecants.StripArc
 import Quadrisecants.Scales
 import Quadrisecants.DiskObstruction
 import Quadrisecants.PathFace
+import Quadrisecants.WildBox
 

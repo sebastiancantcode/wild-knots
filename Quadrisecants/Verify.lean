@@ -431,3 +431,45 @@ open Quadrisecants
 #print axioms Windows.Window.open_pairs
 #print axioms Windows.Window.compact_pairs
 
+#check Face.frame_exists
+#check Face.flat_of_zero
+#check Face.wild_rectangle
+#check Face.BadBox.realized
+
+#print axioms Face.through_four
+#print axioms Face.cross_times
+#print axioms Face.bad_of_not_zero
+#print axioms Face.plane_exists
+#print axioms Face.box_hit
+#print axioms Face.box_hit_interior
+#print axioms Face.compact_lift
+#print axioms Face.contact_ends
+#print axioms Face.chart_of_zero
+#print axioms Face.flat_of_zero
+#print axioms Face.closure_of_path
+#print axioms Face.Frame.fill
+#print axioms Face.filling_of_closure
+#print axioms Face.joined_compl
+#print axioms Face.joined_compl_extra
+#print axioms Face.first_exit
+#print axioms Face.sphere_puncture
+#print axioms Face.sphere_locally_path_connected
+#print axioms Face.Frame.compact
+#print axioms Face.Frame.same
+#print axioms Face.cut_frame
+#print axioms Face.Frame.domain
+#print axioms Face.Frame.nocuts
+#print axioms Face.frame_exists
+#print axioms Face.Frame.ordConnected_preimage
+#print axioms Face.Frame.no_cut_set
+#print axioms Face.Frame.no_cut
+#print axioms Face.Frame.obstacle_path
+#print axioms Face.Frame.inj_right
+#print axioms Face.trim_second
+#print axioms Face.Frame.meet_trim
+#print axioms Face.Frame.visits
+#print axioms Separator.pole_windows_of_pairs
+#print axioms Face.rectangle
+#print axioms Face.wild_rectangle
+#print axioms Face.BadBox.realized
+

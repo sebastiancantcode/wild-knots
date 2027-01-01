@@ -95,7 +95,20 @@ Here is why.
 
 [CommonAngle](Quadrisecants/CommonAngle.lean) compares opposite sides and descends the resulting argument to the first image together with the boundary. For two points $v,w$ on the second path outside this union, place $v$ at zero and $w$ at infinity by the coordinate $(z-v)/(z-w)$. If they lay in different faces, the face of zero would be bounded. Extend the argument by Tietze and paste its exponential inside that face to the radial direction outside. [NoAngle](Quadrisecants/NoAngle.lean) rules this out by lifting from the entire plane.
 
-The missing link between this test and the disk obstruction is geometric. We still need a suitable enclosing domain and a continuous parametrization of the chosen face with uniqueness over contacts. The Lean results do not imply that any of the selected components produces a quadrisecant.
+### From the face test to a rectangle with nonzero winding
+
+[Face.wild_rectangle](Quadrisecants/WildBox.lean) proves the following conditional alternative in dimension three. In every neighborhood of a wild point there are infinitely many four-point markings, or one embedded arc through that point has no markings and its angular map has a [bad rectangle](Quadrisecants/BadBox.lean). For one fixed pole, every choice of plane coordinates at that pole gives some such rectangle. Its two parameter intervals are separated. The four edges have no coincidences and there is no continuous real argument for the difference direction around them. [BoxHit](Quadrisecants/BoxHit.lean) proves that an interior coincidence must occur.
+
+There are **three explicit planar inputs**. The first is the planar arc theorem used above. The other two are stated in [FaceInputs](Quadrisecants/FaceInputs.lean) for a complementary domain of a nondegenerate path image in the sphere.
+
+* `Extension` supplies a disk map with continuous extension to the closed disk and a unique preimage at each boundary point whose removal leaves the path image connected.
+* `ArcBoundary` says an arc in the path image lies in the face boundary if its endpoints do and deleting the arc leaves the path image connected.
+
+[Face.flat_of_zero](Quadrisecants/DegreeFlat.lean) gives the contrapositive under these inputs. Here is the key simplification. The entire set of common values of two separated visits embeds in the real line. [CompactLift](Quadrisecants/CompactLift.lean) lifts a circle map on any compact subset of the line. The same pasting proof then gives [paths avoiding the common values and a spare pole](Quadrisecants/FacePathJoin.lean). One path through the four endpoint images suffices. Cut back to the first hits of this path on each side of each visit. [FrameExists](Quadrisecants/FrameExists.lean) checks this construction.
+
+The first path and the connecting path together form an obstacle. [FrameNoCut](Quadrisecants/FrameNoCut.lean) proves that deleting any connected subset of contacts leaves this obstacle connected. [ContactEnds](Quadrisecants/ContactEnds.lean) locates the ends of the contact intervals. [FaceClosure](Quadrisecants/FaceClosure.lean) applies the two extra inputs to fill a face, giving the separating disk that nonflatness rules out.
+
+This result gives neither a fourth hit nor a nonzero signed count in Lean. Interpreting boundary winding as Brouwer degree, constructing the three-dimensional family of secants and carrying out transfer remain distinct tasks.
 
 ### Removing reversed folds
 
