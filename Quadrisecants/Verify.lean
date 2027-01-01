@@ -473,3 +473,52 @@ open Quadrisecants
 #print axioms Face.wild_rectangle
 #print axioms Face.BadBox.realized
 
+#check LaurentDescent.difference_coeff
+#check LaurentDescent.bound_preimage
+#check LaurentDescent.difference_regular
+#check LaurentDescent.zero_of_divisible
+#check LaurentDescent.atOne_C
+#check LaurentDescent.atOne_T
+#check LaurentDescent.factor_atOne
+#check LaurentDescent.vector_factor
+#check LaurentDescent.kernel_zero
+#check LaurentDescent.kill_line
+#check LaurentDescent.kernel_zero_of_constant_boundary
+#check LocalImage.zero_of_augmented_injective
+#check LocalImage.rank_adjoined
+#check LocalImage.trivial_of_rank_zero
+#check LocalImage.height_injective
+#check LocalImage.height_injective_of_lifts
+#check LocalImage.of_mem_heightZero
+#check Twist.weighted_single
+#check Twist.weighted_map
+#check Twist.factor_coeff
+#check Twist.telescope
+#check Twist.augmentation_zero
+#check Twist.twist_single
+#check Twist.untwist
+
+#print axioms LaurentDescent.difference_coeff
+#print axioms LaurentDescent.bound_preimage
+#print axioms LaurentDescent.difference_regular
+#print axioms LaurentDescent.zero_of_divisible
+#print axioms LaurentDescent.atOne_C
+#print axioms LaurentDescent.atOne_T
+#print axioms LaurentDescent.factor_atOne
+#print axioms LaurentDescent.vector_factor
+#print axioms LaurentDescent.kernel_zero
+#print axioms LaurentDescent.kill_line
+#print axioms LaurentDescent.kernel_zero_of_constant_boundary
+#print axioms LocalImage.zero_of_augmented_injective
+#print axioms LocalImage.rank_adjoined
+#print axioms LocalImage.trivial_of_rank_zero
+#print axioms LocalImage.height_injective
+#print axioms LocalImage.height_injective_of_lifts
+#print axioms LocalImage.of_mem_heightZero
+#print axioms Twist.weighted_single
+#print axioms Twist.weighted_map
+#print axioms Twist.factor_coeff
+#print axioms Twist.telescope
+#print axioms Twist.augmentation_zero
+#print axioms Twist.twist_single
+#print axioms Twist.untwist

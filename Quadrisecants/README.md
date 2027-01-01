@@ -2,6 +2,16 @@
 
 The project has two main results. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
+## Local groups without division rings
+
+The proposed geometric proof now uses an infinite cyclic cover and a tree. These three modules add 24 checked statements to the library.
+
+- [LaurentDescent](Quadrisecants/LaurentDescent.lean) proves `kernel_zero_of_constant_boundary`. In a Laurent module, suppose every vector in the kernel of the tests specializes at one to a multiple of a fixed vector's specialization. Suppose also the boundary vanishes at one and the fixed vector has boundary $t-1$. Then a vector in the kernel with constant boundary is zero. The proof works over an arbitrary commutative ring.
+- [LocalImage](Quadrisecants/LocalImage.lean) proves the endpoint deduction under finite injectivity detection and the stated lifting and vanishing assumptions. For an interior point, `height_injective_of_lifts` proves that height is injective on the subgroup image once the tests together with boundary modulo height zero detect the zero vector.
+- [Twist](Quadrisecants/Twist.lean) verifies a separate telescoping calculation from the previous proof. The two new deductions above do not import this file.
+
+The remaining steps include the finite injectivity test for rational group rings, realization of the Laurent tests on coinvariants, the geometric transfer and the proof by a tree action at a finite cut. The Laurent theorem uses functions as coordinate vectors. Applying it to a free module of infinite rank requires accounting for finite support, for example by restricting to the coordinates of the vector and the distinguished lift. These statements alone do not prove the wild-knot conjecture.
+
 ## What a nonflat point forces
 
 Let $K$ be the image of the embedding. At a point $p$ assume there is no homeomorphism of open ambient neighborhoods taking the germ of $K$ to a straight line. In **every** neighborhood $U$ of $p$, one or both of the following must occur.
@@ -182,7 +192,7 @@ The other modules below address separate steps. They do not supply that input.
 | [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | Degree, selection of a disk, and local-coefficient transfer |
 | [Slides](Quadrisecants/Slides.lean) | Construct opposite slides and nullhomotopies under the column and cap assumptions | Use them to lift linking classes by excision and transfer |
 | [Projective](Quadrisecants/Projective.lean) | The module presented by the crossed-homomorphism relations is projective iff crossed maps lift modulo principal ones | Obtain this lifting property from topological cohomology |
-| [Kernel](Quadrisecants/Kernel.lean), [Support](Quadrisecants/Support.lean), [Rank](Quadrisecants/Rank.lean) | Pass from a finite matrix comparison to a common-kernel bound, obtain containment in a finitely generated subgroup, and prove coordinate and linking rigidity under the stated hypotheses | Supply the division-ring results, coefficient and homology comparisons and connect the individual statements |
+| [Kernel](Quadrisecants/Kernel.lean), [Support](Quadrisecants/Support.lean), [Rank](Quadrisecants/Rank.lean) | Earlier approach. Pass from a finite matrix comparison to a common-kernel bound, obtain containment in a finitely generated subgroup, and prove coordinate and linking rigidity under the stated hypotheses | This route assumes a matrix rank comparison. The new approach above avoids that input |
 | [Ends](Quadrisecants/Ends.lean) | Localize a controlled deformation through a single connected component | Construct the required exterior and collars, justify compactification and apply a tameness criterion |
 
 [Sources and dependencies](Sources.md) documents candidate public Lean sources and the unresolved topology. These are source references. The compiled library depends only on Mathlib and its dependencies. See [Kuperberg’s Conjecture 21](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Kuperberg/Kuperberg4.pdf#page=9) for the original question.

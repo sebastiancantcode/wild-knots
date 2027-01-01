@@ -34,3 +34,6 @@ import Quadrisecants.DiskObstruction
 import Quadrisecants.PathFace
 import Quadrisecants.WildBox
 
+import Quadrisecants.LaurentDescent
+import Quadrisecants.LocalImage
+import Quadrisecants.Twist
