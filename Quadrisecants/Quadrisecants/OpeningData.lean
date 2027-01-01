@@ -47,7 +47,7 @@ structure Track (T : Type*) [TopologicalSpace T] (R ε : ℝ) where
   below : ∀ t ∈ positive r, (r t : ℝ) < R
   embedded : InjOn (fun t => ((x t, r t), y t)) (positive r)
   side : ∀ t ∈ positive r, profile.δ (x t) = 0 → (y t : ℝ) = 0 →
-    ∃ s, (s = 1 ∨ s = -1) ∧
+    0 < profile.a (x t) → ∃ s, (s = 1 ∨ s = -1) ∧
       ∀ᶠ u in 𝓝[positive r] t, Opening.OnSide s (profile.δ (x u)) (label u) (y u)
 
 namespace Track
@@ -71,11 +71,12 @@ def data : Set (Datum R) := closure (range c.point)
 
 theorem continuousOn_opened : ContinuousOn c.opened (positive c.r) := by
   have hc : ContinuousOn (fun t => (c.opened t : ℝ)) (positive c.r) :=
-    Opening.continuousOn_value (L := fun t => (c.label t : ℝ))
+    Opening.continuousOn_value_taper (L := fun t => (c.label t : ℝ))
       (c.profile.continuous_a.comp_continuousOn c.continuous_x)
       (c.profile.continuous_δ.comp_continuousOn c.continuous_x)
       (continuous_subtype_val.comp_continuousOn c.continuous_y)
-      (fun _ _ => (c.profile.width _).1) c.side
+      (fun _ _ => (c.profile.width _).1) (fun _ _ => (c.profile.size _).1)
+      (fun t _ => abs_le.mpr (c.label t).property) (fun t _ => abs_le.mpr (c.y t).property) c.side
   rw [continuousOn_iff_continuous_domRestrict] at hc ⊢
   exact hc.subtype_mk _
 
@@ -96,6 +97,15 @@ theorem opened_eq_iff {t u : T} (hx : c.x t = c.x u)
   rw [Subtype.ext_iff, coe_opened, coe_opened, ← hx]
   rw [Opening.value_eq_iff (c.profile.size _).1 (c.profile.size _).2
     (c.profile.width _).1 hp (abs_le.mpr (c.label t).property) (abs_le.mpr (c.label u).property)]
+  simp only [Subtype.ext_iff]
+
+theorem opened_eq_iff_taper {t u : T} (hx : c.x t = c.x u) :
+    c.opened t = c.opened u ↔ c.y t = c.y u ∧
+      (c.profile.δ (c.x t) = 0 → (c.y t : ℝ) = 0 → 0 < c.profile.a (c.x t) →
+        c.label t = c.label u) := by
+  rw [Subtype.ext_iff, coe_opened, coe_opened, ← hx]
+  rw [Opening.value_eq_iff_taper (c.profile.size _).1 (c.profile.size _).2
+    (c.profile.width _).1 (abs_le.mpr (c.label t).property) (abs_le.mpr (c.label u).property)]
   simp only [Subtype.ext_iff]
 
 variable [CompactSpace T]
@@ -217,6 +227,43 @@ theorem width_le_abs {x y : Coord} (hp : ((x : ℝ), (y : ℝ)) ∈ P) :
   apply (infDist_le_dist_of_mem hp).trans
   simp [Prod.dist_eq,Real.dist_eq,abs_nonneg]
 
+/-- A continuous amplitude mask. Setting it to zero at a fold tip
+allows the two side labels to meet there. -/
+structure Mask where
+  val : Coord → ℝ
+  cont : Continuous val
+  bounds : ∀ x, val x ∈ Icc 0 1
+
+namespace Mask
+
+def full : Mask where
+  val _ := 1
+  cont := continuous_const
+  bounds _ := ⟨zero_le_one,le_rfl⟩
+
+def tip (z : Coord) : Mask where
+  val x := min 1 |(x : ℝ) - z|
+  cont := continuous_const.inf (continuous_subtype_val.sub continuous_const).abs
+  bounds _ := ⟨le_min zero_le_one (abs_nonneg _),min_le_left _ _⟩
+
+@[simp] theorem tip_pos {x z : Coord} : 0 < (tip z).val x ↔ x ≠ z := by
+  simp [tip,lt_min_iff,abs_pos,sub_ne_zero,Subtype.ext_iff]
+
+def profile (m : Mask) (P : Set (ℝ × ℝ)) (hη : 0 < η) (hη' : η < 1 / 2) :
+    Profile (2 * η) :=
+  let u := profileOf P hη hη'
+  { u with
+    a := fun x => m.val x * u.a x
+    continuous_a := m.cont.mul u.continuous_a
+    size := fun x => ⟨mul_nonneg (m.bounds x).1 (u.size x).1,
+      (mul_le_of_le_one_left (u.size x).1 (m.bounds x).2).trans_lt (u.size x).2⟩
+    ends := fun x hx => by rw [u.ends x hx, mul_zero]
+    small := fun x => (mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_left (u.size x).1 (m.bounds x).2) (by norm_num : (0 : ℝ) ≤ 2)).trans
+      (u.small x) }
+
+end Mask
+
 /-- The two open parameter neighborhoods of contact visits in the
 tracked chart. The set `P` is the union of the two compact path pieces. -/
 structure Paths (T : Type*) [TopologicalSpace T] (R : ℝ) where
@@ -232,12 +279,14 @@ structure Paths (T : Type*) [TopologicalSpace T] (R : ℝ) where
   compact : IsCompact P
   nonempty : P.Nonempty
   inside : ∀ x : Coord, ((x : ℝ),0) ∈ P → |(x : ℝ)| < 1
+  mask : Mask := Mask.full
   U : Set T
   V : Set T
   up_open : IsOpen U
   down_open : IsOpen V
   separate : Disjoint U V
-  cover : ∀ t ∈ positive r, ((x t : ℝ),0) ∈ P → (y t : ℝ) = 0 → t ∈ U ∨ t ∈ V
+  cover : ∀ t ∈ positive r, ((x t : ℝ),0) ∈ P → (y t : ℝ) = 0 →
+    0 < mask.val (x t) → t ∈ U ∨ t ∈ V
   up : ∀ t ∈ U, ((x t : ℝ),(y t : ℝ)) ∈ P ∧ 0 ≤ (y t : ℝ)
   down : ∀ t ∈ V, ((x t : ℝ),(y t : ℝ)) ∈ P ∧ (y t : ℝ) ≤ 0
 
@@ -251,7 +300,7 @@ def label (t : T) : Coord :=
 /-- Generate the scalar opening and its labels directly from the two
 path neighborhoods. No continuity of angular values at radius zero is used. -/
 def track (hη : 0 < η) (hη' : η < 1 / 2) : Track T R (2 * η) where
-  profile := profileOf p.P hη hη'
+  profile := p.mask.profile p.P hη hη'
   x := p.x
   r := p.r
   y := p.y
@@ -262,9 +311,11 @@ def track (hη : 0 < η) (hη' : η < 1 / 2) : Track T R (2 * η) where
   below := p.below
   embedded := p.embedded
   side := by
-    intro t ht hd hy
+    intro t ht hd hy hpos
+    have hm : 0 < p.mask.val (p.x t) :=
+      pos_of_mul_pos_left hpos ((profileOf p.P hη hη').size _).1
     have hc := (width_eq_zero_iff hη hη' p.compact p.nonempty (p.x t)).mp hd
-    rcases p.cover t ht hc hy with hu | hv
+    rcases p.cover t ht hc hy hm with hu | hv
     · refine ⟨1,.inl rfl,?_⟩
       filter_upwards [mem_nhdsWithin_of_mem_nhds (p.up_open.mem_nhds hu)] with u h
       obtain ⟨hm,hs⟩ := p.up u h
@@ -280,6 +331,11 @@ theorem size_pos (x : Coord) (hx : ((x : ℝ),0) ∈ p.P) :
     (0 : ℝ) < (profileOf p.P hη hη').a x :=
   mul_pos hη (sub_pos.mpr (p.inside x hx))
 
+theorem active_iff (x : Coord) (hx : ((x : ℝ),0) ∈ p.P) :
+    0 < (p.mask.profile p.P hη hη').a x ↔ 0 < p.mask.val x :=
+  ⟨fun h => pos_of_mul_pos_left h ((profileOf p.P hη hη').size _).1,
+    fun h => mul_pos h (p.size_pos hη hη' x hx)⟩
+
 private theorem label_eq_iff {t u : T} :
     p.label t = p.label u ↔ (t ∈ p.U ↔ u ∈ p.U) := by
   by_cases ht : t ∈ p.U <;> by_cases hu : u ∈ p.U <;>
@@ -290,18 +346,28 @@ exactly at a contact where its visits have different side assignments. -/
 theorem angular_eq_iff {t u : T} :
     (p.x t, (p.track hη hη').opened t) = (p.x u, (p.track hη hη').opened u) ↔
     (p.x t, p.y t) = (p.x u, p.y u) ∧
-      (((p.x t : ℝ),0) ∈ p.P → (p.y t : ℝ) = 0 → (t ∈ p.U ↔ u ∈ p.U)) := by
+      (((p.x t : ℝ),0) ∈ p.P → (p.y t : ℝ) = 0 → 0 < p.mask.val (p.x t) →
+        (t ∈ p.U ↔ u ∈ p.U)) := by
   rw [Prod.mk.injEq, Prod.mk.injEq, and_assoc]
   refine and_congr_right fun hx => ?_
   have hd := width_eq_zero_iff hη hη' p.compact p.nonempty (p.x t)
-  have he := (p.track hη hη').opened_eq_iff (t := t) (u := u) hx
-    (fun hz => p.size_pos hη hη' _ (hd.mp hz))
-  simpa only [track,hd,label_eq_iff] using he
+  have he := (p.track hη hη').opened_eq_iff_taper (t := t) (u := u) hx
+  refine he.trans ?_
+  change (p.y t = p.y u ∧ ((profileOf p.P hη hη').δ (p.x t) = 0 → (p.y t : ℝ) = 0 →
+    0 < (p.mask.profile p.P hη hη').a (p.x t) → p.label t = p.label u)) ↔ _
+  rw [hd,p.label_eq_iff]
+  apply and_congr_right
+  intro _
+  constructor
+  · intro h hp hy ha
+    exact h hp hy ((p.active_iff hη hη' _ hp).mpr ha)
+  · intro h hp hy ha
+    exact h hp hy ((p.active_iff hη hη' _ hp).mp ha)
 
 /-- Two visits from opposite neighborhoods to a common contact receive
 strictly ordered new angular heights. -/
 theorem split {t u : T} (ht : t ∈ p.V) (hu : u ∈ p.U) (hx : p.x t = p.x u)
-    (hy : (p.y t : ℝ) = 0) (hy' : (p.y u : ℝ) = 0) :
+    (hy : (p.y t : ℝ) = 0) (hy' : (p.y u : ℝ) = 0) (hm : 0 < p.mask.val (p.x t)) :
     (p.track hη hη').opened t < (p.track hη hη').opened u := by
   have hc := (p.down t ht).1
   rw [hy] at hc
@@ -312,8 +378,9 @@ theorem split {t u : T} (ht : t ∈ p.V) (hu : u ∈ p.U) (hx : p.x t = p.x u)
   change ((p.track hη hη').opened t : ℝ) < (p.track hη hη').opened u
   rw [Track.coe_opened,Track.coe_opened]
   dsimp only [track]
+  change (p.mask.profile p.P hη hη').δ (p.x t) = 0 at hd
   rw [← hx,hd,hl,hh,hy,hy']
-  exact (Opening.split_contact (p.size_pos hη hη' _ hc)).2.2
+  exact (Opening.split_contact ((p.active_iff hη hη' _ hc).mpr hm)).2.2
 
 /-- Realize the concrete opening on a compact track. The formula for
 physical heights also holds at radius zero without dividing by it. -/

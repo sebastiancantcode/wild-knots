@@ -23,4 +23,10 @@ import Quadrisecants.Pipeline
 import Quadrisecants.Recurrence
 import Quadrisecants.Stages
 import Quadrisecants.Patch
+import Quadrisecants.Tip
+import Quadrisecants.Approach
+import Quadrisecants.FoldState
+import Quadrisecants.TailMoves
+import Quadrisecants.Planar
+import Quadrisecants.StripArc
 

@@ -58,7 +58,27 @@ The proof uses the bound of two visits per direction. [Matching](Quadrisecants/M
 
 The key to the ambient extension is a compact graph. [Sector](Quadrisecants/Sector.lean) relates old and new angular heights using their products with the radius. [Cone](Quadrisecants/Cone.lean) and [Ambient](Quadrisecants/Ambient.lean) take this graph into physical coordinates. At radius zero the entire angular ambiguity collapses to one pair of origins. [Glue](Quadrisecants/Glue.lean) extends by the identity across the sector boundary. [Motion](Quadrisecants/Motion.lean) gives simultaneous control of angular and physical displacement.
 
-**Remaining geometric work.** Supply the charts and the side assignments, transport charts through earlier openings, and handle the vanishing width at a fold tip. In particular, the chart hypotheses in `Patch.open_arc` have yet to be derived for the required patches from the degree assumptions. The conditional stages theorem leaves this work explicit.
+[ChartTrack](Quadrisecants/ChartTrack.lean) obtains the track from the embedded arc itself. [Sided](Quadrisecants/Sided.lean), [Footprint](Quadrisecants/Footprint.lean) and [Windows](Quadrisecants/Windows.lean) reduce the geometric input to the two projected path pieces. A double direction has no third visit. Consequently, a chart satisfying the side conditions on just those pieces controls the entire tracked arc. `Windows.Window.delete` verifies the exact set of surviving pairs.
+
+### A separate reduction for folds
+
+The new conclusion in [`Planar.compact_recurs`](Quadrisecants/Planar.lean) is **conditional on `Planar.Separates`**. For a nonflat centered arc with at most two visits per direction, arbitrarily small pairs must occur in compact components outside any given finite list. Here compactness refers to the original space of ordered double pairs. No degree hypothesis is used for this implication.
+
+The only extra assumption in this result concerns a simple arc on the unit sphere and two paths approaching its base. The paths may have self-contacts. Apart from the base they avoid one another and the arc. A square chart is required that straightens the arc and places short terminal portions of the paths on strictly opposite sides. This is the implication from [`Approach.Incoming`](Quadrisecants/Approach.lean) to [`Tip.Horizontal`](Quadrisecants/Tip.lean). In the application the sphere is two-dimensional.
+
+1. [FoldTails](Quadrisecants/FoldTails.lean) chooses two possibly different cutoffs, leaving whole folds. [FoldState](Quadrisecants/FoldState.lean) proves that each proposed fold still having even one pair at a finite stage is intact.
+2. [Approach](Quadrisecants/Approach.lean) derives the two disjoint incoming pieces. [Tip](Quadrisecants/Tip.lean) turns a suitable chart into a window. The amplitude tends to zero at the tip, so there is no continuity requirement on a side label there.
+3. [Peel](Quadrisecants/Peel.lean) and [TailMoves](Quadrisecants/TailMoves.lean) keep the full pair relation on the larger interval while allowing deletions only on the shortened tails. [`Planar.after_compacts`](Quadrisecants/Planar.lean) proves flatness from the separation hypothesis and a radius-preserving change that removes exactly the compact components on the tracked interval. If a smaller interval already misses them, the identity supplies the required change.
+
+### How much of planar separation is checked?
+
+Cut a small disk along a radial slit at the base. In half-strip coordinates, seek a simple polygonal path starting between the two entrances and escaping to infinity. Adding its limiting point in the disk gives an arc ending at the base.
+
+* [StripSigns](Quadrisecants/StripSigns.lean) and [StripArc](Quadrisecants/StripArc.lean) select a continuous sign function with prescribed boundary data and a separate mesh tolerance on each compact band.
+* [Crossings](Quadrisecants/Crossings.lean) checks the incidence count for two-colored triangles. [RayWalk](Quadrisecants/RayWalk.lean) follows the unique nonreversing walk and proves it is injective and eventually leaves every finite vertex set.
+* [Escaping](Quadrisecants/Escaping.lean) joins the countably many arcs continuously and injectively at their limit. [Route](Quadrisecants/Route.lean) and [`StripArc.Fine.arc`](Quadrisecants/StripArc.lean) combine these facts for a supplied geometric realization of a sufficiently fine mesh.
+
+**Remaining geometric work.** Construct the triangulation and its drawing in the slit disk, apply the disk crosscut and planar arc straightening results, and obtain `Planar.Separates` in dimension three. The construction and transport of charts for compact components from the degree hypothesis is a separate open step.
 
 ## Reproduce
 

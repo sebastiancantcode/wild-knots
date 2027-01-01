@@ -4,6 +4,8 @@ This is a source-level comparison of declarations and hypotheses. The library bu
 
 ## Planar separation and straightening
 
+The fold argument uses planar straightening of a Jordan arc as described in [Ntalampekos, Remark 2.12](https://par.nsf.gov/servlets/purl/10219730#page=12). A second input is that a crosscut of a closed disk separates the two open boundary intervals. The slit-disk argument needs these inputs in addition to the combinatorics of its triangulation. The Lean proofs of compact recurrence and the fold phase still take `Planar.Separates` as a hypothesis.
+
 [Tau Ceti's Jordan–Schoenflies file at the matching pin](https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/Complex/Conformal/Jordan/Schoenflies.lean) proves `IsJordanCurve.exists_homeomorph_image_sphere` in the plane and `IsJordanCurve.exists_homeomorph_image_inner_eq_zero` on the two-sphere. These work once a Jordan curve has been constructed. The face test, the construction of a separating Jordan curve through contacts and the opening of those contacts remain separate obligations. [The version pinned by the parent project](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Analysis/Complex/Conformal/Jordan/Schoenflies.lean) also provides a prescribed boundary parametrization and uses Lean 4.37.0-rc1.
 
 ## Dependency choices

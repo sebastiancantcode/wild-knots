@@ -29,11 +29,11 @@ def Outside (φ : Coord → Coord → E) (v : E) : Prop :=
 def Covered (φ : Coord → Coord → E) (p : Paths T R) (v : E) : Prop :=
   (∃ i, Represents φ p v i) ∨ Outside φ v
 
-/-- Two visits assigned to opposite sides of the contact set.
+/-- Two visits assigned to opposite sides of an active contact.
 On an equal-direction pair the horizontal coordinates agree automatically. -/
 def Split (φ : Coord → Coord → E) (p : Paths T R) (v w : E) : Prop :=
   ∃ i j, Represents φ p v i ∧ Represents φ p w j ∧
-    ((p.x i : ℝ),0) ∈ p.P ∧ (p.y i : ℝ) = 0 ∧ ¬(i ∈ p.U ↔ j ∈ p.U)
+    ((p.x i : ℝ),0) ∈ p.P ∧ (p.y i : ℝ) = 0 ∧ 0 < p.mask.val (p.x i) ∧ ¬(i ∈ p.U ↔ j ∈ p.U)
 
 variable (hc : Chart φ) {hη : 0 < η} {hη' : η < 1/2}
     (he : Action φ (p.track hη hη').data δ e)
@@ -66,7 +66,8 @@ theorem direction_eq_iff {v w : E} (hv : Covered φ p v) (hw : Covered φ p w) :
     direction (e v) = direction (e w) ↔ direction v = direction w ∧ ¬Split φ p v w := by
   have coords {i j : T} (hi : Represents φ p v i) (hj : Represents φ p w j) :
       direction (e v) = direction (e w) ↔ direction v = direction w ∧
-        (((p.x i : ℝ),0) ∈ p.P → (p.y i : ℝ) = 0 → (i ∈ p.U ↔ j ∈ p.U)) := by
+        (((p.x i : ℝ),0) ∈ p.P → (p.y i : ℝ) = 0 → 0 < p.mask.val (p.x i) →
+          (i ∈ p.U ↔ j ∈ p.U)) := by
     rw [moved hc he hi,moved hc he hj,represented hc hi,represented hc hj]
     have inj (x y z w : Coord) : φ x y = φ z w ↔ (x,y) = (z,w) :=
       show Function.uncurry φ (x,y) = Function.uncurry φ (z,w) ↔ (x,y) = (z,w)
@@ -83,13 +84,13 @@ theorem direction_eq_iff {v w : E} (hv : Covered φ p v) (hw : Covered φ p w) :
       · rw [outside hc he h₁,moved hc he hj] at h
         exact (h₁.2 ⟨(p.x j,_),h.symm⟩).elim
       · rwa [outside hc he h₁,outside hc he h₂] at h
-    · rintro ⟨i,j,hi,hj,hx,hy,hn⟩
-      exact hn (((coords hi hj).mp h).2 hx hy)
+    · rintro ⟨i,j,hi,hj,hx,hy,ha,hn⟩
+      exact hn (((coords hi hj).mp h).2 hx hy ha)
   · rintro ⟨h,hn⟩
     rcases hv with ⟨i,hi⟩|h₁ <;> rcases hw with ⟨j,hj⟩|h₂
-    · exact (coords hi hj).mpr ⟨h,fun hx hy => by
+    · exact (coords hi hj).mpr ⟨h,fun hx hy ha => by
         by_contra hno
-        exact hn ⟨i,j,hi,hj,hx,hy,hno⟩⟩
+        exact hn ⟨i,j,hi,hj,hx,hy,ha,hno⟩⟩
     · rw [represented hc hi] at h
       exact (h₂.2 ⟨(p.x i,_),h⟩).elim
     · rw [represented hc hj] at h

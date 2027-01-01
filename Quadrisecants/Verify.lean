@@ -34,6 +34,14 @@ open Quadrisecants
 #check Stages.flat_two_phases
 #check Ambient.opening
 #check Patch.open_arc
+#check Windows.Window.delete
+#check FoldTails.shorten_current
+#check Approach.incoming
+#check Tip.Horizontal.window
+#check Planar.after_compacts
+#check Planar.compact_recurs
+#check Planar.infinite_compacts
+#check StripArc.Fine.arc
 #check OpeningData.Paths.realize
 #check Boxes.orderedZeros_small_boxes
 
@@ -159,6 +167,71 @@ open Quadrisecants
 #print axioms Ambient.opening
 #print axioms Patch.direction_eq_iff
 #print axioms Patch.open_arc
+#print axioms Opening.value_eq_iff_taper
+#print axioms Opening.continuousOn_value_taper
+#print axioms OpeningData.Track.opened_eq_iff_taper
+#print axioms OpeningData.Mask.tip_pos
+#print axioms OpeningData.Paths.active_iff
+#print axioms ChartTrack.compact_times
+#print axioms ChartTrack.exists_data
+#print axioms ChartTrack.Data.positive_embedding
+#print axioms ChartTrack.Data.covered
+#print axioms Sided.Layout.split_iff
+#print axioms Sided.Layout.deform
+#print axioms Footprint.compact
+#print axioms Footprint.axis
+#print axioms Windows.full_fiber
+#print axioms Windows.Window.fits
+#print axioms Windows.Window.active_iff
+#print axioms Windows.Window.cuts_iff
+#print axioms Windows.Window.delete
+#print axioms FoldTails.endpoint_cuts
+#print axioms FoldTails.whole_interval
+#print axioms FoldTails.current_two_visits
+#print axioms FoldTails.current_simple_arc
+#print axioms FoldTails.current_separation
+#print axioms FoldTails.tip_unique
+#print axioms FoldTails.shorten
+#print axioms FoldTails.shorten_current
+#print axioms FoldState.current_whole
+#print axioms FoldState.live
+#print axioms FoldState.two_visits
+#print axioms Approach.incoming
+#print axioms Tip.Horizontal.window
+#print axioms Peel.Good.trans
+#print axioms Peel.canOpen
+#print axioms Peel.Good.keeps
+#print axioms Peel.flat_of_moves
+#print axioms TailMoves.history
+#print axioms TailMoves.outside_iff
+#print axioms TailMoves.canOpen_inner
+#print axioms TailMoves.flat_of_moves
+#print axioms Planar.delete_whole
+#print axioms Planar.fold_move
+#print axioms Planar.fold_phase
+#print axioms Planar.after_compacts
+#print axioms Planar.compact_recurs
+#print axioms Planar.infinite_compacts
+#print axioms StripSigns.extend
+#print axioms StripSigns.clearance
+#print axioms Crossings.Mixed.other
+#print axioms Crossings.face_unique
+#print axioms Crossings.first
+#print axioms Crossings.step
+#print axioms RayWalk.exists_walk
+#print axioms RayWalk.tendsto_rank
+#print axioms Escaping.join_continuous
+#print axioms Escaping.join_injective
+#print axioms Escaping.join_image
+#print axioms Escaping.exists_arc
+#print axioms Escaping.exists_path
+#print axioms Route.Drawing.chain
+#print axioms Route.Drawing.arc
+#print axioms Route.mesh_arc
+#print axioms StripArc.choose_sizes
+#print axioms StripArc.Fine.mixed_clear
+#print axioms StripArc.Fine.trace
+#print axioms StripArc.Fine.arc
 #print axioms Collar.separator_disk
 #print axioms Opening.value_lt_value
 #print axioms Opening.continuousOn_value

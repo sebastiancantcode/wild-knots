@@ -152,6 +152,16 @@ theorem value_eq_iff (ha : 0 ≤ a) (ha' : a < 1) (hδ : 0 ≤ δ) (hap : δ = 0
     exact value_eq_of_off (.inr hy)
   exact value_eq_of_off (.inl hd)
 
+/-- A contact whose amplitude has tapered to zero stays coincident
+regardless of the two labels. -/
+theorem value_eq_iff_taper (ha : 0 ≤ a) (ha' : a < 1) (hδ : 0 ≤ δ)
+    (hσ : |σ| ≤ 1) (hτ : |τ| ≤ 1) :
+    value a δ σ y = value a δ τ z ↔ y = z ∧ (δ = 0 → y = 0 → 0 < a → σ = τ) := by
+  rcases ha.eq_or_lt with h0 | hp
+  · simp [← h0]
+  simpa only [hp, true_implies] using
+    (value_eq_iff (y := y) (z := z) ha ha' hδ (fun _ => hp) hσ hτ)
+
 /-- The two designated copies of the old contact are the ends of the gap. -/
 theorem split_contact (ha : 0 < a) :
     value a 0 (-1) 0 = -a ∧ value a 0 1 0 = a ∧ value a 0 (-1) 0 < value a 0 1 0 := by
@@ -240,6 +250,41 @@ theorem continuousOn_value (ha : ContinuousOn A S) (hd : ContinuousOn D S)
   have hd0 := le_antisymm (le_of_not_gt (fun h' => h (.inl h'))) (hn t ht)
   have hy0 := not_ne_iff.mp (fun h' => h (.inr h'))
   obtain ⟨s, hsign, hside⟩ := hs t ht hd0 hy0
+  exact continuousWithinAt_value_of_side hsign ht (ha t ht) (hy t ht) hside
+
+/-- Only contacts opened by a positive amplitude require a designated
+side. At a zero of the amplitude the two displacement bounds converge
+to the old height. -/
+theorem continuousOn_value_taper (ha : ContinuousOn A S) (hd : ContinuousOn D S)
+    (hy : ContinuousOn Y S) (hn : ∀ t ∈ S, 0 ≤ D t) (ha0 : ∀ t ∈ S, 0 ≤ A t)
+    (hl : ∀ t ∈ S, |L t| ≤ 1) (hy1 : ∀ t ∈ S, |Y t| ≤ 1)
+    (hs : ∀ t ∈ S, D t = 0 → Y t = 0 → 0 < A t →
+      ∃ s, (s = 1 ∨ s = -1) ∧ ∀ᶠ u in 𝓝[S] t, OnSide s (D u) (L u) (Y u)) :
+    ContinuousOn (fun u => value (A u) (D u) (L u) (Y u)) S := by
+  intro t ht
+  rcases (ha0 t ht).eq_or_lt with h0 | hp
+  · have hlim : Tendsto (fun u => 2 * A u) (𝓝[S] t) (𝓝 0) := by
+      simpa only [← h0, mul_zero] using
+        (tendsto_const_nhds (x := (2 : ℝ))).mul (ha t ht).tendsto
+    have hlo : Tendsto (fun u => Y u - 2 * A u) (𝓝[S] t) (𝓝 (Y t)) := by
+      simpa only [sub_zero] using (hy t ht).tendsto.sub hlim
+    have hhi : Tendsto (fun u => Y u + 2 * A u) (𝓝[S] t) (𝓝 (Y t)) := by
+      simpa only [add_zero] using (hy t ht).tendsto.add hlim
+    have hb (u) (hu : u ∈ S) := abs_le.mp
+      (abs_value_sub_le (δ := D u) (ha0 u hu) (hl u hu) (hy1 u hu))
+    change Tendsto (fun u => value (A u) (D u) (L u) (Y u)) (𝓝[S] t)
+      (𝓝 (value (A t) (D t) (L t) (Y t)))
+    rw [← h0, value_zero]
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo hhi
+    · filter_upwards [self_mem_nhdsWithin] with u hu
+      linarith only [(hb u hu).1]
+    · filter_upwards [self_mem_nhdsWithin] with u hu
+      linarith only [(hb u hu).2]
+  by_cases h : 0 < D t ∨ Y t ≠ 0
+  · exact continuousWithinAt_value_of_off (ha t ht) (hd t ht) (hy t ht) h
+  have hd0 := le_antisymm (le_of_not_gt (fun h' => h (.inl h'))) (hn t ht)
+  have hy0 := not_ne_iff.mp (fun h' => h (.inr h'))
+  obtain ⟨s, hsign, hside⟩ := hs t ht hd0 hy0 hp
   exact continuousWithinAt_value_of_side hsign ht (ha t ht) (hy t ht) hside
 
 theorem continuousOn_value_upper (ha : ContinuousOn A S) (hy : ContinuousOn Y S)
