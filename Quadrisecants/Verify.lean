@@ -1888,3 +1888,253 @@ open Quadrisecants
 #check Quadrisecants.Family.Patch.Moving.finite_range
 #print axioms Quadrisecants.CutLabels.test_of_gluing
 #print axioms Quadrisecants.Family.Patch.Moving.finite_range
+
+-- Constructing the atlases, moving the tails and killing null-homologous loops
+
+#check Quadrisecants.Family.ParamArc.closed
+#check Quadrisecants.Family.ParamArc.interval_sub
+#check Quadrisecants.Family.ParamArc.tail_closed
+#check Quadrisecants.Family.ParamArc.tail_sub
+#check Quadrisecants.Family.ParamArc.missing
+#check Quadrisecants.Family.ParamArc.outward
+#check Quadrisecants.Family.ParamArc.gap
+#check Quadrisecants.CutLabels.agree_of_isPushout
+#check Quadrisecants.CutLabels.glue_homs_of_isPushout
+#check Quadrisecants.CutLabels.glues_of_isPushout
+#check Quadrisecants.CutLabels.gluesCharacters_of_isPushout
+#check Quadrisecants.CutLabels.trivial_of_abelianization
+#check Quadrisecants.CutLabels.abelianization_surjective_of_isPushout
+#check Quadrisecants.CutLabels.cut_generators
+#check Quadrisecants.CutLabels.fg_cut_image
+#check Quadrisecants.CutLabels.isPushout_of_cut_equiv
+#check Quadrisecants.Family.Patch.Moving.finite_range_of_pushouts
+#check Quadrisecants.TailEvaluation.unit_height_of_step
+#check Quadrisecants.TailEvaluation.unit_height
+#check Quadrisecants.TailEvaluation.unit_height_of_abelianization
+#check Quadrisecants.Family.Patch.Moving.endpoint_contraction
+#check Quadrisecants.Family.Patch.Moving.interior_contraction
+#check Quadrisecants.Trace.kills_of_trivial
+#check Quadrisecants.Trace.kills_of_height
+#check Quadrisecants.AffinePeriod.Charts.lifted_project
+#check Quadrisecants.AffinePeriod.Charts.lifted_along
+#check Quadrisecants.AffinePeriod.Charts.disp_spec
+#check Quadrisecants.AffinePeriod.Charts.projects
+#check Quadrisecants.AffinePeriod.Charts.cocycle
+#check Quadrisecants.AffinePeriod.Charts.disp_along
+#check Quadrisecants.AffinePeriod.Charts.parallel
+#check Quadrisecants.AffinePeriod.Charts.source
+#check Quadrisecants.AffinePeriod.Sheets.swap_comp
+#check Quadrisecants.AffinePeriod.Sheets.change_comp
+#check Quadrisecants.AffinePeriod.Sheets.change_add
+#check Quadrisecants.AffinePeriod.Sheets.point_eq
+#check Quadrisecants.AffinePeriod.Sheets.forward_project
+#check Quadrisecants.AffinePeriod.Sheets.change_project
+#check Quadrisecants.AffinePeriod.Sheets.forward_natural
+#check Quadrisecants.AffinePeriod.Sheets.change_natural
+#check Quadrisecants.Trace.BasedFrame.presentation_kernel
+#check Quadrisecants.Family.Patch.Moving.projective_of_source
+#check Quadrisecants.Family.Patch.Moving.projective_of_comparisons
+#check Quadrisecants.Trace.BasedFrame.presentation_of_source
+#check Quadrisecants.Trace.BasedFrame.presentation_of_comparisons
+#check Quadrisecants.Trace.BasedFrame.presentation_of_solution
+#check Quadrisecants.Trace.BasedFrame.scalar_of_slides
+#check Quadrisecants.Family.Patch.Moving.images_of_slides
+#check Quadrisecants.Trace.BasedFrame.slideWord_trans
+#check Quadrisecants.Trace.BasedFrame.slide_origin
+#check Quadrisecants.Trace.BasedFrame.scalar_origin
+#check Quadrisecants.Trace.BasedFrame.linear_origin
+#check Quadrisecants.Trace.BasedFrame.loop_of_null
+#check Quadrisecants.Trace.BasedFrame.slideWord_map_eq_one
+#check Quadrisecants.Family.Patch.unitLevel_zero
+#check Quadrisecants.Family.Patch.unitLevel_one
+#check Quadrisecants.Family.Patch.unitLevel_mem
+#check Quadrisecants.Family.Patch.unitLevel_injective
+#check Quadrisecants.Family.Patch.units_spec
+#check Quadrisecants.Family.Patch.box_maps
+#check Quadrisecants.Family.Patch.box_caps
+#check Quadrisecants.Family.Patch.box_one
+#check Quadrisecants.Family.Patch.box_monotone
+#check Quadrisecants.Family.Patch.continuous_restriction
+#check Quadrisecants.Family.Patch.after_inclusion
+#check Quadrisecants.Family.Patch.Cut.subset
+#check Quadrisecants.Family.Patch.Cut.opposite
+#check Quadrisecants.Family.Patch.common_open
+#check Quadrisecants.Trace.BasedFrame.Extends.vanish
+#check Quadrisecants.Trace.BasedFrame.source_of_slides
+#check Quadrisecants.Trace.Source.value_shift
+#check Quadrisecants.Trace.Source.value_chart
+#check Quadrisecants.Trace.Source.value_parallel
+#check Quadrisecants.Trace.Source.trivial
+#check Quadrisecants.Trace.Source.atlas
+#check Quadrisecants.Trace.Source.disp_chart
+#check Quadrisecants.Trace.Source.disp_project
+#check Quadrisecants.Trace.Source.disp_chain
+#check Quadrisecants.Trace.Source.disp_parallel
+#check Quadrisecants.Trace.Source.maps
+#check Quadrisecants.Trace.Source.chain
+#check Quadrisecants.Trace.Source.project
+#check Quadrisecants.Trace.Source.same
+#check Quadrisecants.Trace.Source.diagonal
+#check Quadrisecants.Trace.Source.pick_mem
+#check Quadrisecants.Trace.Source.Point.here
+#check Quadrisecants.Trace.Source.Point.coord_base
+#check Quadrisecants.Trace.Source.Point.eq_of_coord
+#check Quadrisecants.Trace.Source.coord_put
+#check Quadrisecants.Trace.Source.coord_put_self
+#check Quadrisecants.Trace.Source.mem_put
+#check Quadrisecants.Trace.Source.put_base
+#check Quadrisecants.Trace.Source.parallel_near
+#check Quadrisecants.Trace.Source.point_open
+#check Quadrisecants.Trace.Source.open_put
+#check Quadrisecants.Trace.Source.cont_x
+#check Quadrisecants.Trace.Source.open_x
+#check Quadrisecants.Trace.Source.local_x
+#check Quadrisecants.Trace.Source.Point.continuous_shift
+#check Quadrisecants.Trace.Source.homogeneous_x
+#check Quadrisecants.Trace.Source.fixed_near
+#check Quadrisecants.Trace.BasedFrame.tail_source
+#check Quadrisecants.Family.Patch.Faces.inward
+#check Quadrisecants.Family.Patch.Faces.order
+#check Quadrisecants.Family.Patch.Faces.cap
+#check Quadrisecants.Family.Patch.Faces.failed
+#check Quadrisecants.Family.Patch.Faces.cut_J
+#check Quadrisecants.Family.Patch.Faces.cut_out
+#check Quadrisecants.Family.Patch.Faces.cut_in
+#check Quadrisecants.Family.Patch.Faces.cut
+#check Quadrisecants.Family.Patch.Moving.images_of_tails
+#check Quadrisecants.Family.Patch.Moving.endpoint_of_tails
+#check Quadrisecants.Family.Patch.Moving.interior_of_tails
+#check Quadrisecants.TailEvaluation.character_of_naturality
+#check Quadrisecants.TailEvaluation.differenceCharacter
+#check Quadrisecants.Family.Patch.Faces.initial
+#check Quadrisecants.Family.Patch.Faces.restricts
+#check Quadrisecants.Family.Patch.Faces.finalPoint
+#check Quadrisecants.Family.Patch.Faces.zero_mem
+#check Quadrisecants.Family.Patch.Faces.common
+#check Quadrisecants.Family.Patch.Faces.tailCut
+#check Quadrisecants.Family.Patch.Faces.box_sub
+#check Quadrisecants.Family.Patch.Faces.extends_period
+
+#print axioms Quadrisecants.Family.ParamArc.closed
+#print axioms Quadrisecants.Family.ParamArc.interval_sub
+#print axioms Quadrisecants.Family.ParamArc.tail_closed
+#print axioms Quadrisecants.Family.ParamArc.tail_sub
+#print axioms Quadrisecants.Family.ParamArc.missing
+#print axioms Quadrisecants.Family.ParamArc.outward
+#print axioms Quadrisecants.Family.ParamArc.gap
+#print axioms Quadrisecants.CutLabels.agree_of_isPushout
+#print axioms Quadrisecants.CutLabels.glue_homs_of_isPushout
+#print axioms Quadrisecants.CutLabels.glues_of_isPushout
+#print axioms Quadrisecants.CutLabels.gluesCharacters_of_isPushout
+#print axioms Quadrisecants.CutLabels.trivial_of_abelianization
+#print axioms Quadrisecants.CutLabels.abelianization_surjective_of_isPushout
+#print axioms Quadrisecants.CutLabels.cut_generators
+#print axioms Quadrisecants.CutLabels.fg_cut_image
+#print axioms Quadrisecants.CutLabels.isPushout_of_cut_equiv
+#print axioms Quadrisecants.Family.Patch.Moving.finite_range_of_pushouts
+#print axioms Quadrisecants.TailEvaluation.unit_height_of_step
+#print axioms Quadrisecants.TailEvaluation.unit_height
+#print axioms Quadrisecants.TailEvaluation.unit_height_of_abelianization
+#print axioms Quadrisecants.Family.Patch.Moving.endpoint_contraction
+#print axioms Quadrisecants.Family.Patch.Moving.interior_contraction
+#print axioms Quadrisecants.Trace.kills_of_trivial
+#print axioms Quadrisecants.Trace.kills_of_height
+#print axioms Quadrisecants.AffinePeriod.Charts.lifted_project
+#print axioms Quadrisecants.AffinePeriod.Charts.lifted_along
+#print axioms Quadrisecants.AffinePeriod.Charts.disp_spec
+#print axioms Quadrisecants.AffinePeriod.Charts.projects
+#print axioms Quadrisecants.AffinePeriod.Charts.cocycle
+#print axioms Quadrisecants.AffinePeriod.Charts.disp_along
+#print axioms Quadrisecants.AffinePeriod.Charts.parallel
+#print axioms Quadrisecants.AffinePeriod.Charts.source
+#print axioms Quadrisecants.AffinePeriod.Sheets.swap_comp
+#print axioms Quadrisecants.AffinePeriod.Sheets.change_comp
+#print axioms Quadrisecants.AffinePeriod.Sheets.change_add
+#print axioms Quadrisecants.AffinePeriod.Sheets.point_eq
+#print axioms Quadrisecants.AffinePeriod.Sheets.forward_project
+#print axioms Quadrisecants.AffinePeriod.Sheets.change_project
+#print axioms Quadrisecants.AffinePeriod.Sheets.forward_natural
+#print axioms Quadrisecants.AffinePeriod.Sheets.change_natural
+#print axioms Quadrisecants.Trace.BasedFrame.presentation_kernel
+#print axioms Quadrisecants.Family.Patch.Moving.projective_of_source
+#print axioms Quadrisecants.Family.Patch.Moving.projective_of_comparisons
+#print axioms Quadrisecants.Trace.BasedFrame.presentation_of_source
+#print axioms Quadrisecants.Trace.BasedFrame.presentation_of_comparisons
+#print axioms Quadrisecants.Trace.BasedFrame.presentation_of_solution
+#print axioms Quadrisecants.Trace.BasedFrame.scalar_of_slides
+#print axioms Quadrisecants.Family.Patch.Moving.images_of_slides
+#print axioms Quadrisecants.Trace.BasedFrame.slideWord_trans
+#print axioms Quadrisecants.Trace.BasedFrame.slide_origin
+#print axioms Quadrisecants.Trace.BasedFrame.scalar_origin
+#print axioms Quadrisecants.Trace.BasedFrame.linear_origin
+#print axioms Quadrisecants.Trace.BasedFrame.loop_of_null
+#print axioms Quadrisecants.Trace.BasedFrame.slideWord_map_eq_one
+#print axioms Quadrisecants.Family.Patch.unitLevel_zero
+#print axioms Quadrisecants.Family.Patch.unitLevel_one
+#print axioms Quadrisecants.Family.Patch.unitLevel_mem
+#print axioms Quadrisecants.Family.Patch.unitLevel_injective
+#print axioms Quadrisecants.Family.Patch.units_spec
+#print axioms Quadrisecants.Family.Patch.box_maps
+#print axioms Quadrisecants.Family.Patch.box_caps
+#print axioms Quadrisecants.Family.Patch.box_one
+#print axioms Quadrisecants.Family.Patch.box_monotone
+#print axioms Quadrisecants.Family.Patch.continuous_restriction
+#print axioms Quadrisecants.Family.Patch.after_inclusion
+#print axioms Quadrisecants.Family.Patch.Cut.subset
+#print axioms Quadrisecants.Family.Patch.Cut.opposite
+#print axioms Quadrisecants.Family.Patch.common_open
+#print axioms Quadrisecants.Trace.BasedFrame.Extends.vanish
+#print axioms Quadrisecants.Trace.BasedFrame.source_of_slides
+#print axioms Quadrisecants.Trace.Source.value_shift
+#print axioms Quadrisecants.Trace.Source.value_chart
+#print axioms Quadrisecants.Trace.Source.value_parallel
+#print axioms Quadrisecants.Trace.Source.trivial
+#print axioms Quadrisecants.Trace.Source.atlas
+#print axioms Quadrisecants.Trace.Source.disp_chart
+#print axioms Quadrisecants.Trace.Source.disp_project
+#print axioms Quadrisecants.Trace.Source.disp_chain
+#print axioms Quadrisecants.Trace.Source.disp_parallel
+#print axioms Quadrisecants.Trace.Source.maps
+#print axioms Quadrisecants.Trace.Source.chain
+#print axioms Quadrisecants.Trace.Source.project
+#print axioms Quadrisecants.Trace.Source.same
+#print axioms Quadrisecants.Trace.Source.diagonal
+#print axioms Quadrisecants.Trace.Source.pick_mem
+#print axioms Quadrisecants.Trace.Source.Point.here
+#print axioms Quadrisecants.Trace.Source.Point.coord_base
+#print axioms Quadrisecants.Trace.Source.Point.eq_of_coord
+#print axioms Quadrisecants.Trace.Source.coord_put
+#print axioms Quadrisecants.Trace.Source.coord_put_self
+#print axioms Quadrisecants.Trace.Source.mem_put
+#print axioms Quadrisecants.Trace.Source.put_base
+#print axioms Quadrisecants.Trace.Source.parallel_near
+#print axioms Quadrisecants.Trace.Source.point_open
+#print axioms Quadrisecants.Trace.Source.open_put
+#print axioms Quadrisecants.Trace.Source.cont_x
+#print axioms Quadrisecants.Trace.Source.open_x
+#print axioms Quadrisecants.Trace.Source.local_x
+#print axioms Quadrisecants.Trace.Source.Point.continuous_shift
+#print axioms Quadrisecants.Trace.Source.homogeneous_x
+#print axioms Quadrisecants.Trace.Source.fixed_near
+#print axioms Quadrisecants.Trace.BasedFrame.tail_source
+#print axioms Quadrisecants.Family.Patch.Faces.inward
+#print axioms Quadrisecants.Family.Patch.Faces.order
+#print axioms Quadrisecants.Family.Patch.Faces.cap
+#print axioms Quadrisecants.Family.Patch.Faces.failed
+#print axioms Quadrisecants.Family.Patch.Faces.cut_J
+#print axioms Quadrisecants.Family.Patch.Faces.cut_out
+#print axioms Quadrisecants.Family.Patch.Faces.cut_in
+#print axioms Quadrisecants.Family.Patch.Faces.cut
+#print axioms Quadrisecants.Family.Patch.Moving.images_of_tails
+#print axioms Quadrisecants.Family.Patch.Moving.endpoint_of_tails
+#print axioms Quadrisecants.Family.Patch.Moving.interior_of_tails
+#print axioms Quadrisecants.TailEvaluation.character_of_naturality
+#print axioms Quadrisecants.TailEvaluation.differenceCharacter
+#print axioms Quadrisecants.Family.Patch.Faces.initial
+#print axioms Quadrisecants.Family.Patch.Faces.restricts
+#print axioms Quadrisecants.Family.Patch.Faces.finalPoint
+#print axioms Quadrisecants.Family.Patch.Faces.zero_mem
+#print axioms Quadrisecants.Family.Patch.Faces.common
+#print axioms Quadrisecants.Family.Patch.Faces.tailCut
+#print axioms Quadrisecants.Family.Patch.Faces.box_sub
+#print axioms Quadrisecants.Family.Patch.Faces.extends_period
