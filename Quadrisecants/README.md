@@ -2,15 +2,23 @@
 
 The project has two main results. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
+## From a wild point to a local winding
+
+In dimension three [Face.DiskTheorem.wild](Quadrisecants/Universal.lean) reduces the interior case to a specific crossing of the angular map, assuming one planar disk extension result. Either every neighborhood has infinitely many four-point markings, or a neighborhood with only finitely many markings contains a marking-free subarc with a crossing. The second case gives more information than the repeated-ray alternative below.
+
+* [RawDisk](Quadrisecants/RawDisk.lean) states the remaining planar hypothesis. For each complementary component of a nondegenerate path image on the sphere there is a parametrization by the open disk which extends continuously over its closure. The boundary map need not be injective. [DiskData](Quadrisecants/DiskData.lean) deduces the two boundary properties used by the face argument. [SlitDisk](Quadrisecants/SlitDisk.lean) derives planar arc straightening by matching the two sides of a slit.
+* [Winding](Quadrisecants/Winding.lean) identifies a unique nonzero integer. It is the difference of the terminal angles of the two routes around the rectangle, divided by $2\pi$. A compatible boundary lift exists exactly when this difference vanishes.
+* [Focus](Quadrisecants/Focus.lean) proves `Face.Crossing.focus`. A fixed closed interval, possibly a point, supports a graph of angular coincidences. Every open neighborhood of that graph contains a sheared rectangle of nonzero winding whose coincidences have just one radial order. [JumpSupport](Quadrisecants/JumpSupport.lean) finds the interval using the last place where the accumulated turn is zero. [MiddleTurn](Quadrisecants/MiddleTurn.lean) removes the zero-free bands above and below the graph.
+* The disk theorem, the one-sided case at an arc endpoint, and the passage to degree and transfer for a three-dimensional family of secants remain open in Lean.
+
 ## Local groups without division rings
 
-The proposed geometric proof now uses an infinite cyclic cover and a tree. These three modules add 24 checked statements to the library.
+The following results isolate the algebra used after transfer. Write $G$ for the group of the smaller complement, $H$ for the ambient group, $A$ for a subgroup of $G$, and $φ:G→H$ for the comparison map. The algebra need not assume $φ$ injective.
 
-- [LaurentDescent](Quadrisecants/LaurentDescent.lean) proves `kernel_zero_of_constant_boundary`. In a Laurent module, suppose every vector in the kernel of the tests specializes at one to a multiple of a fixed vector's specialization. Suppose also the boundary vanishes at one and the fixed vector has boundary $t-1$. Then a vector in the kernel with constant boundary is zero. The proof works over an arbitrary commutative ring.
-- [LocalImage](Quadrisecants/LocalImage.lean) proves the endpoint deduction under finite injectivity detection and the stated lifting and vanishing assumptions. For an interior point, `height_injective_of_lifts` proves that height is injective on the subgroup image once the tests together with boundary modulo height zero detect the zero vector.
-- [Twist](Quadrisecants/Twist.lean) verifies a separate telescoping calculation from the previous proof. The two new deductions above do not import this file.
-
-The remaining steps include the finite injectivity test for rational group rings, realization of the Laurent tests on coinvariants, the geometric transfer and the proof by a tree action at a finite cut. The Laurent theorem uses functions as coordinate vectors. Applying it to a free module of infinite rank requires accounting for finite support, for example by restricting to the coordinates of the vector and the distinguished lift. These statements alone do not prove the wild-knot conjecture.
+- [Strebel](Quadrisecants/Strebel.lean) proves `SupportDrop.row_detects` for locally indicable groups over any field. If the augmented equations are injective on finite rows, so are the group-algebra equations. The proof stacks coefficients by height and strictly reduces the union of group supports. The family of output tests may be infinite.
+- [TrivialAction](Quadrisecants/TrivialAction.lean) identifies the trivial-action presentation with the abelianization tensored with the coefficient ring. [Projective](Quadrisecants/Projective.lean) proves that lifting crossed homomorphisms modulo principal maps is equivalent to projectivity of the presentation.
+- Assume local indicability of $H$, the lifting property, and a family of crossed homomorphisms whose restrictions to $A$ are principal. If their augmented common kernel has dimension zero, `SupportDrop.endpoint_image` gives $φ(A)=1$. If its dimension is at most one and the image contains an element of height one, [LocalImage.cyclic_image](Quadrisecants/CyclicImage.lean) proves that height on $φ(A)$ is bijective onto the integers. [HeightRows](Quadrisecants/HeightRows.lean) supplies the extra injectivity test by retaining the nonzero-height coefficients of the boundary.
+- These statements use no division-ring comparison. The geometric construction of the cohomology classes, local indicability of the ambient group in this application, the finite-cut tree argument, and the final tameness argument still require formalization.
 
 ## What a nonflat point forces
 
@@ -109,7 +117,7 @@ Here is why.
 
 [Face.wild_rectangle](Quadrisecants/WildBox.lean) proves the following conditional alternative in dimension three. In every neighborhood of a wild point there are infinitely many four-point markings, or one embedded arc through that point has no markings and its angular map has a [bad rectangle](Quadrisecants/BadBox.lean). For one fixed pole, every choice of plane coordinates at that pole gives some such rectangle. Its two parameter intervals are separated. The four edges have no coincidences and there is no continuous real argument for the difference direction around them. [BoxHit](Quadrisecants/BoxHit.lean) proves that an interior coincidence must occur.
 
-There are **three explicit planar inputs**. The first is the planar arc theorem used above. The other two are stated in [FaceInputs](Quadrisecants/FaceInputs.lean) for a complementary domain of a nondegenerate path image in the sphere.
+The intermediate theorem takes three planar inputs. [Universal](Quadrisecants/Universal.lean) now supplies all three from the single disk extension hypothesis. The first is the planar arc theorem used above. The other two are stated in [FaceInputs](Quadrisecants/FaceInputs.lean) for a complementary domain of a nondegenerate path image in the sphere.
 
 * `Extension` supplies a disk map with continuous extension to the closed disk and a unique preimage at each boundary point whose removal leaves the path image connected.
 * `ArcBoundary` says an arc in the path image lies in the face boundary if its endpoints do and deleting the arc leaves the path image connected.
@@ -118,7 +126,7 @@ There are **three explicit planar inputs**. The first is the planar arc theorem 
 
 The first path and the connecting path together form an obstacle. [FrameNoCut](Quadrisecants/FrameNoCut.lean) proves that deleting any connected subset of contacts leaves this obstacle connected. [ContactEnds](Quadrisecants/ContactEnds.lean) locates the ends of the contact intervals. [FaceClosure](Quadrisecants/FaceClosure.lean) applies the two extra inputs to fill a face, giving the separating disk that nonflatness rules out.
 
-This result gives neither a fourth hit nor a nonzero signed count in Lean. Interpreting boundary winding as Brouwer degree, constructing the three-dimensional family of secants and carrying out transfer remain distinct tasks.
+The winding and localization argument above starts from this boundary obstruction. The integer counts the change of argument of a planar difference. It does not count quadrisecants.
 
 ### Removing reversed folds
 
@@ -187,9 +195,9 @@ The other modules below address separate steps. They do not supply that input.
 
 | Files | Checked implication | Missing input or further step |
 | --- | --- | --- |
-| [Rectangles](Quadrisecants/Rectangles.lean), [Boxes](Quadrisecants/Boxes.lean) | Enclose the ordered zeros in finitely many boxes with uniform boundary clearance. Total disconnectedness allows arbitrarily small subordinate boxes | Derive nonzero degree on a suitable box |
+| [Rectangles](Quadrisecants/Rectangles.lean), [Boxes](Quadrisecants/Boxes.lean) | Enclose the ordered zeros in finitely many boxes with uniform boundary clearance. Total disconnectedness allows arbitrarily small subordinate boxes | Connect the localized winding to three-dimensional Brouwer degree |
 | [Angular](Quadrisecants/Angular.lean) | Without four hits, angular fibers have at most two points. The ordered coincidence graph straightens by a shear | Extract a nonzero-degree family when straightening fails |
-| [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | Degree, selection of a disk, and local-coefficient transfer |
+| [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | The product formula for degree and local-coefficient transfer |
 | [Slides](Quadrisecants/Slides.lean) | Construct opposite slides and nullhomotopies under the column and cap assumptions | Use them to lift linking classes by excision and transfer |
 | [Projective](Quadrisecants/Projective.lean) | The module presented by the crossed-homomorphism relations is projective iff crossed maps lift modulo principal ones | Obtain this lifting property from topological cohomology |
 | [Kernel](Quadrisecants/Kernel.lean), [Support](Quadrisecants/Support.lean), [Rank](Quadrisecants/Rank.lean) | Earlier approach. Pass from a finite matrix comparison to a common-kernel bound, obtain containment in a finitely generated subgroup, and prove coordinate and linking rigidity under the stated hypotheses | This route assumes a matrix rank comparison. The new approach above avoids that input |

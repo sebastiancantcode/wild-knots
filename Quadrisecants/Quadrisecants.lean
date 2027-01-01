@@ -37,3 +37,7 @@ import Quadrisecants.WildBox
 import Quadrisecants.LaurentDescent
 import Quadrisecants.LocalImage
 import Quadrisecants.Twist
+
+import Quadrisecants.CyclicImage
+import Quadrisecants.Focus
+import Quadrisecants.TrivialAction

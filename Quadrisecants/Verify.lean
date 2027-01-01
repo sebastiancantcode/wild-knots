@@ -522,3 +522,425 @@ open Quadrisecants
 #print axioms Twist.augmentation_zero
 #print axioms Twist.twist_single
 #print axioms Twist.untwist
+
+-- Angular localization, cyclic covers and local images
+
+#check Quadrisecants.Double.arc_domain
+#check Quadrisecants.Double.arc_sector
+#check Quadrisecants.Face.Lifts.change
+#check Quadrisecants.Face.Edge.lift
+#check Quadrisecants.Face.Edge.attach
+#check Quadrisecants.Face.Edge.add
+#check Quadrisecants.Face.turn_vertical
+#check Quadrisecants.Face.turn_horizontal
+#check Quadrisecants.Face.BoundaryLift.turn_zero
+#check Quadrisecants.AxisCover.exists_intervals_and_rectangles
+#check Quadrisecants.AxisCover.exists_intervals
+#check Quadrisecants.AxisCover.exists_rectangles
+#check Quadrisecants.Face.band_lift
+#check Quadrisecants.Face.bandTurn_zero
+#check Quadrisecants.Jordan.chord_inter
+#check Quadrisecants.Jordan.boundary_collapse
+#check Quadrisecants.Jordan.joined_fiber
+#check Quadrisecants.Jordan.single_fiber
+#check Quadrisecants.Double.arc_theorem
+#check Quadrisecants.Jordan.chord_half
+#check Quadrisecants.Reclock.clock
+#check Quadrisecants.Reclock.continuous_θ
+#check Quadrisecants.Reclock.norm_θ
+#check Quadrisecants.Reclock.θ_zero
+#check Quadrisecants.Reclock.θ_one
+#check Quadrisecants.Reclock.range_θ
+#check Quadrisecants.Reclock.θ_eq_iff
+#check Quadrisecants.Reclock.clock_disk
+#check Quadrisecants.Reclock.clock_fiber
+#check Quadrisecants.Reclock.clock_light
+#check Quadrisecants.Reclock.surjective_of_clock
+#check Quadrisecants.Reclock.no_open_collapse
+#check Quadrisecants.Double.move_center
+#check Quadrisecants.Double.extend_boundary
+#check Quadrisecants.CosetRetract.reps_complement
+#check Quadrisecants.CosetRetract.one_mem_reps
+#check Quadrisecants.CosetRetract.residue_mul
+#check Quadrisecants.CosetRetract.residue_mul_rep
+#check Quadrisecants.CosetRetract.residue_subtype
+#check Quadrisecants.CosetRetract.r_single
+#check Quadrisecants.CosetRetract.r_single_mul_rep
+#check Quadrisecants.CosetRetract.augmentation_r
+#check Quadrisecants.CosetRetract.inclusion_single
+#check Quadrisecants.CosetRetract.r_inclusion
+#check Quadrisecants.CosetRetract.r_inclusion_mul
+#check Quadrisecants.CosetRetract.inclusion_r
+#check Quadrisecants.CosetRetract.coeff_r_of_supported
+#check Quadrisecants.CosetRetract.r_mul_of_supported
+#check Quadrisecants.Face.Crossing.intervals
+#check Quadrisecants.Face.Crossing.cover
+#check Quadrisecants.Face.Crossing.edges
+#check Quadrisecants.LocalImage.onto_of_unit
+#check Quadrisecants.LocalImage.cyclic_image
+#check Quadrisecants.Jordan.two_paths
+#check Quadrisecants.Face.disk_data
+#check Quadrisecants.Face.DiskData.unique
+#check Quadrisecants.Face.DiskTheorem.extension
+#check Quadrisecants.Face.DiskTheorem.arc_boundary
+#check Quadrisecants.Reclock.disk_factor
+#check Quadrisecants.Double.presentation_equiv
+#check Quadrisecants.Double.two_arcs
+#check Quadrisecants.Face.Crossing.focus
+#check Quadrisecants.Face.graph_tube
+#check Quadrisecants.SupportDrop.Reps.extraBlocks_detect
+#check Quadrisecants.LocalImage.height_rows
+#check Quadrisecants.LocalImage.height_test
+#check Quadrisecants.SupportDrop.Reps.slice_heightZero
+#check Quadrisecants.SupportDrop.Reps.stack_heightZero
+#check Quadrisecants.SupportDrop.Reps.extraBlocks_zero
+#check Quadrisecants.Jordan.domain_bounds
+#check Quadrisecants.Jordan.arc_boundary
+#check Quadrisecants.Jordan.both_front
+#check Quadrisecants.Jordan.path_of_poles
+#check Quadrisecants.Jordan.cut_lift
+#check Quadrisecants.Jordan.no_radial_lift
+#check Quadrisecants.Jordan.split_of_lifts
+#check Quadrisecants.Jordan.side_of_partition
+#check Quadrisecants.Jordan.Side.contain
+#check Quadrisecants.Jordan.free_side
+#check Quadrisecants.Jordan.trace
+#check Quadrisecants.Jordan.mid_time
+#check Quadrisecants.Jordan.other
+#check Quadrisecants.Jordan.open_split
+#check Quadrisecants.Jordan.split
+#check Quadrisecants.Face.jump_support
+#check Quadrisecants.LaurentBlocks.augmented_kernel_iff
+#check Quadrisecants.LaurentBlocks.blocks_kernel
+#check Quadrisecants.LaurentBlocks.detects_of_rows
+#check Quadrisecants.LaurentBlocks.rows_of_detects
+#check Quadrisecants.LaurentLine.boundary_apply
+#check Quadrisecants.LaurentLine.boundary_specializes
+#check Quadrisecants.LaurentLine.test
+#check Quadrisecants.LaurentLine.nonzero_coordinate
+#check Quadrisecants.LaurentLine.specialize_kernel
+#check Quadrisecants.LaurentLine.test_of_rank
+#check Quadrisecants.LaurentMatrix.row_apply
+#check Quadrisecants.LaurentMatrix.map_row
+#check Quadrisecants.LaurentMatrix.forms_apply
+#check Quadrisecants.LaurentMatrix.zero_of_tests
+#check Quadrisecants.LaurentMatrix.zero_of_atOne
+#check Quadrisecants.LaurentMatrix.row_injective
+#check Quadrisecants.LaurentMatrix.augmented_zero
+#check Quadrisecants.LaurentMatrix.zero_of_augmented
+#check Quadrisecants.LaurentMatrix.detects_atOne
+#check Quadrisecants.LaurentMatrix.pack_coeff
+#check Quadrisecants.LaurentMatrix.pack_row_coeff
+#check Quadrisecants.LaurentMatrix.stacked_zero
+#check Quadrisecants.LaurentMatrix.byHeight_single
+#check Quadrisecants.LaurentMatrix.atOne_byHeight
+#check Quadrisecants.LaurentMatrix.zero_byHeight
+#check Quadrisecants.LaurentMatrix.stacked_byHeight
+#check Quadrisecants.Reclock.light_disk
+#check Quadrisecants.SupportDrop.LocallyIndicable.of_injective
+#check Quadrisecants.SupportDrop.LocallyIndicable.subgroup
+#check Quadrisecants.SupportDrop.LocallyIndicable.closure_height
+#check Quadrisecants.SupportDrop.LocallyIndicable.closure_heights
+#check Quadrisecants.Face.Crossing.thin_turn
+#check Quadrisecants.Face.Crossing.local_winding
+#check Quadrisecants.Jordan.loop_split
+#check Quadrisecants.Double.match_arcs
+#check Quadrisecants.Double.opposite_sector
+#check Quadrisecants.Double.Sheets.matching
+#check Quadrisecants.Face.bandTurn_split
+#check Quadrisecants.Face.Crossing.middle_turn
+#check Quadrisecants.Double.disk_off
+#check Quadrisecants.Double.sector_disjoint
+#check Quadrisecants.Double.halves_inj
+#check Quadrisecants.Angular.mem_swap_orderedZeros
+#check Quadrisecants.Face.BadBox.oriented_zeros
+#check Quadrisecants.Face.Crossing.phase_on
+#check Quadrisecants.Face.Crossing.vertical
+#check Quadrisecants.Face.jump_interval
+#check Quadrisecants.LocalImage.spans_kernel
+#check Quadrisecants.LocalImage.adjoined_line
+#check Quadrisecants.LocalImage.unit_height_boundary
+#check Quadrisecants.Face.disk_boundary
+#check Quadrisecants.Double.reindex_half
+#check Quadrisecants.Double.tails
+#check Quadrisecants.Double.tail_zero
+#check Quadrisecants.Double.tail_one
+#check Quadrisecants.Double.reconnect
+#check Quadrisecants.RestrictTests.eval_sum
+#check Quadrisecants.RestrictTests.eval_entries
+#check Quadrisecants.RestrictTests.restrict_kernel
+#check Quadrisecants.RestrictTests.finite_tests
+#check Quadrisecants.Face.Crossing.select_strip
+#check Quadrisecants.Shear.shear_apply
+#check Quadrisecants.Shear.shear_symm_apply
+#check Quadrisecants.Shear.mem_image_shear_iff
+#check Quadrisecants.Shear.exists_height
+#check Quadrisecants.Shear.mem_axis_iff
+#check Quadrisecants.Shear.straighten
+#check Quadrisecants.Shear.transfer_neighborhood
+#check Quadrisecants.Face.Edge.change_translate
+#check Quadrisecants.Face.bandTurn_translate
+#check Quadrisecants.Double.presentation
+#check Quadrisecants.Double.equivalent
+#check Quadrisecants.Double.straighten
+#check Quadrisecants.SupportDrop.subgroup_step
+#check Quadrisecants.SupportDrop.row_detects_aux
+#check Quadrisecants.SupportDrop.row_detects
+#check Quadrisecants.SupportDrop.detects
+#check Quadrisecants.SupportDrop.augmentation_action
+#check Quadrisecants.SupportDrop.endpoint_image
+#check Quadrisecants.Face.Edge.restrict
+#check Quadrisecants.Face.Crossing.clear_open
+#check Quadrisecants.Face.Crossing.clear_edges
+#check Quadrisecants.Face.Crossing.strip
+#check Quadrisecants.Face.Crossing.jump
+#check Quadrisecants.Face.Crossing.constant_on_strip
+#check Quadrisecants.SupportDrop.reps_nonempty
+#check Quadrisecants.SupportDrop.Reps.recover
+#check Quadrisecants.SupportDrop.Reps.residue_rep
+#check Quadrisecants.SupportDrop.Reps.height
+#check Quadrisecants.SupportDrop.Reps.residue_mul_rep
+#check Quadrisecants.SupportDrop.Reps.card_image_lt
+#check Quadrisecants.SupportDrop.Reps.coeff_slice
+#check Quadrisecants.SupportDrop.mem_rowSupport
+#check Quadrisecants.SupportDrop.Reps.stack_support
+#check Quadrisecants.SupportDrop.Reps.stack_ne_zero
+#check Quadrisecants.SupportDrop.Reps.stack_support_lt
+#check Quadrisecants.SupportDrop.includeKer_single
+#check Quadrisecants.SupportDrop.Reps.slice_single_same
+#check Quadrisecants.SupportDrop.Reps.slice_single_other
+#check Quadrisecants.SupportDrop.Reps.slice_includeKer_mul
+#check Quadrisecants.SupportDrop.Reps.reassemble
+#check Quadrisecants.SupportDrop.Reps.stack_product
+#check Quadrisecants.SupportDrop.Reps.augment_slice
+#check Quadrisecants.SupportDrop.Reps.augment_blocks
+#check Quadrisecants.SupportDrop.Reps.blocks_detect
+#check Quadrisecants.SupportDrop.rowSupport_nonempty
+#check Quadrisecants.SupportDrop.translate_row
+#check Quadrisecants.SupportDrop.exists_other_support
+#check Quadrisecants.SupportDrop.normalize_row
+#check Quadrisecants.TrivialAction.abelianD_of
+#check Quadrisecants.TrivialAction.toTensor_d
+#check Quadrisecants.TrivialAction.fromTensor_one_of
+#check Quadrisecants.TrivialAction.from_to
+#check Quadrisecants.TrivialAction.to_from
+#check Quadrisecants.TrivialAction.homologyEquiv_d
+#check Quadrisecants.TrivialAction.homologyEquiv_symm_of
+#check Quadrisecants.TrivialAction.augmentedForm_on_generator
+#check Quadrisecants.Face.DiskTheorem.straighten
+#check Quadrisecants.Face.DiskTheorem.flat
+#check Quadrisecants.Face.DiskTheorem.crossing
+#check Quadrisecants.Face.Crossing.shear
+#check Quadrisecants.Face.DiskTheorem.wild
+#check Quadrisecants.Face.integral_turn
+#check Quadrisecants.Face.Crossing.winding
+
+#print axioms Quadrisecants.Double.arc_domain
+#print axioms Quadrisecants.Double.arc_sector
+#print axioms Quadrisecants.Face.Lifts.change
+#print axioms Quadrisecants.Face.Edge.lift
+#print axioms Quadrisecants.Face.Edge.attach
+#print axioms Quadrisecants.Face.Edge.add
+#print axioms Quadrisecants.Face.turn_vertical
+#print axioms Quadrisecants.Face.turn_horizontal
+#print axioms Quadrisecants.Face.BoundaryLift.turn_zero
+#print axioms Quadrisecants.AxisCover.exists_intervals_and_rectangles
+#print axioms Quadrisecants.AxisCover.exists_intervals
+#print axioms Quadrisecants.AxisCover.exists_rectangles
+#print axioms Quadrisecants.Face.band_lift
+#print axioms Quadrisecants.Face.bandTurn_zero
+#print axioms Quadrisecants.Jordan.chord_inter
+#print axioms Quadrisecants.Jordan.boundary_collapse
+#print axioms Quadrisecants.Jordan.joined_fiber
+#print axioms Quadrisecants.Jordan.single_fiber
+#print axioms Quadrisecants.Double.arc_theorem
+#print axioms Quadrisecants.Jordan.chord_half
+#print axioms Quadrisecants.Reclock.clock
+#print axioms Quadrisecants.Reclock.continuous_θ
+#print axioms Quadrisecants.Reclock.norm_θ
+#print axioms Quadrisecants.Reclock.θ_zero
+#print axioms Quadrisecants.Reclock.θ_one
+#print axioms Quadrisecants.Reclock.range_θ
+#print axioms Quadrisecants.Reclock.θ_eq_iff
+#print axioms Quadrisecants.Reclock.clock_disk
+#print axioms Quadrisecants.Reclock.clock_fiber
+#print axioms Quadrisecants.Reclock.clock_light
+#print axioms Quadrisecants.Reclock.surjective_of_clock
+#print axioms Quadrisecants.Reclock.no_open_collapse
+#print axioms Quadrisecants.Double.move_center
+#print axioms Quadrisecants.Double.extend_boundary
+#print axioms Quadrisecants.CosetRetract.reps_complement
+#print axioms Quadrisecants.CosetRetract.one_mem_reps
+#print axioms Quadrisecants.CosetRetract.residue_mul
+#print axioms Quadrisecants.CosetRetract.residue_mul_rep
+#print axioms Quadrisecants.CosetRetract.residue_subtype
+#print axioms Quadrisecants.CosetRetract.r_single
+#print axioms Quadrisecants.CosetRetract.r_single_mul_rep
+#print axioms Quadrisecants.CosetRetract.augmentation_r
+#print axioms Quadrisecants.CosetRetract.inclusion_single
+#print axioms Quadrisecants.CosetRetract.r_inclusion
+#print axioms Quadrisecants.CosetRetract.r_inclusion_mul
+#print axioms Quadrisecants.CosetRetract.inclusion_r
+#print axioms Quadrisecants.CosetRetract.coeff_r_of_supported
+#print axioms Quadrisecants.CosetRetract.r_mul_of_supported
+#print axioms Quadrisecants.Face.Crossing.intervals
+#print axioms Quadrisecants.Face.Crossing.cover
+#print axioms Quadrisecants.Face.Crossing.edges
+#print axioms Quadrisecants.LocalImage.onto_of_unit
+#print axioms Quadrisecants.LocalImage.cyclic_image
+#print axioms Quadrisecants.Jordan.two_paths
+#print axioms Quadrisecants.Face.disk_data
+#print axioms Quadrisecants.Face.DiskData.unique
+#print axioms Quadrisecants.Face.DiskTheorem.extension
+#print axioms Quadrisecants.Face.DiskTheorem.arc_boundary
+#print axioms Quadrisecants.Reclock.disk_factor
+#print axioms Quadrisecants.Double.presentation_equiv
+#print axioms Quadrisecants.Double.two_arcs
+#print axioms Quadrisecants.Face.Crossing.focus
+#print axioms Quadrisecants.Face.graph_tube
+#print axioms Quadrisecants.SupportDrop.Reps.extraBlocks_detect
+#print axioms Quadrisecants.LocalImage.height_rows
+#print axioms Quadrisecants.LocalImage.height_test
+#print axioms Quadrisecants.SupportDrop.Reps.slice_heightZero
+#print axioms Quadrisecants.SupportDrop.Reps.stack_heightZero
+#print axioms Quadrisecants.SupportDrop.Reps.extraBlocks_zero
+#print axioms Quadrisecants.Jordan.domain_bounds
+#print axioms Quadrisecants.Jordan.arc_boundary
+#print axioms Quadrisecants.Jordan.both_front
+#print axioms Quadrisecants.Jordan.path_of_poles
+#print axioms Quadrisecants.Jordan.cut_lift
+#print axioms Quadrisecants.Jordan.no_radial_lift
+#print axioms Quadrisecants.Jordan.split_of_lifts
+#print axioms Quadrisecants.Jordan.side_of_partition
+#print axioms Quadrisecants.Jordan.Side.contain
+#print axioms Quadrisecants.Jordan.free_side
+#print axioms Quadrisecants.Jordan.trace
+#print axioms Quadrisecants.Jordan.mid_time
+#print axioms Quadrisecants.Jordan.other
+#print axioms Quadrisecants.Jordan.open_split
+#print axioms Quadrisecants.Jordan.split
+#print axioms Quadrisecants.Face.jump_support
+#print axioms Quadrisecants.LaurentBlocks.augmented_kernel_iff
+#print axioms Quadrisecants.LaurentBlocks.blocks_kernel
+#print axioms Quadrisecants.LaurentBlocks.detects_of_rows
+#print axioms Quadrisecants.LaurentBlocks.rows_of_detects
+#print axioms Quadrisecants.LaurentLine.boundary_apply
+#print axioms Quadrisecants.LaurentLine.boundary_specializes
+#print axioms Quadrisecants.LaurentLine.test
+#print axioms Quadrisecants.LaurentLine.nonzero_coordinate
+#print axioms Quadrisecants.LaurentLine.specialize_kernel
+#print axioms Quadrisecants.LaurentLine.test_of_rank
+#print axioms Quadrisecants.LaurentMatrix.row_apply
+#print axioms Quadrisecants.LaurentMatrix.map_row
+#print axioms Quadrisecants.LaurentMatrix.forms_apply
+#print axioms Quadrisecants.LaurentMatrix.zero_of_tests
+#print axioms Quadrisecants.LaurentMatrix.zero_of_atOne
+#print axioms Quadrisecants.LaurentMatrix.row_injective
+#print axioms Quadrisecants.LaurentMatrix.augmented_zero
+#print axioms Quadrisecants.LaurentMatrix.zero_of_augmented
+#print axioms Quadrisecants.LaurentMatrix.detects_atOne
+#print axioms Quadrisecants.LaurentMatrix.pack_coeff
+#print axioms Quadrisecants.LaurentMatrix.pack_row_coeff
+#print axioms Quadrisecants.LaurentMatrix.stacked_zero
+#print axioms Quadrisecants.LaurentMatrix.byHeight_single
+#print axioms Quadrisecants.LaurentMatrix.atOne_byHeight
+#print axioms Quadrisecants.LaurentMatrix.zero_byHeight
+#print axioms Quadrisecants.LaurentMatrix.stacked_byHeight
+#print axioms Quadrisecants.Reclock.light_disk
+#print axioms Quadrisecants.SupportDrop.LocallyIndicable.of_injective
+#print axioms Quadrisecants.SupportDrop.LocallyIndicable.subgroup
+#print axioms Quadrisecants.SupportDrop.LocallyIndicable.closure_height
+#print axioms Quadrisecants.SupportDrop.LocallyIndicable.closure_heights
+#print axioms Quadrisecants.Face.Crossing.thin_turn
+#print axioms Quadrisecants.Face.Crossing.local_winding
+#print axioms Quadrisecants.Jordan.loop_split
+#print axioms Quadrisecants.Double.match_arcs
+#print axioms Quadrisecants.Double.opposite_sector
+#print axioms Quadrisecants.Double.Sheets.matching
+#print axioms Quadrisecants.Face.bandTurn_split
+#print axioms Quadrisecants.Face.Crossing.middle_turn
+#print axioms Quadrisecants.Double.disk_off
+#print axioms Quadrisecants.Double.sector_disjoint
+#print axioms Quadrisecants.Double.halves_inj
+#print axioms Quadrisecants.Angular.mem_swap_orderedZeros
+#print axioms Quadrisecants.Face.BadBox.oriented_zeros
+#print axioms Quadrisecants.Face.Crossing.phase_on
+#print axioms Quadrisecants.Face.Crossing.vertical
+#print axioms Quadrisecants.Face.jump_interval
+#print axioms Quadrisecants.LocalImage.spans_kernel
+#print axioms Quadrisecants.LocalImage.adjoined_line
+#print axioms Quadrisecants.LocalImage.unit_height_boundary
+#print axioms Quadrisecants.Face.disk_boundary
+#print axioms Quadrisecants.Double.reindex_half
+#print axioms Quadrisecants.Double.tails
+#print axioms Quadrisecants.Double.tail_zero
+#print axioms Quadrisecants.Double.tail_one
+#print axioms Quadrisecants.Double.reconnect
+#print axioms Quadrisecants.RestrictTests.eval_sum
+#print axioms Quadrisecants.RestrictTests.eval_entries
+#print axioms Quadrisecants.RestrictTests.restrict_kernel
+#print axioms Quadrisecants.RestrictTests.finite_tests
+#print axioms Quadrisecants.Face.Crossing.select_strip
+#print axioms Quadrisecants.Shear.shear_apply
+#print axioms Quadrisecants.Shear.shear_symm_apply
+#print axioms Quadrisecants.Shear.mem_image_shear_iff
+#print axioms Quadrisecants.Shear.exists_height
+#print axioms Quadrisecants.Shear.mem_axis_iff
+#print axioms Quadrisecants.Shear.straighten
+#print axioms Quadrisecants.Shear.transfer_neighborhood
+#print axioms Quadrisecants.Face.Edge.change_translate
+#print axioms Quadrisecants.Face.bandTurn_translate
+#print axioms Quadrisecants.Double.presentation
+#print axioms Quadrisecants.Double.equivalent
+#print axioms Quadrisecants.Double.straighten
+#print axioms Quadrisecants.SupportDrop.subgroup_step
+#print axioms Quadrisecants.SupportDrop.row_detects_aux
+#print axioms Quadrisecants.SupportDrop.row_detects
+#print axioms Quadrisecants.SupportDrop.detects
+#print axioms Quadrisecants.SupportDrop.augmentation_action
+#print axioms Quadrisecants.SupportDrop.endpoint_image
+#print axioms Quadrisecants.Face.Edge.restrict
+#print axioms Quadrisecants.Face.Crossing.clear_open
+#print axioms Quadrisecants.Face.Crossing.clear_edges
+#print axioms Quadrisecants.Face.Crossing.strip
+#print axioms Quadrisecants.Face.Crossing.jump
+#print axioms Quadrisecants.Face.Crossing.constant_on_strip
+#print axioms Quadrisecants.SupportDrop.reps_nonempty
+#print axioms Quadrisecants.SupportDrop.Reps.recover
+#print axioms Quadrisecants.SupportDrop.Reps.residue_rep
+#print axioms Quadrisecants.SupportDrop.Reps.height
+#print axioms Quadrisecants.SupportDrop.Reps.residue_mul_rep
+#print axioms Quadrisecants.SupportDrop.Reps.card_image_lt
+#print axioms Quadrisecants.SupportDrop.Reps.coeff_slice
+#print axioms Quadrisecants.SupportDrop.mem_rowSupport
+#print axioms Quadrisecants.SupportDrop.Reps.stack_support
+#print axioms Quadrisecants.SupportDrop.Reps.stack_ne_zero
+#print axioms Quadrisecants.SupportDrop.Reps.stack_support_lt
+#print axioms Quadrisecants.SupportDrop.includeKer_single
+#print axioms Quadrisecants.SupportDrop.Reps.slice_single_same
+#print axioms Quadrisecants.SupportDrop.Reps.slice_single_other
+#print axioms Quadrisecants.SupportDrop.Reps.slice_includeKer_mul
+#print axioms Quadrisecants.SupportDrop.Reps.reassemble
+#print axioms Quadrisecants.SupportDrop.Reps.stack_product
+#print axioms Quadrisecants.SupportDrop.Reps.augment_slice
+#print axioms Quadrisecants.SupportDrop.Reps.augment_blocks
+#print axioms Quadrisecants.SupportDrop.Reps.blocks_detect
+#print axioms Quadrisecants.SupportDrop.rowSupport_nonempty
+#print axioms Quadrisecants.SupportDrop.translate_row
+#print axioms Quadrisecants.SupportDrop.exists_other_support
+#print axioms Quadrisecants.SupportDrop.normalize_row
+#print axioms Quadrisecants.TrivialAction.abelianD_of
+#print axioms Quadrisecants.TrivialAction.toTensor_d
+#print axioms Quadrisecants.TrivialAction.fromTensor_one_of
+#print axioms Quadrisecants.TrivialAction.from_to
+#print axioms Quadrisecants.TrivialAction.to_from
+#print axioms Quadrisecants.TrivialAction.homologyEquiv_d
+#print axioms Quadrisecants.TrivialAction.homologyEquiv_symm_of
+#print axioms Quadrisecants.TrivialAction.augmentedForm_on_generator
+#print axioms Quadrisecants.Face.DiskTheorem.straighten
+#print axioms Quadrisecants.Face.DiskTheorem.flat
+#print axioms Quadrisecants.Face.DiskTheorem.crossing
+#print axioms Quadrisecants.Face.Crossing.shear
+#print axioms Quadrisecants.Face.DiskTheorem.wild
+#print axioms Quadrisecants.Face.integral_turn
+#print axioms Quadrisecants.Face.Crossing.winding
