@@ -1364,3 +1364,223 @@ open Quadrisecants
 #print axioms Quadrisecants.Trace.transfer
 #print axioms Quadrisecants.Face.DiskTheorem.wild_family_coords
 #print axioms Quadrisecants.Face.DiskTheorem.wild_patch_coords
+
+-- The moving angular diagram, the integer index and affine descent
+
+#check Quadrisecants.Grid.Edges.reduce_curl
+#check Quadrisecants.Grid.blocks
+#check Quadrisecants.Grid.pair_reduce
+#check Quadrisecants.Grid.inc_refine
+#check Quadrisecants.Grid.reduce_h
+#check Quadrisecants.Grid.reduce_v
+#check Quadrisecants.Grid.exposed.le
+#check Quadrisecants.Grid.exposed.conflict
+#check Quadrisecants.Grid.Diagram.slice
+#check Quadrisecants.Grid.Diagram.along
+#check Quadrisecants.Grid.telescope
+#check Quadrisecants.Grid.cancel
+#check Quadrisecants.Grid.compare
+#check Quadrisecants.Grid.adj_eq
+#check Quadrisecants.Grid.inc_eq
+#check Quadrisecants.Grid.changeArg_perturb
+#check Quadrisecants.Grid.inc_perturb
+#check Quadrisecants.Grid.inc_add
+#check Quadrisecants.Grid.inc_chain
+#check Quadrisecants.Trace.LocalIndex.surjective
+#check Quadrisecants.Grid.Diagram.count_stable
+#check Quadrisecants.Grid.Diagram.full
+#check Quadrisecants.Grid.Diagram.full_turn
+#check Quadrisecants.Grid.Diagram.full_nonzero
+#check Quadrisecants.Grid.Diagram.constant
+#check Quadrisecants.Grid.Diagram.localIndex
+#check Quadrisecants.Grid.marks_fine
+#check Quadrisecants.Grid.Marks.near
+#check Quadrisecants.Grid.node_zero
+#check Quadrisecants.Grid.node_last
+#check Quadrisecants.Grid.node_mono
+#check Quadrisecants.Grid.node_mul
+#check Quadrisecants.Grid.node_mem
+#check Quadrisecants.Grid.span_sub
+#check Quadrisecants.Grid.block_lt
+#check Quadrisecants.Grid.cell_sub
+#check Quadrisecants.Grid.span_refine
+#check Quadrisecants.Grid.cell_refine
+#check Quadrisecants.Grid.node_step
+#check Quadrisecants.Grid.dist_le_span
+#check Quadrisecants.Grid.fine
+#check Quadrisecants.Grid.unit_edge
+#check Quadrisecants.Grid.circulation_eq
+#check Quadrisecants.Grid.circulation_zero
+#check Quadrisecants.Grid.inc_near
+#check Quadrisecants.Grid.horizontal
+#check Quadrisecants.Grid.vertical
+#check Quadrisecants.Grid.Diagram.horizontal_ne
+#check Quadrisecants.Grid.Diagram.vertical_ne
+#check Quadrisecants.Grid.Diagram.value_near
+#check Quadrisecants.Grid.Diagram.support
+#check Quadrisecants.Grid.Diagram.horizontal_edge
+#check Quadrisecants.Grid.Diagram.vertical_edge
+#check Quadrisecants.Grid.Diagram.refine_value
+#check Quadrisecants.Grid.Diagram.available
+#check Quadrisecants.Grid.Diagram.independent
+#check Quadrisecants.Grid.Diagram.count_eq
+#check Quadrisecants.Grid.Diagram.count_empty
+#check Quadrisecants.Grid.Diagram.count_congr
+#check Quadrisecants.Grid.Diagram.count_add
+#check Quadrisecants.Family.Chart.open_zone
+#check Quadrisecants.Family.Chart.ψ_read_direction
+#check Quadrisecants.Family.Chart.ψ_read
+#check Quadrisecants.Family.Chart.ψ_mem_zone
+#check Quadrisecants.Family.Chart.read_ψ
+#check Quadrisecants.Family.Chart.direction_mem_zone
+#check Quadrisecants.Family.Chart.read_direction
+#check Quadrisecants.Family.Chart.continuousOn_read
+#check Quadrisecants.Family.Chart.open_range
+#check Quadrisecants.Family.Chart.stable
+#check Quadrisecants.Family.View.to_zone
+#check Quadrisecants.Family.View.read_point
+#check Quadrisecants.Family.View.moving
+#check Quadrisecants.Columns.movingHeight_zero
+#check Quadrisecants.Columns.movingHeight_lt
+#check Quadrisecants.Columns.u_movingHeight
+#check Quadrisecants.Columns.point_injective
+#check Quadrisecants.Columns.point_movingHeight_sub
+#check Quadrisecants.Columns.point_movingHeight_iff
+#check Quadrisecants.Columns.height_le_norm
+#check Quadrisecants.Columns.movingHeight_le_norm
+#check Quadrisecants.Columns.eq_movingHeight
+#check Quadrisecants.Columns.point_eq_iff_movingHeight
+#check Quadrisecants.Columns.direction_iff_existsUnique_point
+#check Quadrisecants.Columns.direction_iff_exists_point
+#check Quadrisecants.Columns.movingHeight_continuousAt
+#check Quadrisecants.Columns.movingHeight_continuous
+#check Quadrisecants.Columns.movingHeight_uniform
+#check Quadrisecants.Family.Index.congr
+#check Quadrisecants.Family.Patch.Moving.index
+#check Quadrisecants.Family.Patch.Moving.source_sub
+#check Quadrisecants.Family.Patch.Moving.avoids
+#check Quadrisecants.Family.Patch.Moving.open_source
+#check Quadrisecants.Family.Patch.Moving.restricted_hit
+#check Quadrisecants.Family.Patch.Moving.diagram
+#check Quadrisecants.Family.Patch.Moving.nonzero
+#check Quadrisecants.Family.Patch.Moving.fixed_total
+#check Quadrisecants.Family.Patch.Moving.covers
+#check Quadrisecants.Family.Patch.Moving.contained
+#check Quadrisecants.Family.Patch.Moving.localIndex
+#check Quadrisecants.Family.Patch.d_zero
+#check Quadrisecants.Family.Patch.level_zero
+#check Quadrisecants.Family.Patch.moving
+#check Quadrisecants.Family.Patch.Moving.level_le_norm
+#check Quadrisecants.Family.Patch.Moving.graph
+#check Quadrisecants.Family.Patch.Moving.transfer
+#check Quadrisecants.Face.DiskTheorem.wild_transfer
+
+#print axioms Quadrisecants.Grid.Edges.reduce_curl
+#print axioms Quadrisecants.Grid.blocks
+#print axioms Quadrisecants.Grid.pair_reduce
+#print axioms Quadrisecants.Grid.inc_refine
+#print axioms Quadrisecants.Grid.reduce_h
+#print axioms Quadrisecants.Grid.reduce_v
+#print axioms Quadrisecants.Grid.exposed.le
+#print axioms Quadrisecants.Grid.exposed.conflict
+#print axioms Quadrisecants.Grid.Diagram.slice
+#print axioms Quadrisecants.Grid.Diagram.along
+#print axioms Quadrisecants.Grid.telescope
+#print axioms Quadrisecants.Grid.cancel
+#print axioms Quadrisecants.Grid.compare
+#print axioms Quadrisecants.Grid.adj_eq
+#print axioms Quadrisecants.Grid.inc_eq
+#print axioms Quadrisecants.Grid.changeArg_perturb
+#print axioms Quadrisecants.Grid.inc_perturb
+#print axioms Quadrisecants.Grid.inc_add
+#print axioms Quadrisecants.Grid.inc_chain
+#print axioms Quadrisecants.Trace.LocalIndex.surjective
+#print axioms Quadrisecants.Grid.Diagram.count_stable
+#print axioms Quadrisecants.Grid.Diagram.full
+#print axioms Quadrisecants.Grid.Diagram.full_turn
+#print axioms Quadrisecants.Grid.Diagram.full_nonzero
+#print axioms Quadrisecants.Grid.Diagram.constant
+#print axioms Quadrisecants.Grid.Diagram.localIndex
+#print axioms Quadrisecants.Grid.marks_fine
+#print axioms Quadrisecants.Grid.Marks.near
+#print axioms Quadrisecants.Grid.node_zero
+#print axioms Quadrisecants.Grid.node_last
+#print axioms Quadrisecants.Grid.node_mono
+#print axioms Quadrisecants.Grid.node_mul
+#print axioms Quadrisecants.Grid.node_mem
+#print axioms Quadrisecants.Grid.span_sub
+#print axioms Quadrisecants.Grid.block_lt
+#print axioms Quadrisecants.Grid.cell_sub
+#print axioms Quadrisecants.Grid.span_refine
+#print axioms Quadrisecants.Grid.cell_refine
+#print axioms Quadrisecants.Grid.node_step
+#print axioms Quadrisecants.Grid.dist_le_span
+#print axioms Quadrisecants.Grid.fine
+#print axioms Quadrisecants.Grid.unit_edge
+#print axioms Quadrisecants.Grid.circulation_eq
+#print axioms Quadrisecants.Grid.circulation_zero
+#print axioms Quadrisecants.Grid.inc_near
+#print axioms Quadrisecants.Grid.horizontal
+#print axioms Quadrisecants.Grid.vertical
+#print axioms Quadrisecants.Grid.Diagram.horizontal_ne
+#print axioms Quadrisecants.Grid.Diagram.vertical_ne
+#print axioms Quadrisecants.Grid.Diagram.value_near
+#print axioms Quadrisecants.Grid.Diagram.support
+#print axioms Quadrisecants.Grid.Diagram.horizontal_edge
+#print axioms Quadrisecants.Grid.Diagram.vertical_edge
+#print axioms Quadrisecants.Grid.Diagram.refine_value
+#print axioms Quadrisecants.Grid.Diagram.available
+#print axioms Quadrisecants.Grid.Diagram.independent
+#print axioms Quadrisecants.Grid.Diagram.count_eq
+#print axioms Quadrisecants.Grid.Diagram.count_empty
+#print axioms Quadrisecants.Grid.Diagram.count_congr
+#print axioms Quadrisecants.Grid.Diagram.count_add
+#print axioms Quadrisecants.Family.Chart.open_zone
+#print axioms Quadrisecants.Family.Chart.ψ_read_direction
+#print axioms Quadrisecants.Family.Chart.ψ_read
+#print axioms Quadrisecants.Family.Chart.ψ_mem_zone
+#print axioms Quadrisecants.Family.Chart.read_ψ
+#print axioms Quadrisecants.Family.Chart.direction_mem_zone
+#print axioms Quadrisecants.Family.Chart.read_direction
+#print axioms Quadrisecants.Family.Chart.continuousOn_read
+#print axioms Quadrisecants.Family.Chart.open_range
+#print axioms Quadrisecants.Family.Chart.stable
+#print axioms Quadrisecants.Family.View.to_zone
+#print axioms Quadrisecants.Family.View.read_point
+#print axioms Quadrisecants.Family.View.moving
+#print axioms Quadrisecants.Columns.movingHeight_zero
+#print axioms Quadrisecants.Columns.movingHeight_lt
+#print axioms Quadrisecants.Columns.u_movingHeight
+#print axioms Quadrisecants.Columns.point_injective
+#print axioms Quadrisecants.Columns.point_movingHeight_sub
+#print axioms Quadrisecants.Columns.point_movingHeight_iff
+#print axioms Quadrisecants.Columns.height_le_norm
+#print axioms Quadrisecants.Columns.movingHeight_le_norm
+#print axioms Quadrisecants.Columns.eq_movingHeight
+#print axioms Quadrisecants.Columns.point_eq_iff_movingHeight
+#print axioms Quadrisecants.Columns.direction_iff_existsUnique_point
+#print axioms Quadrisecants.Columns.direction_iff_exists_point
+#print axioms Quadrisecants.Columns.movingHeight_continuousAt
+#print axioms Quadrisecants.Columns.movingHeight_continuous
+#print axioms Quadrisecants.Columns.movingHeight_uniform
+#print axioms Quadrisecants.Family.Index.congr
+#print axioms Quadrisecants.Family.Patch.Moving.index
+#print axioms Quadrisecants.Family.Patch.Moving.source_sub
+#print axioms Quadrisecants.Family.Patch.Moving.avoids
+#print axioms Quadrisecants.Family.Patch.Moving.open_source
+#print axioms Quadrisecants.Family.Patch.Moving.restricted_hit
+#print axioms Quadrisecants.Family.Patch.Moving.diagram
+#print axioms Quadrisecants.Family.Patch.Moving.nonzero
+#print axioms Quadrisecants.Family.Patch.Moving.fixed_total
+#print axioms Quadrisecants.Family.Patch.Moving.covers
+#print axioms Quadrisecants.Family.Patch.Moving.contained
+#print axioms Quadrisecants.Family.Patch.Moving.localIndex
+#print axioms Quadrisecants.Family.Patch.d_zero
+#print axioms Quadrisecants.Family.Patch.level_zero
+#print axioms Quadrisecants.Family.Patch.moving
+#print axioms Quadrisecants.Family.Patch.Moving.level_le_norm
+#print axioms Quadrisecants.Family.Patch.Moving.graph
+#print axioms Quadrisecants.Family.Patch.Moving.transfer
+#print axioms Quadrisecants.Face.DiskTheorem.wild_transfer
+#check Quadrisecants.Face.DiskTheorem.arc_transfer
+#print axioms Quadrisecants.Face.DiskTheorem.arc_transfer

@@ -1,5 +1,7 @@
 # Public Lean sources for the wild-knot argument
 
+The current [moving viewpoint proof](Quadrisecants/MovingTransfer.lean) uses planar winding for transfer. The sections below on second cohomology and suspension record an earlier approach. Neither is a prerequisite for the present formalization of affine descent. The topological steps that realize the affine systems and their periods still need proofs. See the [current scope](README.md) for the distinction between inputs and conclusions.
+
 This is a source-level comparison of declarations and hypotheses. The library builds against Mathlib. No Tau Ceti theorem is imported by this package. A gap below means the inspected sources did not yield a theorem with all the required hypotheses. It makes no claim about every public repository.
 
 ## Planar separation and straightening
@@ -97,7 +99,7 @@ The last row is a separate [surface-classification project](https://github.com/m
 | [`TauCeti.AlgebraicTopology.Cohomology.ConnectedMap`](https://github.com/TauCetiProject/TauCeti/blob/0cd6d2dfa0234c34a906974f211ac745f8479110/TauCeti/AlgebraicTopology/Cohomology/ConnectedMap.lean#L316-L325) | `ContinuousMap.IsNConnected.mono_twistedCohomologyMap` | An n-connected map and projective fibres give a monomorphism for m ≤ n in the cohomology of linear forms on twisted chains. This is not automatically the Direct theory for arbitrary coefficient fibres. |
 | [`ClassificationOfSurfaces.EvalStatement`](https://github.com/mccorvie/classification-of-surfaces/blob/e3c7230fe78d7b056a415d9ecae6f77887046b32/ClassificationOfSurfaces/EvalStatement.lean#L17-L31) | `LeanEval.Topology.ClassificationOfSurfaces.classification_of_surfaces` | Compact connected Hausdorff S with ChartedSpace (EuclideanHalfSpace 2) S and IsManifold (modelWithCornersEuclideanHalfSpace 2) 0 S. Returns sphere or a polygonal quotient. Converting these quotients to homology ranks, annuli or disks still takes work. |
 
-## Transfer and end arguments still to implement
+## Earlier cohomological transfer strategy and outstanding end arguments
 
 - **Transfer.** The [singular covering transfer](https://github.com/TauCetiProject/TauCeti/blob/0cd6d2dfa0234c34a906974f211ac745f8479110/TauCeti/AlgebraicTopology/Singular/Transfer/Degree.lean) requires a finite-fibre covering, and the [twisted Morse Umkehr degree formula](https://github.com/TauCetiProject/TauCeti/blob/0cd6d2dfa0234c34a906974f211ac745f8479110/TauCeti/Geometry/Manifold/Morse/DG/Umkehr/Twisted/Degree.lean) works with compact boundaryless manifolds. Neither suffices for the arbitrary continuous graph map over an open target. Keep the original box Q, with Γ closed in O × Q and disjoint from O × ∂Q. Use the direct relative cup and excision maps to land in Hⁱ⁺³(O × Q,O × ∂Q;pr₁*L). This avoids adding a point at infinity.
 - **Suspension.** A route to the missing local-system suspension starts from (X,A) = (O,∅). In X′ = X × [0,1], set B = (A × [0,1]) ∪ (X × {0}) and A′ = B ∪ (X × {1}). The pair (X′,B) has zero cohomology by contracting the interval to the bottom on both spaces. Excision of a lower collar and retraction to the top identify Hⁱ(A′,B) with Hⁱ(X,A). The triple connecting isomorphism gives Hⁱ⁺¹(X′,A′). Iterate three times. Still prove compatibility with cup by base classes, restriction, coefficient maps and orientation degree. This is a proposed construction.
