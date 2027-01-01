@@ -1584,3 +1584,307 @@ open Quadrisecants
 #print axioms Quadrisecants.Face.DiskTheorem.wild_transfer
 #check Quadrisecants.Face.DiskTheorem.arc_transfer
 #print axioms Quadrisecants.Face.DiskTheorem.arc_transfer
+
+-- Monodromy, the universal lift, tail tests and the finite cut
+
+#check Quadrisecants.Trace.System.transport_refl
+#check Quadrisecants.Trace.System.transport_trans
+#check Quadrisecants.Trace.System.transport_chart
+#check Quadrisecants.Trace.chart_induction_on
+#check Quadrisecants.Trace.chart_induction
+#check Quadrisecants.Trace.System.affine
+#check Quadrisecants.Trace.System.transport_affine
+#check Quadrisecants.Trace.System.transport_project
+#check Quadrisecants.Trace.System.transport_origin
+#check Quadrisecants.AffinePeriod.Transport.shift_id
+#check Quadrisecants.AffinePeriod.Transport.shift_inv
+#check Quadrisecants.AffinePeriod.Transport.shift_eqToHom
+#check Quadrisecants.AffinePeriod.base_eq
+#check Quadrisecants.AffinePeriod.base_base
+#check Quadrisecants.AffinePeriod.Transport.shift_spoke_base
+#check Quadrisecants.AffinePeriod.back_loop
+#check Quadrisecants.AffinePeriod.back_comp
+#check Quadrisecants.AffinePeriod.Period.extend_loop
+#check Quadrisecants.AffinePeriod.Transport.close
+#check Quadrisecants.AffinePeriod.Lift.natural
+#check Quadrisecants.AffinePeriod.Lift.projects_loop
+#check Quadrisecants.AffinePeriod.Period.lift_loop
+#check Quadrisecants.AffinePeriod.Period.lift_origin
+#check Quadrisecants.AffinePeriod.Lift.Iso.natural
+#check Quadrisecants.AffinePeriod.Lift.Iso.projects
+#check Quadrisecants.AffinePeriod.Lift.compare_base
+#check Quadrisecants.AffinePeriod.Lift.Iso.unique
+#check Quadrisecants.AffinePeriod.Lift.iso_of_same
+#check Quadrisecants.AffinePeriod.Lift.iso_iff
+#check Quadrisecants.AffinePeriod.Deck.shift_loop
+#check Quadrisecants.AffinePeriod.Deck.pull_loop
+#check Quadrisecants.AffinePeriod.Deck.pull_iso
+#check Quadrisecants.AffinePeriod.Deck.comparison_iff
+#check Quadrisecants.AffinePeriod.from_splitting
+#check Quadrisecants.AffinePeriod.from_overlap
+#check Quadrisecants.Trace.BasedFrame.exists_frame
+#check Quadrisecants.Trace.BasedFrame.word_trans
+#check Quadrisecants.Trace.BasedFrame.word_chart
+#check Quadrisecants.Trace.BasedFrame.word_loop
+#check Quadrisecants.Trace.BasedFrame.change_self
+#check Quadrisecants.Trace.BasedFrame.change_mul
+#check Quadrisecants.Trace.BasedFrame.change_along
+#check Quadrisecants.Trace.BasedFrame.locally
+#check Quadrisecants.CutLabels.detects_image
+#check Quadrisecants.CutLabels.DetectsCharacters.retract_bot
+#check Quadrisecants.CutLabels.splitsAway_of_factors
+#check Quadrisecants.CutLabels.DetectsCharacters.collapse
+#check Quadrisecants.CutLabels.mem_labels_of_zero
+#check Quadrisecants.CutLabels.zeroGroup_spec
+#check Quadrisecants.CutLabels.ZeroStabilizer.surface
+#check Quadrisecants.CutLabels.ZeroStabilizer.labels
+#check Quadrisecants.CutLabels.finite_cut
+#check Quadrisecants.CutLabels.eval_action
+#check Quadrisecants.CutLabels.constant_on_fibers
+#check Quadrisecants.CutLabels.factor
+#check Quadrisecants.CutLabels.descend_cut
+#check Quadrisecants.CutLabels.finite_image
+#check Quadrisecants.CutLabels.finite_of_descent
+#check Quadrisecants.CutLabels.D_crossed
+#check Quadrisecants.CutLabels.D_generator
+#check Quadrisecants.CutLabels.vanish_closure
+#check Quadrisecants.CutLabels.D_closure
+#check Quadrisecants.CutLabels.subgroup_fg
+#check Quadrisecants.CutLabels.image_mem
+#check Quadrisecants.CutLabels.edge_zero
+#check Quadrisecants.CutLabels.boundary_single
+#check Quadrisecants.CutLabels.boundary_delete
+#check Quadrisecants.CutLabels.D_boundary
+#check Quadrisecants.CutLabels.translate_single
+#check Quadrisecants.CutLabels.translate_apply
+#check Quadrisecants.CutLabels.translate_projection
+#check Quadrisecants.CutLabels.mass_single
+#check Quadrisecants.CutLabels.mass_projection
+#check Quadrisecants.CutLabels.augmentation_boundary
+#check Quadrisecants.CutLabels.mass_vertex
+#check Quadrisecants.CutLabels.vertex_support
+#check Quadrisecants.CutLabels.vertex_equivariant
+#check Quadrisecants.CutLabels.stabilizes_support
+#check Quadrisecants.CutLabels.finite_index
+#check Quadrisecants.CutLabels.fg_image
+#check Quadrisecants.CutLabels.fg_extension
+#check Quadrisecants.CutLabels.retract_fg
+#check Quadrisecants.CutLabels.vertex_finite_index
+#check Quadrisecants.CutLabels.vertex_fg
+#check Quadrisecants.CutLabels.trim_coeff
+#check Quadrisecants.CutLabels.trim_one
+#check Quadrisecants.CutLabels.trim_left
+#check Quadrisecants.CutLabels.trim_right
+#check Quadrisecants.CutLabels.trim_inclusion
+#check Quadrisecants.CutLabels.restrict_apply
+#check Quadrisecants.CutLabels.restrict_single
+#check Quadrisecants.CutLabels.restrict_smul
+#check Quadrisecants.CutLabels.incl_apply
+#check Quadrisecants.CutLabels.restrict_incl
+#check Quadrisecants.CutLabels.incl_injective
+#check Quadrisecants.CutLabels.incl_smul
+#check Quadrisecants.CutLabels.restrict_relation
+#check Quadrisecants.CutLabels.restrict_relations
+#check Quadrisecants.CutLabels.zH_crossed
+#check Quadrisecants.CutLabels.zH_mkQ
+#check Quadrisecants.CutLabels.restrict_lift
+#check Quadrisecants.CutLabels.range_vertex_fg
+#check Quadrisecants.Trace.BasedFrame.images
+#check Quadrisecants.Trace.BasedFrame.system
+#check Quadrisecants.Trace.BasedFrame.transport_word
+#check Quadrisecants.Trace.BasedFrame.transport_loop
+#check Quadrisecants.Trace.BasedFrame.of_descent
+#check Quadrisecants.Trace.BasedFrame.descent_of_cuts
+#check Quadrisecants.Trace.BasedFrame.crossed_lift
+#check Quadrisecants.Trace.BasedFrame.linear_system
+#check Quadrisecants.Trace.BasedFrame.linear_loop
+#check Quadrisecants.Trace.BasedFrame.affine_one
+#check Quadrisecants.Trace.BasedFrame.affine_mul
+#check Quadrisecants.Trace.BasedFrame.offset_system
+#check Quadrisecants.Trace.BasedFrame.offset_loop
+#check Quadrisecants.Trace.loopImage_iff
+#check Quadrisecants.Trace.loopImage_mono
+#check Quadrisecants.Projective.linearAction_apply
+#check Quadrisecants.Projective.rationalMap_apply
+#check Quadrisecants.Projective.one_section
+#check Quadrisecants.Projective.one_lift
+#check Quadrisecants.Projective.one_lift_iff
+#check Quadrisecants.Trace.BasedFrame.lift_scalar
+#check Quadrisecants.Trace.BasedFrame.form_eq
+#check Quadrisecants.Family.Patch.Moving.projective
+#check Quadrisecants.Family.Patch.Moving.images
+#check Quadrisecants.Family.Patch.Moving.endpoint
+#check Quadrisecants.Family.Patch.Moving.interior_image
+#check Quadrisecants.TailEvaluation.side
+#check Quadrisecants.TailEvaluation.endpoint_difference
+#check Quadrisecants.TailEvaluation.normalize_apply
+#check Quadrisecants.TailEvaluation.normalize_locallyConstant
+#check Quadrisecants.TailEvaluation.normalize_eq_iff
+#check Quadrisecants.TailEvaluation.normalize_fixed
+#check Quadrisecants.TailEvaluation.test_left
+#check Quadrisecants.TailEvaluation.test_right
+#check Quadrisecants.TailEvaluation.normalize_of_vanish
+#check Quadrisecants.TailEvaluation.vanish_iff
+#check Quadrisecants.TailEvaluation.endpoint_iff
+#check Quadrisecants.TailEvaluation.injective_normalize
+#check Quadrisecants.TailEvaluation.rank_le_one
+#check Quadrisecants.TailEvaluation.endpoint_rank_zero
+#check Quadrisecants.TailEvaluation.all_tests
+#check Quadrisecants.TailEvaluation.rank_interior
+#check Quadrisecants.TailEvaluation.rank_endpoint
+#check Quadrisecants.Trace.BasedFrame.lift_universal
+#check Quadrisecants.Trace.BasedFrame.projective
+#check Quadrisecants.Trace.BasedFrame.projective_of_cuts
+
+#print axioms Quadrisecants.Trace.System.transport_refl
+#print axioms Quadrisecants.Trace.System.transport_trans
+#print axioms Quadrisecants.Trace.System.transport_chart
+#print axioms Quadrisecants.Trace.chart_induction_on
+#print axioms Quadrisecants.Trace.chart_induction
+#print axioms Quadrisecants.Trace.System.affine
+#print axioms Quadrisecants.Trace.System.transport_affine
+#print axioms Quadrisecants.Trace.System.transport_project
+#print axioms Quadrisecants.Trace.System.transport_origin
+#print axioms Quadrisecants.AffinePeriod.Transport.shift_id
+#print axioms Quadrisecants.AffinePeriod.Transport.shift_inv
+#print axioms Quadrisecants.AffinePeriod.Transport.shift_eqToHom
+#print axioms Quadrisecants.AffinePeriod.base_eq
+#print axioms Quadrisecants.AffinePeriod.base_base
+#print axioms Quadrisecants.AffinePeriod.Transport.shift_spoke_base
+#print axioms Quadrisecants.AffinePeriod.back_loop
+#print axioms Quadrisecants.AffinePeriod.back_comp
+#print axioms Quadrisecants.AffinePeriod.Period.extend_loop
+#print axioms Quadrisecants.AffinePeriod.Transport.close
+#print axioms Quadrisecants.AffinePeriod.Lift.natural
+#print axioms Quadrisecants.AffinePeriod.Lift.projects_loop
+#print axioms Quadrisecants.AffinePeriod.Period.lift_loop
+#print axioms Quadrisecants.AffinePeriod.Period.lift_origin
+#print axioms Quadrisecants.AffinePeriod.Lift.Iso.natural
+#print axioms Quadrisecants.AffinePeriod.Lift.Iso.projects
+#print axioms Quadrisecants.AffinePeriod.Lift.compare_base
+#print axioms Quadrisecants.AffinePeriod.Lift.Iso.unique
+#print axioms Quadrisecants.AffinePeriod.Lift.iso_of_same
+#print axioms Quadrisecants.AffinePeriod.Lift.iso_iff
+#print axioms Quadrisecants.AffinePeriod.Deck.shift_loop
+#print axioms Quadrisecants.AffinePeriod.Deck.pull_loop
+#print axioms Quadrisecants.AffinePeriod.Deck.pull_iso
+#print axioms Quadrisecants.AffinePeriod.Deck.comparison_iff
+#print axioms Quadrisecants.AffinePeriod.from_splitting
+#print axioms Quadrisecants.AffinePeriod.from_overlap
+#print axioms Quadrisecants.Trace.BasedFrame.exists_frame
+#print axioms Quadrisecants.Trace.BasedFrame.word_trans
+#print axioms Quadrisecants.Trace.BasedFrame.word_chart
+#print axioms Quadrisecants.Trace.BasedFrame.word_loop
+#print axioms Quadrisecants.Trace.BasedFrame.change_self
+#print axioms Quadrisecants.Trace.BasedFrame.change_mul
+#print axioms Quadrisecants.Trace.BasedFrame.change_along
+#print axioms Quadrisecants.Trace.BasedFrame.locally
+#print axioms Quadrisecants.CutLabels.detects_image
+#print axioms Quadrisecants.CutLabels.DetectsCharacters.retract_bot
+#print axioms Quadrisecants.CutLabels.splitsAway_of_factors
+#print axioms Quadrisecants.CutLabels.DetectsCharacters.collapse
+#print axioms Quadrisecants.CutLabels.mem_labels_of_zero
+#print axioms Quadrisecants.CutLabels.zeroGroup_spec
+#print axioms Quadrisecants.CutLabels.ZeroStabilizer.surface
+#print axioms Quadrisecants.CutLabels.ZeroStabilizer.labels
+#print axioms Quadrisecants.CutLabels.finite_cut
+#print axioms Quadrisecants.CutLabels.eval_action
+#print axioms Quadrisecants.CutLabels.constant_on_fibers
+#print axioms Quadrisecants.CutLabels.factor
+#print axioms Quadrisecants.CutLabels.descend_cut
+#print axioms Quadrisecants.CutLabels.finite_image
+#print axioms Quadrisecants.CutLabels.finite_of_descent
+#print axioms Quadrisecants.CutLabels.D_crossed
+#print axioms Quadrisecants.CutLabels.D_generator
+#print axioms Quadrisecants.CutLabels.vanish_closure
+#print axioms Quadrisecants.CutLabels.D_closure
+#print axioms Quadrisecants.CutLabels.subgroup_fg
+#print axioms Quadrisecants.CutLabels.image_mem
+#print axioms Quadrisecants.CutLabels.edge_zero
+#print axioms Quadrisecants.CutLabels.boundary_single
+#print axioms Quadrisecants.CutLabels.boundary_delete
+#print axioms Quadrisecants.CutLabels.D_boundary
+#print axioms Quadrisecants.CutLabels.translate_single
+#print axioms Quadrisecants.CutLabels.translate_apply
+#print axioms Quadrisecants.CutLabels.translate_projection
+#print axioms Quadrisecants.CutLabels.mass_single
+#print axioms Quadrisecants.CutLabels.mass_projection
+#print axioms Quadrisecants.CutLabels.augmentation_boundary
+#print axioms Quadrisecants.CutLabels.mass_vertex
+#print axioms Quadrisecants.CutLabels.vertex_support
+#print axioms Quadrisecants.CutLabels.vertex_equivariant
+#print axioms Quadrisecants.CutLabels.stabilizes_support
+#print axioms Quadrisecants.CutLabels.finite_index
+#print axioms Quadrisecants.CutLabels.fg_image
+#print axioms Quadrisecants.CutLabels.fg_extension
+#print axioms Quadrisecants.CutLabels.retract_fg
+#print axioms Quadrisecants.CutLabels.vertex_finite_index
+#print axioms Quadrisecants.CutLabels.vertex_fg
+#print axioms Quadrisecants.CutLabels.trim_coeff
+#print axioms Quadrisecants.CutLabels.trim_one
+#print axioms Quadrisecants.CutLabels.trim_left
+#print axioms Quadrisecants.CutLabels.trim_right
+#print axioms Quadrisecants.CutLabels.trim_inclusion
+#print axioms Quadrisecants.CutLabels.restrict_apply
+#print axioms Quadrisecants.CutLabels.restrict_single
+#print axioms Quadrisecants.CutLabels.restrict_smul
+#print axioms Quadrisecants.CutLabels.incl_apply
+#print axioms Quadrisecants.CutLabels.restrict_incl
+#print axioms Quadrisecants.CutLabels.incl_injective
+#print axioms Quadrisecants.CutLabels.incl_smul
+#print axioms Quadrisecants.CutLabels.restrict_relation
+#print axioms Quadrisecants.CutLabels.restrict_relations
+#print axioms Quadrisecants.CutLabels.zH_crossed
+#print axioms Quadrisecants.CutLabels.zH_mkQ
+#print axioms Quadrisecants.CutLabels.restrict_lift
+#print axioms Quadrisecants.CutLabels.range_vertex_fg
+#print axioms Quadrisecants.Trace.BasedFrame.images
+#print axioms Quadrisecants.Trace.BasedFrame.system
+#print axioms Quadrisecants.Trace.BasedFrame.transport_word
+#print axioms Quadrisecants.Trace.BasedFrame.transport_loop
+#print axioms Quadrisecants.Trace.BasedFrame.of_descent
+#print axioms Quadrisecants.Trace.BasedFrame.descent_of_cuts
+#print axioms Quadrisecants.Trace.BasedFrame.crossed_lift
+#print axioms Quadrisecants.Trace.BasedFrame.linear_system
+#print axioms Quadrisecants.Trace.BasedFrame.linear_loop
+#print axioms Quadrisecants.Trace.BasedFrame.affine_one
+#print axioms Quadrisecants.Trace.BasedFrame.affine_mul
+#print axioms Quadrisecants.Trace.BasedFrame.offset_system
+#print axioms Quadrisecants.Trace.BasedFrame.offset_loop
+#print axioms Quadrisecants.Trace.loopImage_iff
+#print axioms Quadrisecants.Trace.loopImage_mono
+#print axioms Quadrisecants.Projective.linearAction_apply
+#print axioms Quadrisecants.Projective.rationalMap_apply
+#print axioms Quadrisecants.Projective.one_section
+#print axioms Quadrisecants.Projective.one_lift
+#print axioms Quadrisecants.Projective.one_lift_iff
+#print axioms Quadrisecants.Trace.BasedFrame.lift_scalar
+#print axioms Quadrisecants.Trace.BasedFrame.form_eq
+#print axioms Quadrisecants.Family.Patch.Moving.projective
+#print axioms Quadrisecants.Family.Patch.Moving.images
+#print axioms Quadrisecants.Family.Patch.Moving.endpoint
+#print axioms Quadrisecants.Family.Patch.Moving.interior_image
+#print axioms Quadrisecants.TailEvaluation.side
+#print axioms Quadrisecants.TailEvaluation.endpoint_difference
+#print axioms Quadrisecants.TailEvaluation.normalize_apply
+#print axioms Quadrisecants.TailEvaluation.normalize_locallyConstant
+#print axioms Quadrisecants.TailEvaluation.normalize_eq_iff
+#print axioms Quadrisecants.TailEvaluation.normalize_fixed
+#print axioms Quadrisecants.TailEvaluation.test_left
+#print axioms Quadrisecants.TailEvaluation.test_right
+#print axioms Quadrisecants.TailEvaluation.normalize_of_vanish
+#print axioms Quadrisecants.TailEvaluation.vanish_iff
+#print axioms Quadrisecants.TailEvaluation.endpoint_iff
+#print axioms Quadrisecants.TailEvaluation.injective_normalize
+#print axioms Quadrisecants.TailEvaluation.rank_le_one
+#print axioms Quadrisecants.TailEvaluation.endpoint_rank_zero
+#print axioms Quadrisecants.TailEvaluation.all_tests
+#print axioms Quadrisecants.TailEvaluation.rank_interior
+#print axioms Quadrisecants.TailEvaluation.rank_endpoint
+#print axioms Quadrisecants.Trace.BasedFrame.lift_universal
+#print axioms Quadrisecants.Trace.BasedFrame.projective
+#print axioms Quadrisecants.Trace.BasedFrame.projective_of_cuts
+#check Quadrisecants.CutLabels.test_of_gluing
+#check Quadrisecants.Family.Patch.Moving.finite_range
+#print axioms Quadrisecants.CutLabels.test_of_gluing
+#print axioms Quadrisecants.Family.Patch.Moving.finite_range
