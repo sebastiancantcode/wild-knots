@@ -944,3 +944,171 @@ open Quadrisecants
 #print axioms Quadrisecants.Face.DiskTheorem.wild
 #print axioms Quadrisecants.Face.integral_turn
 #print axioms Quadrisecants.Face.Crossing.winding
+
+-- Secant boxes, the boundary obstruction and visibility from the caps
+
+#check Quadrisecants.Family.Patch.product_obstruction
+#check Quadrisecants.Family.Patch.obstruction
+#check Quadrisecants.Family.Patch.continuous_boundary
+#check Quadrisecants.Family.Patch.continuous_product
+#check Quadrisecants.Family.Patch.nonzero
+#check Quadrisecants.Family.Patch.product_ne
+#check Quadrisecants.Family.Patch.product_above
+#check Quadrisecants.Family.Patch.deformations
+#check Quadrisecants.Columns.contract_cap
+#check Quadrisecants.Family.Rect.equator
+#check Quadrisecants.Family.cap_phase
+#check Quadrisecants.Family.Chart.retraction
+#check Quadrisecants.Family.Chart.detect
+#check Quadrisecants.Family.Index.edge_ne
+#check Quadrisecants.Family.Index.no_vector
+#check Quadrisecants.Face.Crossing.window
+#check Quadrisecants.Spin.not_nullhomotopic
+#check Quadrisecants.Spin.no_extension
+#check Quadrisecants.Family.Patch.essential_boundary
+#check Quadrisecants.Family.Patch.ball_data
+#check Quadrisecants.Family.Index.edges
+#check Quadrisecants.Family.Index.swap
+#check Quadrisecants.Family.Index.no_argument
+#check Quadrisecants.Family.Rect.contractible
+#check Quadrisecants.Family.Patch.cover
+#check Quadrisecants.Face.Plane.inverse_chart
+#check Quadrisecants.Face.polar_model_open
+#check Quadrisecants.Face.Plane.polar_chart
+#check Quadrisecants.Family.proper_on_preimage
+#check Quadrisecants.Family.isOpen_on_preimage
+#check Quadrisecants.Family.column_deform
+#check Quadrisecants.Family.Window.patch
+#check Quadrisecants.Local.marked_sub
+#check Quadrisecants.Local.closed_sub
+#check Quadrisecants.Local.cut_target
+#check Quadrisecants.Family.Patch.compact
+#check Quadrisecants.Family.Patch.interior_solid
+#check Quadrisecants.Family.Patch.maps
+#check Quadrisecants.Family.Patch.cont
+#check Quadrisecants.Family.Patch.zero_iff
+#check Quadrisecants.Family.Patch.edge_mem
+#check Quadrisecants.Family.Patch.edge_ne
+#check Quadrisecants.Family.Patch.compact_edge
+#check Quadrisecants.Family.Patch.target
+#check Quadrisecants.Spin.upper
+#check Quadrisecants.Spin.lower
+#check Quadrisecants.Spin.equator
+#check Quadrisecants.Spin.radius_cont
+#check Quadrisecants.Spin.cont
+#check Quadrisecants.Spin.positive
+#check Quadrisecants.Spin.linear
+#check Quadrisecants.Spin.square
+#check Quadrisecants.Spin.exists_vector
+#check Quadrisecants.Spin.constant_section
+#check Quadrisecants.Spin.section_locally_constant
+#check Quadrisecants.Spin.transport
+#check Quadrisecants.Family.Patch.contractible
+#check Quadrisecants.Family.Patch.small_ball
+#check Quadrisecants.Family.Patch.stable
+#check Quadrisecants.Family.Patch.essential
+#check Quadrisecants.Columns.tube_columns
+#check Quadrisecants.Face.Edge.change_neg
+#check Quadrisecants.Face.Edge.change_congr
+#check Quadrisecants.Face.turn_neg
+#check Quadrisecants.Face.turn_congr
+#check Quadrisecants.Columns.upward_inter_downward
+#check Quadrisecants.Columns.upward_union_downward_of_unique
+#check Quadrisecants.Columns.HeightGraph.unique
+#check Quadrisecants.Columns.HeightGraph.compact
+#check Quadrisecants.Columns.upward_union_downward
+#check Quadrisecants.Columns.isOpen_upward
+#check Quadrisecants.Columns.isOpen_downward
+#check Quadrisecants.Columns.visible_cover
+#check Quadrisecants.Face.Crossing.region_open
+#check Quadrisecants.Face.Crossing.chart
+#check Quadrisecants.Family.Patch.lines
+#check Quadrisecants.Face.DiskTheorem.wild_family
+#check Quadrisecants.Face.DiskTheorem.wild_germ
+#check Quadrisecants.Face.DiskTheorem.wild_patch
+#check Quadrisecants.Family.Rect.compact
+#check Quadrisecants.Family.Rect.interior_base
+#check Quadrisecants.Family.diff_zero
+
+#print axioms Quadrisecants.Family.Patch.product_obstruction
+#print axioms Quadrisecants.Family.Patch.obstruction
+#print axioms Quadrisecants.Family.Patch.continuous_boundary
+#print axioms Quadrisecants.Family.Patch.continuous_product
+#print axioms Quadrisecants.Family.Patch.nonzero
+#print axioms Quadrisecants.Family.Patch.product_ne
+#print axioms Quadrisecants.Family.Patch.product_above
+#print axioms Quadrisecants.Family.Patch.deformations
+#print axioms Quadrisecants.Columns.contract_cap
+#print axioms Quadrisecants.Family.Rect.equator
+#print axioms Quadrisecants.Family.cap_phase
+#print axioms Quadrisecants.Family.Chart.retraction
+#print axioms Quadrisecants.Family.Chart.detect
+#print axioms Quadrisecants.Family.Index.edge_ne
+#print axioms Quadrisecants.Family.Index.no_vector
+#print axioms Quadrisecants.Face.Crossing.window
+#print axioms Quadrisecants.Spin.not_nullhomotopic
+#print axioms Quadrisecants.Spin.no_extension
+#print axioms Quadrisecants.Family.Patch.essential_boundary
+#print axioms Quadrisecants.Family.Patch.ball_data
+#print axioms Quadrisecants.Family.Index.edges
+#print axioms Quadrisecants.Family.Index.swap
+#print axioms Quadrisecants.Family.Index.no_argument
+#print axioms Quadrisecants.Family.Rect.contractible
+#print axioms Quadrisecants.Family.Patch.cover
+#print axioms Quadrisecants.Face.Plane.inverse_chart
+#print axioms Quadrisecants.Face.polar_model_open
+#print axioms Quadrisecants.Face.Plane.polar_chart
+#print axioms Quadrisecants.Family.proper_on_preimage
+#print axioms Quadrisecants.Family.isOpen_on_preimage
+#print axioms Quadrisecants.Family.column_deform
+#print axioms Quadrisecants.Family.Window.patch
+#print axioms Quadrisecants.Local.marked_sub
+#print axioms Quadrisecants.Local.closed_sub
+#print axioms Quadrisecants.Local.cut_target
+#print axioms Quadrisecants.Family.Patch.compact
+#print axioms Quadrisecants.Family.Patch.interior_solid
+#print axioms Quadrisecants.Family.Patch.maps
+#print axioms Quadrisecants.Family.Patch.cont
+#print axioms Quadrisecants.Family.Patch.zero_iff
+#print axioms Quadrisecants.Family.Patch.edge_mem
+#print axioms Quadrisecants.Family.Patch.edge_ne
+#print axioms Quadrisecants.Family.Patch.compact_edge
+#print axioms Quadrisecants.Family.Patch.target
+#print axioms Quadrisecants.Spin.upper
+#print axioms Quadrisecants.Spin.lower
+#print axioms Quadrisecants.Spin.equator
+#print axioms Quadrisecants.Spin.radius_cont
+#print axioms Quadrisecants.Spin.cont
+#print axioms Quadrisecants.Spin.positive
+#print axioms Quadrisecants.Spin.linear
+#print axioms Quadrisecants.Spin.square
+#print axioms Quadrisecants.Spin.exists_vector
+#print axioms Quadrisecants.Spin.constant_section
+#print axioms Quadrisecants.Spin.section_locally_constant
+#print axioms Quadrisecants.Spin.transport
+#print axioms Quadrisecants.Family.Patch.contractible
+#print axioms Quadrisecants.Family.Patch.small_ball
+#print axioms Quadrisecants.Family.Patch.stable
+#print axioms Quadrisecants.Family.Patch.essential
+#print axioms Quadrisecants.Columns.tube_columns
+#print axioms Quadrisecants.Face.Edge.change_neg
+#print axioms Quadrisecants.Face.Edge.change_congr
+#print axioms Quadrisecants.Face.turn_neg
+#print axioms Quadrisecants.Face.turn_congr
+#print axioms Quadrisecants.Columns.upward_inter_downward
+#print axioms Quadrisecants.Columns.upward_union_downward_of_unique
+#print axioms Quadrisecants.Columns.HeightGraph.unique
+#print axioms Quadrisecants.Columns.HeightGraph.compact
+#print axioms Quadrisecants.Columns.upward_union_downward
+#print axioms Quadrisecants.Columns.isOpen_upward
+#print axioms Quadrisecants.Columns.isOpen_downward
+#print axioms Quadrisecants.Columns.visible_cover
+#print axioms Quadrisecants.Face.Crossing.region_open
+#print axioms Quadrisecants.Face.Crossing.chart
+#print axioms Quadrisecants.Family.Patch.lines
+#print axioms Quadrisecants.Face.DiskTheorem.wild_family
+#print axioms Quadrisecants.Face.DiskTheorem.wild_germ
+#print axioms Quadrisecants.Face.DiskTheorem.wild_patch
+#print axioms Quadrisecants.Family.Rect.compact
+#print axioms Quadrisecants.Family.Rect.interior_base
+#print axioms Quadrisecants.Family.diff_zero

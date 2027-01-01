@@ -2,14 +2,24 @@
 
 The project has two main results. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
-## From a wild point to a local winding
+## From a wild point to a family of secants
+
+The main geometric theorem is [Face.DiskTheorem.wild_family](Quadrisecants/WildFamily.lean). Assume the disk theorem below and a closed embedding of a one-manifold without boundary into a real three-dimensional inner product space. Fix a wild point and any neighborhood of it. Either this neighborhood contains infinitely many collinear four-point subsets of the curve or it contains a fixed arc free of such subsets which supplies the following construction at every smaller scale. Translate the point to zero.
+
+* [WildPatch](Quadrisecants/WildPatch.lean) gives a box of secants whose image lies in an arbitrarily small neighborhood. Each affine column has two distinct hits on the arc beyond its top end. Inside the box the preimage of the whole translated curve is a continuous height graph over a closed subset, missing both caps.
+* [EssentialBall](Quadrisecants/EssentialBall.lean) gives one positive radius per box. For every point in that ball the boundary map into its complement is not nullhomotopic. Every continuous filling of the same boundary covers that ball. For every open subset of the ball the full preimage in the box is open and maps properly and surjectively onto the subset.
+* [PatchCover](Quadrisecants/PatchCover.lean) covers the complement of the graph in the box by two relatively open contractible sets. Their overlap consists of all columns missing the curve. The manuscript uses these sets in Mayer–Vietoris. That cohomological step is still informal.
+
+The obstruction has a concrete proof. [Clutching](Quadrisecants/Clutching.lean) rules out a continuous nonzero section of the complex lines assigned to the boundary. Such a section would give two continuous arguments on the equator whose difference lifts a map of nonzero winding. [SpinTransport](Quadrisecants/SpinTransport.lean) carries the section test along compact homotopies. [ChartTransport](Quadrisecants/ChartTransport.lean) and [StableValues](Quadrisecants/StableValues.lean) take the obstruction back to the actual secants and allow small translations.
+
+### Finding the local winding
 
 In dimension three [Face.DiskTheorem.wild](Quadrisecants/Universal.lean) reduces the interior case to a specific crossing of the angular map, assuming one planar disk extension result. Either every neighborhood has infinitely many four-point markings, or a neighborhood with only finitely many markings contains a marking-free subarc with a crossing. The second case gives more information than the repeated-ray alternative below.
 
 * [RawDisk](Quadrisecants/RawDisk.lean) states the remaining planar hypothesis. For each complementary component of a nondegenerate path image on the sphere there is a parametrization by the open disk which extends continuously over its closure. The boundary map need not be injective. [DiskData](Quadrisecants/DiskData.lean) deduces the two boundary properties used by the face argument. [SlitDisk](Quadrisecants/SlitDisk.lean) derives planar arc straightening by matching the two sides of a slit.
 * [Winding](Quadrisecants/Winding.lean) identifies a unique nonzero integer. It is the difference of the terminal angles of the two routes around the rectangle, divided by $2\pi$. A compatible boundary lift exists exactly when this difference vanishes.
 * [Focus](Quadrisecants/Focus.lean) proves `Face.Crossing.focus`. A fixed closed interval, possibly a point, supports a graph of angular coincidences. Every open neighborhood of that graph contains a sheared rectangle of nonzero winding whose coincidences have just one radial order. [JumpSupport](Quadrisecants/JumpSupport.lean) finds the interval using the last place where the accumulated turn is zero. [MiddleTurn](Quadrisecants/MiddleTurn.lean) removes the zero-free bands above and below the graph.
-* The disk theorem, the one-sided case at an arc endpoint, and the passage to degree and transfer for a three-dimensional family of secants remain open in Lean.
+* The disk theorem, the one-sided case at an arc endpoint, the common cone of heights on a wholly wild interval, the identification with homological degree, and local-coefficient transfer remain open in Lean.
 
 ## Local groups without division rings
 
@@ -196,8 +206,8 @@ The other modules below address separate steps. They do not supply that input.
 | Files | Checked implication | Missing input or further step |
 | --- | --- | --- |
 | [Rectangles](Quadrisecants/Rectangles.lean), [Boxes](Quadrisecants/Boxes.lean) | Enclose the ordered zeros in finitely many boxes with uniform boundary clearance. Total disconnectedness allows arbitrarily small subordinate boxes | Connect the localized winding to three-dimensional Brouwer degree |
-| [Angular](Quadrisecants/Angular.lean) | Without four hits, angular fibers have at most two points. The ordered coincidence graph straightens by a shear | Extract a nonzero-degree family when straightening fails |
-| [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | The product formula for degree and local-coefficient transfer |
+| [Angular](Quadrisecants/Angular.lean) | Without four hits, angular fibers have at most two points. The ordered coincidence graph straightens by a shear | Prove the common cone assertion on a wholly wild interval |
+| [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | The boundary obstruction is checked above. Homological degree and transfer remain |
 | [Slides](Quadrisecants/Slides.lean) | Construct opposite slides and nullhomotopies under the column and cap assumptions | Use them to lift linking classes by excision and transfer |
 | [Projective](Quadrisecants/Projective.lean) | The module presented by the crossed-homomorphism relations is projective iff crossed maps lift modulo principal ones | Obtain this lifting property from topological cohomology |
 | [Kernel](Quadrisecants/Kernel.lean), [Support](Quadrisecants/Support.lean), [Rank](Quadrisecants/Rank.lean) | Earlier approach. Pass from a finite matrix comparison to a common-kernel bound, obtain containment in a finitely generated subgroup, and prove coordinate and linking rigidity under the stated hypotheses | This route assumes a matrix rank comparison. The new approach above avoids that input |

@@ -41,3 +41,5 @@ import Quadrisecants.Twist
 import Quadrisecants.CyclicImage
 import Quadrisecants.Focus
 import Quadrisecants.TrivialAction
+
+import Quadrisecants.WildFamily
