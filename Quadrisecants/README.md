@@ -1,8 +1,26 @@
-# Alternating quadrisecants in Lean
+# Quadrisecants in Lean
 
-This self-contained Lake project checks **exactly two alternating supporting lines** on one explicit embedded analytic circle in three-space. It also gives an explicit polygon with **one** alternating supporting line, which carries three alternating markings.
+The project has two main results. The counting result gives **exactly two alternating supporting lines** on one embedded analytic curve. The local result concerns an arbitrary topologically embedded one-manifold without boundary in a finite-dimensional real inner product space.
 
-The investigations of wild knots and of the minimum count have different scopes. The last section describes the steps toward the wild-knot statement that are checked here.
+## What a nonflat point forces
+
+Let $K$ be the image of the embedding. At a point $p$ assume there is no homeomorphism of open ambient neighborhoods taking the germ of $K$ to a straight line. In **every** neighborhood $U$ of $p$, one or both of the following must occur.
+
+1. Infinitely many distinct four-point collinear subsets of $K\cap U$ contain $p$.
+2. Infinitely many distinct lines meet $K\cap U$ in exactly three points, with $p$ at one end of the triple.
+
+This is [`Star.dichotomy`](Quadrisecants/Star.lean). The intersections in the second alternative are local. Further hits outside $U$ are allowed. The lines are sets of points in the ambient space, so reversing the direction of a line cannot create an extra line. The result applies in dimension three and in higher ambient dimensions for curves.
+
+**The wild-knot conjecture remains open in this formalization.** The second alternative leaves a genuine gap. A proof of a fourth hit may need to use a line missing $p$. The local result uses no hypothesis about general position, differentiability, Brouwer degree or the topology of knot complements.
+
+### Why the result holds
+
+First consider a compact arc parameterized on $[-B,B]$ about $p=0$. If the angular map on the two punctured halves together is injective, every ray meets the arc in at most one noncentral point. Assign that point new radius $|t|$. The following steps show this straightens the arc.
+
+* [Height](Quadrisecants/Height.lean) extends strictly increasing data on closed subsets of a product with a compact interval. The construction compares two weighted one-sided distances to the graph. [Prescription](Quadrisecants/Prescription.lean) uses the extension to prescribe these radii and [Regrade](Quadrisecants/Regrade.lean) descends the change through the polar quotient.
+* [Midpoint](Quadrisecants/Midpoint.lean) sends two distinct unit directions to antipodes by subtracting their midpoint and normalizing. [Turns](Quadrisecants/Turns.lean) and [Radius](Quadrisecants/Radius.lean) patch pairs of reflections along the positive radii. [Polar](Quadrisecants/Polar.lean) extends the resulting sphere maps across the center.
+* [Diameter](Quadrisecants/Diameter.lean), [Straighten](Quadrisecants/Straighten.lean), [Rays](Quadrisecants/Rays.lean) and [Repeated](Quadrisecants/Repeated.lean) turn this construction into the ambient local-flatness statement `Repeated.flat_of_injOn`. Thus every neighborhood of a nonflat point has a repeated ray. The set of participating noncentral points must be infinite, since shrinking the neighborhood avoids any finite set.
+* Every participating point belongs to either a four-point set through $p$ or a line with precisely the three indicated hits. Finitely many of each would cover only finitely many points. This finishes the count.
 
 ## Reproduce
 
@@ -44,11 +62,21 @@ In the formal definition of alternation, the chord between the first two unit-ci
 
 [Heptagon.lean](Quadrisecants/Heptagon.lean) verifies the exact finite calculation for a different seven-edge polygon. Among four hit edges two must be adjacent. Their plane cuts the other edges, leaving twelve candidate constructions. Seven pass, four survive deduplication, and two alternate. Here the reduction of the geometric problem to this candidate list is a separate paper argument. The topological interpretation of the diagrams, corner rounding and smooth stability are also outside Lean.
 
-## Scope of the wild-knot formalization
+## Further steps toward the wild-knot conjecture
 
-* [Secant.lean](Quadrisecants/Secant.lean) proves identities for affine secant columns, the zero-set equivalences of the two deformations, and the continuous graph and cap clearance conclusion under the stated box hypotheses.
-* [Rank.lean](Quadrisecants/Rank.lean) proves the coefficient telescoping argument and `Rank.linking_injective` under the stated rank, independence and augmentation hypotheses.
-* [Local.lean](Quadrisecants/Local.lean) proves that local existence of four-point collinear sets implies infinitely many distinct markings. With finite incidence on every affine line it gives infinitely many different lines.
+[Wild](Quadrisecants/Wild.lean) defines the ambient germ, proves the wild set is closed for closed embeddings, and shrinks any neighborhood to a compact arc with the same germ. Its theorem `Wild.infinite_of_straightening` **takes `ArcStraightening E` as an explicit input**. In dimension three this says every compact embedded arc containing no four collinear points is locally flat at each interior point. [Local](Quadrisecants/Local.lean) counts markings and, with finite line incidence, supporting lines.
 
-**The implication from wildness to local existence remains outside this Lean project.** In particular the angular splitting argument, Brouwer degree, local-system transfer, division-ring rank bound and 3-manifold tameness arguments are not machine checked here. These modules do not on their own establish [Kuperberg’s Conjecture 21](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Kuperberg/Kuperberg4.pdf#page=9).
+The other modules below address separate steps. They do not supply that input.
+
+| Files | Checked implication | Missing input or further step |
+| --- | --- | --- |
+| [Limits](Quadrisecants/Limits.lean) | Select tolerances and take the limit of successive changes, with protection against new angular coincidences | Construct arbitrarily small changes for the prescribed contacts |
+| [Angular](Quadrisecants/Angular.lean) | Without four hits, angular fibers have at most two points. The ordered coincidence graph straightens by a shear | Extract a nonzero-degree family when straightening fails |
+| [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | Degree, selection of a disk, and local-coefficient transfer |
+| [Slides](Quadrisecants/Slides.lean) | Construct opposite slides and nullhomotopies under the column and cap assumptions | Use them to lift linking classes by excision and transfer |
+| [Projective](Quadrisecants/Projective.lean) | The module presented by the crossed-homomorphism relations is projective iff crossed maps lift modulo principal ones | Obtain this lifting property from topological cohomology |
+| [Kernel](Quadrisecants/Kernel.lean), [Support](Quadrisecants/Support.lean), [Rank](Quadrisecants/Rank.lean) | Pass from a finite matrix comparison to a common-kernel bound, obtain containment in a finitely generated subgroup, and prove coordinate and linking rigidity under the stated hypotheses | Supply the division-ring results, coefficient and homology comparisons and connect the individual statements |
+| [Ends](Quadrisecants/Ends.lean) | Localize a controlled deformation through a single connected component | Construct the required exterior and collars, justify compactification and apply a tameness criterion |
+
+[Sources and dependencies](Sources.md) documents candidate public Lean sources and the unresolved topology. These are source references. The compiled library depends only on Mathlib and its dependencies. See [Kuperberg’s Conjecture 21](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Kuperberg/Kuperberg4.pdf#page=9) for the original question.
 
