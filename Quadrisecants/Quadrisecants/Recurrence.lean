@@ -92,15 +92,15 @@ theorem recurring (hB : 0 < B) (hc : ContinuousOn γ (Icc (-B) B))
   · exact lt_asymm (hl q hqD) hlink.2.1
   · exact lt_asymm (hl p hpC) hlink.1
 
-/-- Every wild point yields infinitely many local markings or a local arc
-with one of two recurrent types of trisecant configurations. -/
-theorem local_alternatives {S : Type*} [TopologicalSpace S] [ChartedSpace ℝ S]
+omit [FiniteDimensional ℝ E] [Nontrivial E] in
+/-- Reduce a local counting problem to one nonflat arc without markings. -/
+theorem local_arc {S : Type*} [TopologicalSpace S] [ChartedSpace ℝ S]
     {k : S → E} (hk : Topology.IsEmbedding k) {p : E} (hp : p ∈ wildSet (range k))
     {U : Set E} (hu : U ∈ 𝓝 p) :
     (marked (range k ∩ U)).Infinite ∨
     ∃ (γ : ℝ → E) (B : ℝ), 0 < B ∧ ContinuousOn γ (Icc (-B) B) ∧
       InjOn γ (Icc (-B) B) ∧ γ 0 = p ∧ γ '' Icc (-B) B ⊆ range k ∩ U ∧
-      marked (γ '' Icc (-B) B) = ∅ ∧ (Inversions γ B ∨ Crossings γ B) := by
+      marked (γ '' Icc (-B) B) = ∅ ∧ ¬FlatAt (γ '' Icc (-B) B) (γ 0) := by
   obtain ⟨⟨s,rfl⟩,hw⟩ := hp
   by_cases hl : HasLocalQuad (range k ∩ U) (k s)
   · exact .inl (infinite_marked hl)
@@ -114,8 +114,21 @@ theorem local_alternatives {S : Type*} [TopologicalSpace S] [ChartedSpace ℝ S]
   have he : marked (f '' Icc (-B) B) = ∅ :=
     eq_empty_of_forall_notMem fun Q hQ =>
       hn Q (marked_mono sub hQ) (fun _ h => (hsub (hQ.1 h)).2.2)
-  refine ⟨f,B,hB,hc,hi,h0,sub,he,recurring hB hc hi ?_ he⟩
+  refine ⟨f,B,hB,hc,hi,h0,sub,he,?_⟩
   rw [h0]
   exact fun h => hw ((flatAt_congr hg).mp h)
+
+/-- Every wild point yields infinitely many local markings or a local arc
+with one of two recurrent types of trisecant configurations. -/
+theorem local_alternatives {S : Type*} [TopologicalSpace S] [ChartedSpace ℝ S]
+    {k : S → E} (hk : Topology.IsEmbedding k) {p : E} (hp : p ∈ wildSet (range k))
+    {U : Set E} (hu : U ∈ 𝓝 p) :
+    (marked (range k ∩ U)).Infinite ∨
+    ∃ (γ : ℝ → E) (B : ℝ), 0 < B ∧ ContinuousOn γ (Icc (-B) B) ∧
+      InjOn γ (Icc (-B) B) ∧ γ 0 = p ∧ γ '' Icc (-B) B ⊆ range k ∩ U ∧
+      marked (γ '' Icc (-B) B) = ∅ ∧ (Inversions γ B ∨ Crossings γ B) := by
+  rcases local_arc hk hp hu with h | ⟨γ,B,hB,hc,hi,h0,sub,he,hw⟩
+  · exact .inl h
+  exact .inr ⟨γ,B,hB,hc,hi,h0,sub,he,recurring hB hc hi hw he⟩
 
 end Quadrisecants.Recurrence

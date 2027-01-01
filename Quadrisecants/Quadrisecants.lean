@@ -29,4 +29,5 @@ import Quadrisecants.FoldState
 import Quadrisecants.TailMoves
 import Quadrisecants.Planar
 import Quadrisecants.StripArc
+import Quadrisecants.Scales
 

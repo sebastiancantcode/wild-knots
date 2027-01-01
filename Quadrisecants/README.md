@@ -60,25 +60,40 @@ The key to the ambient extension is a compact graph. [Sector](Quadrisecants/Sect
 
 [ChartTrack](Quadrisecants/ChartTrack.lean) obtains the track from the embedded arc itself. [Sided](Quadrisecants/Sided.lean), [Footprint](Quadrisecants/Footprint.lean) and [Windows](Quadrisecants/Windows.lean) reduce the geometric input to the two projected path pieces. A double direction has no third visit. Consequently, a chart satisfying the side conditions on just those pieces controls the entire tracked arc. `Windows.Window.delete` verifies the exact set of surviving pairs.
 
-### A separate reduction for folds
+### Whole compact components at separated scales
 
-The new conclusion in [`Planar.compact_recurs`](Quadrisecants/Planar.lean) is **conditional on `Planar.Separates`**. For a nonflat centered arc with at most two visits per direction, arbitrarily small pairs must occur in compact components outside any given finite list. Here compactness refers to the original space of ordered double pairs. No degree hypothesis is used for this implication.
+[Scales.separated](Quadrisecants/Scales.lean) strengthens the recurrence result in dimension three under **one explicit input**, [Slit.ArcTheorem](Quadrisecants/Reindex.lean). The input says that a homeomorphism of the plane can take any simple compact planar arc to the unit segment. It is a classical theorem. Its proof is outside this Lean project.
 
-The only extra assumption in this result concerns a simple arc on the unit sphere and two paths approaching its base. The paths may have self-contacts. Apart from the base they avoid one another and the arc. A square chart is required that straightens the arc and places short terminal portions of the paths on strictly opposite sides. This is the implication from [`Approach.Incoming`](Quadrisecants/Approach.lean) to [`Tip.Horizontal`](Quadrisecants/Tip.lean). In the application the sphere is two-dimensional.
+Suppose the arc is nonflat at the center and each direction is visited at most twice. There are distinct compact components $C_n$ of the original ordered pair space and positive numbers $r_n$ tending to zero, with $r_0=B$ and $r_{n+1}<r_n/2$, such that
+
+$$
+(s,t)\in C_n \quad\Longrightarrow\quad \{|s|,|t|\}\subset(r_{n+1},r_n).
+$$
+
+Both parameters of **every pair** in the component lie in that range in absolute value. These are scales of the curve parameter. The theorem gives no lower bound on the number of quadrisecants.
+
+To see the gain, first use [Planar.compact_recurs](Quadrisecants/Planar.lean) to find a compact component with a pair near the center while excluding any finite list. At scale $b$ exclude components using either $b$ or $-b$. There are at most two because a parameter has at most one partner. The two projections of a component are intervals, so both projections of the selected component stay strictly inside $(-b,b)$. They are compact and avoid zero. Choose the next scale below their distance from zero and below $b/2$. [Confined](Quadrisecants/Confined.lean) and [Annuli](Quadrisecants/Annuli.lean) verify this argument.
+
+[Scales.local_alternatives](Quadrisecants/Scales.lean) applies this to any neighborhood of a wild point. Under the same planar theorem, either there are infinitely many local markings or one fixed subarc without markings has both the earlier order obstruction and this sequence of compact components. The two conclusions can have different witnesses.
+
+### Removing reversed folds
 
 1. [FoldTails](Quadrisecants/FoldTails.lean) chooses two possibly different cutoffs, leaving whole folds. [FoldState](Quadrisecants/FoldState.lean) proves that each proposed fold still having even one pair at a finite stage is intact.
 2. [Approach](Quadrisecants/Approach.lean) derives the two disjoint incoming pieces. [Tip](Quadrisecants/Tip.lean) turns a suitable chart into a window. The amplitude tends to zero at the tip, so there is no continuity requirement on a side label there.
 3. [Peel](Quadrisecants/Peel.lean) and [TailMoves](Quadrisecants/TailMoves.lean) keep the full pair relation on the larger interval while allowing deletions only on the shortened tails. [`Planar.after_compacts`](Quadrisecants/Planar.lean) proves flatness from the separation hypothesis and a radius-preserving change that removes exactly the compact components on the tracked interval. If a smaller interval already misses them, the identity supplies the required change.
 
-### How much of planar separation is checked?
+### How the planar step works
 
-Cut a small disk along a radial slit at the base. In half-strip coordinates, seek a simple polygonal path starting between the two entrances and escaping to infinity. Adding its limiting point in the disk gives an arc ending at the base.
+[Scales.planar](Quadrisecants/Scales.lean) derives `Planar.Separates` in dimension three from `Slit.ArcTheorem`. Two incoming paths end at the base of a simple arc on the sphere. Each path may touch itself. Off the common base they miss each other and the arc. A chart is required that straightens the arc and puts the approaching tails on strictly opposite sides.
 
-* [StripSigns](Quadrisecants/StripSigns.lean) and [StripArc](Quadrisecants/StripArc.lean) select a continuous sign function with prescribed boundary data and a separate mesh tolerance on each compact band.
-* [Crossings](Quadrisecants/Crossings.lean) checks the incidence count for two-colored triangles. [RayWalk](Quadrisecants/RayWalk.lean) follows the unique nonreversing walk and proves it is injective and eventually leaves every finite vertex set.
-* [Escaping](Quadrisecants/Escaping.lean) joins the countably many arcs continuously and injectively at their limit. [Route](Quadrisecants/Route.lean) and [`StripArc.Fine.arc`](Quadrisecants/StripArc.lean) combine these facts for a supplied geometric realization of a sufficiently fine mesh.
+1. [SpherePlane](Quadrisecants/SpherePlane.lean) finds a stereographic chart containing the simple arc. [Reindex](Quadrisecants/Reindex.lean) turns setwise straightening into straightening with a prescribed parametrization. Apply it first to take the given arc to the unit segment starting at zero.
+2. [Trimmed](Quadrisecants/Trimmed.lean) cuts the paths at their last entrances to a small disk. [SlitPolar](Quadrisecants/SlitPolar.lean) and [LiftSets](Quadrisecants/LiftSets.lean) put the two closed obstacles in half-strip coordinates. The two entrances give distinct points on the finite edge. The sign changes once between them. [StripSigns](Quadrisecants/StripSigns.lean) selects a sign function and [StripArc](Quadrisecants/StripArc.lean) gives a mesh tolerance on each compact band.
+3. [Spacing](Quadrisecants/Spacing.lean) and [Zipper](Quadrisecants/Zipper.lean) allow neighboring rows to have different numbers of subdivisions. Merging the two ordered lists of heights gives a triangle at each advance. [Incidence](Quadrisecants/Incidence.lean) and [Rails](Quadrisecants/Rails.lean) prove the boundary crossing has one incident face and every other crossing has two. [CellSize](Quadrisecants/CellSize.lean) bounds each diameter.
+4. [Slice](Quadrisecants/Slice.lean), [Interior](Quadrisecants/Interior.lean) and [Traversal](Quadrisecants/Traversal.lean) verify that the midpoint chords give an embedded drawing. [RayWalk](Quadrisecants/RayWalk.lean) follows the unique forward route. [Between](Quadrisecants/Between.lean) and [DiskCut](Quadrisecants/DiskCut.lean) construct the simple arc to zero, starting strictly between the entrances.
+5. [Crosscut](Quadrisecants/Crosscut.lean) proves that a joining path must meet the arc. Compare radii and angles on a parameter square. A nonzero difference would admit a continuous argument. [BoundaryTurn](Quadrisecants/BoundaryTurn.lean) gets incompatible changes in that argument on the two routes between the same corners.
+6. [Separation](Quadrisecants/Separation.lean) applies the crossing test to both trimmed tails. Straighten the union of the new arc and the original slit. In a small ball each open half is convex, so the tails have opposite signs. [SphericalSeparation](Quadrisecants/SphericalSeparation.lean) returns the required chart on the sphere.
 
-**Remaining geometric work.** Construct the triangulation and its drawing in the slit disk, apply the disk crosscut and planar arc straightening results, and obtain `Planar.Separates` in dimension three. The construction and transport of charts for compact components from the degree hypothesis is a separate open step.
+The separation argument through step 5 uses no planar arc straightening hypothesis once the paths are given in slit coordinates. The first and second uses of straightening remain explicit in step 1 and step 6. Constructing and transporting the charts for compact components from the degree hypothesis is a separate open step.
 
 ## Reproduce
 

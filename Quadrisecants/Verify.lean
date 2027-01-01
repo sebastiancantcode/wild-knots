@@ -255,3 +255,101 @@ open Quadrisecants
 #print axioms Boxes.orderedZeros_disconnected_of_projection
 #print axioms Boxes.orderedZeros_small_boxes
 
+/- Adaptive triangulation, the slit disk, and separated components. -/
+#check Slit.between
+#check Slit.Cut.cross
+#check Slit.Pair.separate
+#print Slit.ArcTheorem
+#check Slit.reindex
+#check Slit.separates
+#check Scales.planar
+#check Scales.confined
+#print Scales.Separated
+#check Scales.separated
+#check Scales.local_alternatives
+
+#print axioms Recurrence.local_arc
+#print axioms Spacing.exists_grid
+#print axioms Zipper.path
+#print axioms Zipper.rows
+#print axioms Zipper.Path.sum
+#print axioms Zipper.Path.mono
+#print axioms Zipper.Path.left_unique
+#print axioms Zipper.Path.right_unique
+#print axioms Zipper.triangle
+#print axioms Zipper.classify
+#print axioms Zipper.rung_iff
+#print axioms Zipper.face_injective
+#print axioms Zipper.rung_two
+#print axioms Zipper.wall_iff
+#print axioms Zipper.wall_bound
+#print axioms Zipper.wall_one
+#print axioms Zipper.wall_two
+#print axioms Zipper.edge_type
+#print axioms Zipper.mesh
+#print axioms Zipper.marking
+#print axioms Zipper.size
+#print axioms Zipper.cell_fst
+#print axioms Zipper.bounded
+#print axioms Zipper.level_strict
+#print axioms Zipper.rung_unique
+#print axioms Zipper.region_disjoint
+#print axioms Zipper.region_bounds
+#print axioms Zipper.isOpen_region
+#print axioms Zipper.center_lineMap
+#print axioms Zipper.interior_mem
+#print axioms Zipper.mid_inj
+#print axioms Zipper.mid_front
+#print axioms Zipper.mid_strip
+#print axioms Zipper.start_between
+#print axioms Chords.pair_unique
+#print axioms Chords.meet
+#print axioms Chords.drawing
+#print axioms Zipper.open_chord
+#print axioms Zipper.chord_front
+#print axioms Zipper.layout
+#print axioms Zipper.fine
+#print axioms Slit.liftSets
+#print axioms Slit.sizes
+#print axioms Slit.between
+#print axioms Slit.entrance
+#print axioms Slit.trim
+#print axioms Slit.injOn_polar
+#print axioms Slit.polar_avoids
+#print axioms Slit.polar_small
+#print axioms Slit.trimmed
+#print axioms Slit.polar_chart
+#print axioms Slit.cut
+#print axioms Slit.pair
+#print axioms Slit.lift_argument
+#print axioms Slit.halfplane
+#print axioms Slit.left_halfplane
+#print axioms Slit.boundary_turn
+#print axioms Slit.continuousOn_angle
+#print axioms Slit.shorten
+#print axioms Slit.Cut.cross
+#print axioms Slit.join_intervals
+#print axioms Slit.Pair.separate
+#print axioms Slit.half_ball
+#print axioms Slit.Cut.injOn_extension
+#print axioms Slit.Cut.chart
+#print axioms Slit.Pair.opposite
+#print axioms Slit.sides
+#print axioms Slit.aff_left_tail
+#print axioms Slit.aff_right_tail
+#print axioms Slit.normalize
+#print axioms Slit.plane_signs
+#print axioms Slit.sphere_plane
+#print axioms Slit.spherical_arc
+#print axioms Slit.chartSquare_chart
+#print axioms Slit.horizontal
+#print axioms Slit.separates
+#print axioms Slit.extend_index
+#print axioms Slit.reindex
+#print axioms Families.confine
+#print axioms Families.annuli
+#print axioms Scales.planar
+#print axioms Scales.confined
+#print axioms Scales.separated
+#print axioms Scales.local_alternatives
+
