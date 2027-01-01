@@ -76,6 +76,27 @@ To see the gain, first use [Planar.compact_recurs](Quadrisecants/Planar.lean) to
 
 [Scales.local_alternatives](Quadrisecants/Scales.lean) applies this to any neighborhood of a wild point. Under the same planar theorem, either there are infinitely many local markings or one fixed subarc without markings has both the earlier order obstruction and this sequence of compact components. The two conclusions can have different witnesses.
 
+### Failure of disk separation
+
+[Obstructions.wild_alternatives](Quadrisecants/DiskObstruction.lean) strengthens the second branch above. The same single input about planar arcs suffices. For a marked-free arc, the two-visit bound includes the endpoints of the closed interval. Select the sequence so that **every selected component fails the disk test**.
+
+Take ordered disjoint compact intervals $I<J$ of times enclosing the two projections of the component. Require every common direction to come from the interiors of both intervals. [CrossGaps](Quadrisecants/CrossGaps.lean) and [VisitsExist](Quadrisecants/VisitsExist.lean) prove that such visits always exist. Write $U=h(I)$, $V=h(J)$ for the spherical images. No such choice admits an embedded disk whose closed image contains $V$ and meets $U$ precisely in $U\cap V$, with $V\setminus U$ in the interior and $U$ disjoint from the interior. The precise quantifiers, including more general choices of visits, are in [Visits](Quadrisecants/Visits.lean) and [Region](Quadrisecants/Region.lean).
+
+Here is why.
+
+1. [ParamDisk](Quadrisecants/ParamDisk.lean) and [FaceRegion](Quadrisecants/FaceRegion.lean) turn an open parametrization of the face with continuous extension and uniqueness over the contacts into such a disk. The radius is determined by distance to the inverse image of the second visit.
+2. The contacts embed in the first parameter interval, so they miss a point of the boundary circle. [CircleArc](Quadrisecants/CircleArc.lean) selects a single arc containing them. [OrientedBoundary](Quadrisecants/OrientedBoundary.lean) uses planar straightening and the connected half-squares to put the visits on opposite sides. [ContactChart](Quadrisecants/ContactChart.lean) produces the chart data needed for an opening.
+3. Away from the split contacts the vertical prescription uses $y/\max(\delta(x),|y|)$. On any compact set of untouched directions that denominator is bounded below by a positive constant. [PositiveWidth](Quadrisecants/PositiveWidth.lean) raises the width to that constant wherever necessary. The result extends to a sphere homeomorphism agreeing with the split prescription on this compact set.
+4. [History](Quadrisecants/History.lean) and [Transport](Quadrisecants/Transport.lean) compose these homeomorphisms on the retained pieces. The entire original chart can be transported at once. [OriginalCharts.flat](Quadrisecants/OriginalCharts.lean) proves local flatness if all compact components confined to one sufficiently small scale admit such charts. Its contrapositive and the construction of the radii give the result.
+
+### The face test
+
+[Face.one_face](Quadrisecants/PathFace.lean) takes two parts of the same path and a compact boundary missed by the interior of the second part. Assume that on every relevant rectangle without boundary coincidences the direction of the difference admits a continuous real argument around the boundary. This is the boundary formulation of zero planar degree. The Lean statement uses the lift condition directly.
+
+[CommonAngle](Quadrisecants/CommonAngle.lean) compares opposite sides and descends the resulting argument to the first image together with the boundary. For two points $v,w$ on the second path outside this union, place $v$ at zero and $w$ at infinity by the coordinate $(z-v)/(z-w)$. If they lay in different faces, the face of zero would be bounded. Extend the argument by Tietze and paste its exponential inside that face to the radial direction outside. [NoAngle](Quadrisecants/NoAngle.lean) rules this out by lifting from the entire plane.
+
+The missing link between this test and the disk obstruction is geometric. We still need a suitable enclosing domain and a continuous parametrization of the chosen face with uniqueness over contacts. The Lean results do not imply that any of the selected components produces a quadrisecant.
+
 ### Removing reversed folds
 
 1. [FoldTails](Quadrisecants/FoldTails.lean) chooses two possibly different cutoffs, leaving whole folds. [FoldState](Quadrisecants/FoldState.lean) proves that each proposed fold still having even one pair at a finite stage is intact.
@@ -93,7 +114,7 @@ To see the gain, first use [Planar.compact_recurs](Quadrisecants/Planar.lean) to
 5. [Crosscut](Quadrisecants/Crosscut.lean) proves that a joining path must meet the arc. Compare radii and angles on a parameter square. A nonzero difference would admit a continuous argument. [BoundaryTurn](Quadrisecants/BoundaryTurn.lean) gets incompatible changes in that argument on the two routes between the same corners.
 6. [Separation](Quadrisecants/Separation.lean) applies the crossing test to both trimmed tails. Straighten the union of the new arc and the original slit. In a small ball each open half is convex, so the tails have opposite signs. [SphericalSeparation](Quadrisecants/SphericalSeparation.lean) returns the required chart on the sphere.
 
-The separation argument through step 5 uses no planar arc straightening hypothesis once the paths are given in slit coordinates. The first and second uses of straightening remain explicit in step 1 and step 6. Constructing and transporting the charts for compact components from the degree hypothesis is a separate open step.
+The separation argument through step 5 uses no planar arc straightening hypothesis once the paths are given in slit coordinates. The first and second uses of straightening remain explicit in step 1 and step 6.
 
 ## Reproduce
 

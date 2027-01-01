@@ -353,3 +353,81 @@ open Quadrisecants
 #print axioms Scales.separated
 #print axioms Scales.local_alternatives
 
+#check Face.one_face
+#check OriginalCharts.flat
+#check Separator.visits_exist
+#check Separator.Visits.chart
+#check Obstructions.wild_alternatives
+
+#print axioms Families.annuli_with
+#print axioms Separator.boundary_chart
+#print axioms Face.BoundaryLift.increment
+#print axioms Face.BoundaryLift.eq_ends
+#print axioms Separator.circle_arc
+#print axioms ClopenPairs.Blocks.empty
+#print axioms ClopenPairs.Blocks.union
+#print axioms ClopenPairs.Blocks.compactRel
+#print axioms ClopenPairs.Blocks.clopen
+#print axioms ClopenPairs.Blocks.diff
+#print axioms ClopenPairs.Blocks.components
+#print axioms ClopenPairs.saturate
+#print axioms ClopenPairs.disjoint_used
+#print axioms Face.common_angle
+#print axioms ContactChart.Chart.window
+#print axioms Separator.contact_injective
+#print axioms Separator.contact_exterior
+#print axioms CompactPairs.Windows.cross_gaps
+#print axioms Obstructions.Resistant.noDisk
+#print axioms Obstructions.disks
+#print axioms Obstructions.wild_alternatives
+#print axioms Separator.disk_sides
+#print axioms Separator.disk_facts
+#print axioms Separator.collar_facts
+#print axioms Face.exterior_increment
+#print axioms Face.same_face
+#print axioms Face.descend
+#print axioms Face.face_domain
+#print axioms Face.paste
+#print axioms Face.path_lift
+#print axioms Face.path_unique
+#print axioms Separator.Filling.region
+#print axioms Face.Plane.cont
+#print axioms Face.Plane.inj
+#print axioms Face.face_test
+#print axioms Agreement.make_move
+#print axioms Agreement.State.next
+#print axioms Agreement.whole
+#print axioms Agreement.State.open_window
+#print axioms Agreement.keeps
+#print axioms Agreement.can_open
+#print axioms Face.inversion_chart
+#print axioms LocalPhase.flat
+#print axioms Agreement.on_directions
+#print axioms Agreement.avoid_axis
+#print axioms Agreement.on_times
+#print axioms Agreement.identity
+#print axioms Agreement.used_mono
+#print axioms Agreement.Matches.next
+#print axioms Agreement.earlier_eq
+#print axioms Agreement.at_most_two
+#print axioms Separator.missing_point
+#print axioms Separator.no_plane_angle
+#print axioms Obstructions.recurring
+#print axioms Obstructions.local_alternatives
+#print axioms Separator.oriented_boundary_chart
+#print axioms OriginalCharts.flat
+#print axioms Separator.parametrized_separator
+#print axioms Face.one_face
+#print axioms PositiveWidth.regularize
+#print axioms Face.ratio_chart
+#print axioms Separator.region_chart
+#print axioms Separator.lift_sphere
+#print axioms Separator.outside_contacts
+#print axioms Separator.visit_outside_contacts
+#print axioms Transport.transport
+#print axioms UnitAction.extend
+#print axioms Separator.Visits.chart
+#print axioms Separator.visits_exist
+#print axioms Windows.Window.open_pairs
+#print axioms Windows.Window.compact_pairs
+

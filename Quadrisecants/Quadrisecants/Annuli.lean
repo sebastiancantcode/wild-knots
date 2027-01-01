@@ -15,16 +15,16 @@ open Set Filter EndsOfPairs
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {γ : ℝ → E} {B : ℝ}
 
-theorem annuli (hB : 0 < B)
-    (h : ∀ b : ℝ, 0 < b → ∃ C ∈ compacts γ B, used C ⊆ domain b) :
+theorem annuli_with (P : Set (ℝ × ℝ) → Prop) (hB : 0 < B)
+    (h : ∀ b : ℝ, 0 < b → ∃ C ∈ compacts γ B, P C ∧ used C ⊆ domain b) :
     ∃ (r : ℕ → ℝ) (C : ℕ → Set (ℝ × ℝ)),
       r 0 = B ∧ Function.Injective C ∧ Tendsto r atTop (nhds 0) ∧
-      ∀ n : ℕ, 0 < r (n+1) ∧ r (n+1) < r n / 2 ∧ C n ∈ compacts γ B ∧
+      ∀ n : ℕ, 0 < r (n+1) ∧ r (n+1) < r n / 2 ∧ C n ∈ compacts γ B ∧ P (C n) ∧
         ∀ x ∈ used (C n), r (n+1) < |x| ∧ |x| < r n := by
   have step (b : Ioi (0 : ℝ)) :
       ∃ (c : Ioi (0 : ℝ)) (D : Set (ℝ × ℝ)), (c : ℝ) < (b : ℝ) / 2 ∧
-        D ∈ compacts γ B ∧ ∀ x ∈ used D, (c : ℝ) < |x| ∧ |x| < (b : ℝ) := by
-    obtain ⟨D, hD, hsub⟩ := h b b.2
+        D ∈ compacts γ B ∧ P D ∧ ∀ x ∈ used D, (c : ℝ) < |x| ∧ |x| < (b : ℝ) := by
+    obtain ⟨D, hD, hpD, hsub⟩ := h b b.2
     have hk : IsCompact (used D) :=
       (hD.2.image continuous_fst).union (hD.2.image continuous_snd)
     obtain ⟨p, hp⟩ := (component_connected hD.1).1
@@ -33,16 +33,16 @@ theorem annuli (hB : 0 < B)
     have hy' : 0 < |y| := abs_pos.mpr (hsub hy).2
     obtain ⟨c, hc, hlt⟩ := exists_between (lt_min (half_pos b.2) hy')
     obtain ⟨hcb, hcy⟩ := lt_min_iff.mp hlt
-    exact ⟨⟨c,hc⟩, D, hcb, hD, fun x hx ↦
+    exact ⟨⟨c,hc⟩, D, hcb, hD, hpD, fun x hx ↦
       ⟨hcy.trans_le (hmin hx), abs_lt.mpr (hsub hx).1⟩⟩
-  choose next D hlt hD hused using step
+  choose next D hlt hD hP hused using step
   let s : ℕ → Ioi (0 : ℝ) := Nat.rec ⟨B,hB⟩ fun _ b ↦ next b
   let r : ℕ → ℝ := fun n ↦ (s n).val
   let C := fun n ↦ D (s n)
   have hp (n) : 0 < r n := (s n).2
   have half (n) : r (n+1) < r n / 2 := hlt (s n)
   have shell (n) : ∀ x ∈ used (C n), r (n+1) < |x| ∧ |x| < r n := hused (s n)
-  refine ⟨r, C, rfl, ?_, ?_, fun n ↦ ⟨hp (n+1), half n, hD (s n), shell n⟩⟩
+  refine ⟨r, C, rfl, ?_, ?_, fun n ↦ ⟨hp (n+1), half n, hD (s n), hP (s n), shell n⟩⟩
   · have dec : StrictAnti r :=
       strictAnti_nat_of_succ_lt fun n ↦ (half n).trans (half_lt_self (hp n))
     have diff {i j : ℕ} (hij : i < j) : C i ≠ C j := by
@@ -66,5 +66,14 @@ theorem annuli (hB : 0 < B)
     | succ n ih =>
       rw [pow_succ, ← mul_assoc, mul_one_div]
       exact (half n).le.trans (div_le_div_of_nonneg_right ih zero_le_two)
+
+theorem annuli (hB : 0 < B)
+    (h : ∀ b : ℝ, 0 < b → ∃ C ∈ compacts γ B, used C ⊆ domain b) :
+    ∃ (r : ℕ → ℝ) (C : ℕ → Set (ℝ × ℝ)),
+      r 0 = B ∧ Function.Injective C ∧ Tendsto r atTop (nhds 0) ∧
+      ∀ n : ℕ, 0 < r (n+1) ∧ r (n+1) < r n / 2 ∧ C n ∈ compacts γ B ∧
+        ∀ x ∈ used (C n), r (n+1) < |x| ∧ |x| < r n := by
+  simpa only [true_and] using annuli_with (γ := γ) (fun _ => True) hB
+    (fun b hb => by simpa only [true_and] using h b hb)
 
 end Quadrisecants.Families

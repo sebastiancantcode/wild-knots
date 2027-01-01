@@ -30,4 +30,6 @@ import Quadrisecants.TailMoves
 import Quadrisecants.Planar
 import Quadrisecants.StripArc
 import Quadrisecants.Scales
+import Quadrisecants.DiskObstruction
+import Quadrisecants.PathFace
 
