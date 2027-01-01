@@ -1,3 +1,4 @@
+import Quadrisecants.CornerPatch
 import Quadrisecants.VisitsChart
 import Quadrisecants.IndexSwap
 
@@ -12,9 +13,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {γ : ℝ → E} {B : ℝ} (c : Crossing γ B)
 
 include c in
-theorem window (hB : 0 < B) (hc : ContinuousOn γ (Icc (-B) B))
+theorem window_coords (hB : 0 < B) (hc : ContinuousOn γ (Icc (-B) B))
     (hi : InjOn γ (Icc (-B) B)) (hm : marked (γ '' Icc (-B) B) = ∅) :
-    Nonempty (Window (arc γ B)) := by
+    ∃ w : Window (arc γ B), Nonempty (Coordinates w) := by
   obtain ⟨H,inv⟩ := c.chart
   obtain ⟨g,cg,hg,s,d,_,sd,_,hz,chooseR⟩ := c.focus hm
   let C : Set Base := Icc s d ×ˢ {0}
@@ -75,14 +76,52 @@ theorem window (hB : 0 < B) (hc : ContinuousOn γ (Icc (-B) B))
     chooseR univ isOpen_univ (fun _ _ => mem_univ _) 1 zero_lt_one
   have spanC (i : Base) (e : i ∈ C) : (f i).1 ∈ Icc l r :=
     ⟨ls.le.trans e.1.1, e.1.2.trans dr.le⟩
+  let X := fun i : Base => i.1
+  let Y := fun i : Base => g i.1 + i.2
+  have ycont : Continuous Y := (cg.comp continuous_fst).add continuous_snd
+  have pair {i j : Base} (e : X i = X j) (h : Y i = Y j) : i = j := by
+    refine Prod.ext e ?_
+    change g (X i) + i.2 = g (X j) + j.2 at h
+    rw [e] at h
+    exact add_left_cancel h
+  have xmem (i : Base) (hi' : i ∈ D) : X i ∈ Icc (-B) B :=
+    Ioo_subset_Icc_self (c.left (Ioo_subset_Icc_self hi'.1)).1
+  have ymem (i : Base) (hi' : i ∈ D) : Y i ∈ Icc (-B) B :=
+    Ioo_subset_Icc_self (c.right (Ioo_subset_Icc_self hi'.2)).1
+  have first (i : Base) (a : i ∈ D) (j : Base) (b : j ∈ D) :
+      p.point i = p.point j ↔ X i = X j := by
+    change γ (X i) - γ 0 = γ (X j) - γ 0 ↔ _
+    rw [sub_left_inj]
+    exact ⟨fun e => hi (xmem i a) (xmem j b) e,congrArg γ⟩
+  have second (i : Base) (a : i ∈ D) (j : Base) (b : j ∈ D) :
+      q.point i = q.point j ↔ Y i = Y j := by
+    change γ (Y i) - γ 0 = γ (Y j) - γ 0 ↔ _
+    rw [sub_left_inj]
+    exact ⟨fun e => hi (ymem i a) (ymem j b) e,congrArg γ⟩
+  have apart (i : Base) (a : i ∈ D) (j : Base) (b : j ∈ D) : p.point i ≠ q.point j := by
+    change γ (X i) - γ 0 ≠ γ (Y j) - γ 0
+    intro e
+    have lt : X i < Y j := lt_trans a.1.2 (lt_trans c.bu b.2.1)
+    exact lt.ne (hi (xmem i a) (ymem j b) (sub_left_inj.mp e))
   rcases ord with left | right
   · refine ⟨⟨H,D,C,p,q,c.region_open cg,sub,kC,nC,fun i e => (onC i e).2,
-      fun i e => (left _ (onC i e) (spanC i e)).2,?_⟩⟩
+      fun i e => (left _ (onC i e) (spanC i e)).2,?_⟩,
+      ⟨⟨X,Y,continuous_fst,ycont,fun _ _ _ _ e => pair (Prod.mk.inj e |>.1)
+        (Prod.mk.inj e |>.2),first,second,apart⟩⟩⟩
     intro W ho hs
     obtain ⟨R,ha,hb,h⟩ := hloc W ho hs
     exact ⟨R,ha,hb,h.swap⟩
   · exact ⟨⟨H,D,C,q,p,c.region_open cg,sub,kC,nC,fun i e => (onC i e).2.symm,
-      fun i e => (mem_swap_orderedZeros.mp (right _ (onC i e) (spanC i e))).2,hloc⟩⟩
+      fun i e => (mem_swap_orderedZeros.mp (right _ (onC i e) (spanC i e))).2,hloc⟩,
+      ⟨⟨Y,X,ycont,continuous_fst,fun _ _ _ _ e => pair (Prod.mk.inj e |>.2)
+        (Prod.mk.inj e |>.1),second,first,fun i a j b => (apart j b i a).symm⟩⟩⟩
+
+include c in
+theorem window (hB : 0 < B) (hc : ContinuousOn γ (Icc (-B) B))
+    (hi : InjOn γ (Icc (-B) B)) (hm : marked (γ '' Icc (-B) B) = ∅) :
+    Nonempty (Window (arc γ B)) := by
+  obtain ⟨w,_⟩ := c.window_coords hB hc hi hm
+  exact ⟨w⟩
 
 end Quadrisecants.Face.Crossing
 

@@ -1112,3 +1112,255 @@ open Quadrisecants
 #print axioms Quadrisecants.Family.Rect.compact
 #print axioms Quadrisecants.Family.Rect.interior_base
 #print axioms Quadrisecants.Family.diff_zero
+
+-- Cutting secant fibers and transferring affine lifts
+
+#check Quadrisecants.Belt.open_upper
+#check Quadrisecants.Belt.open_lower
+#check Quadrisecants.Belt.cover
+#check Quadrisecants.Belt.norm_eq
+#check Quadrisecants.Belt.side
+#check Quadrisecants.Belt.continuous_equator
+#check Quadrisecants.Belt.equator_mem
+#check Quadrisecants.Belt.continuous_includeEquator
+#check Quadrisecants.Belt.continuous_longitude
+#check Quadrisecants.Belt.longitude_includeEquator
+#check Quadrisecants.Belt.continuous_diskProj
+#check Quadrisecants.Belt.fill
+#check Quadrisecants.Belt.extend
+#check Quadrisecants.Belt.contractible_upper
+#check Quadrisecants.Belt.contractible_lower
+#check Quadrisecants.Belt.extend_loop
+#check Quadrisecants.Belt.sphereEquiv
+#check Quadrisecants.Belt.overlapEquiv
+#check Quadrisecants.CapLift.Weight.Coherent.mono
+#check Quadrisecants.CapLift.Weight.Coherent.refl
+#check Quadrisecants.CapLift.Weight.Coherent.symm
+#check Quadrisecants.CapLift.Weight.Potential.coherent
+#check Quadrisecants.CapLift.Weight.Coherent.triangle
+#check Quadrisecants.CapLift.Weight.Coherent.potential
+#check Quadrisecants.CapLift.lift_potentials
+#check Quadrisecants.CapLift.lift
+#check Quadrisecants.Fiber.corner_line
+#check Quadrisecants.Family.Patch.fiber_fst
+#check Quadrisecants.Family.Patch.noCorner
+#check Quadrisecants.Face.Crossing.window_coords
+#check Quadrisecants.Fiber.NoCorner.mono
+#check Quadrisecants.Fiber.NoCorner.swap
+#check Quadrisecants.Fiber.NoCorner.cut
+#check Quadrisecants.Fiber.Cut.split
+#check Quadrisecants.Fiber.NoCorner.induction
+#check Quadrisecants.Fiber.glue
+#check Quadrisecants.Fiber.NoCorner.section_near
+#check Quadrisecants.Fiber.NoCorner.section_local
+#check Quadrisecants.Trace.Weights.mass_iUnion
+#check Quadrisecants.Trace.Weights.integrate_eq_sum
+#check Quadrisecants.Trace.Weights.integrate_factor
+#check Quadrisecants.Trace.Weights.integrate_const
+#check Quadrisecants.Trace.Weights.integrate_add
+#check Quadrisecants.Trace.Weights.integrate_add_of_eq
+#check Quadrisecants.Trace.Weights.integrate_map
+#check Quadrisecants.Trace.Weights.integrate_smul
+#check Quadrisecants.Spin.Box.closed
+#check Quadrisecants.Spin.Box.maps
+#check Quadrisecants.Spin.Box.cont
+#check Quadrisecants.Spin.Box.compact
+#check Quadrisecants.Spin.Box.contractible
+#check Quadrisecants.Spin.Box.zero
+#check Quadrisecants.Spin.Tile.restrict
+#check Quadrisecants.Spin.Tile.row
+#check Quadrisecants.Spin.Tile.col
+#check Quadrisecants.Spin.Tile.integral
+#check Quadrisecants.Spin.Tile.compose
+#check Quadrisecants.Spin.Tile.extends_zero
+#check Quadrisecants.Spin.Tile.independent
+#check Quadrisecants.Spin.phase_mul
+#check Quadrisecants.Spin.FieldOn.change
+#check Quadrisecants.Spin.FieldOn.comp
+#check Quadrisecants.Spin.increment_split
+#check Quadrisecants.Spin.increment_comp
+#check Quadrisecants.Spin.Surface.Data.integral
+#check Quadrisecants.Spin.Surface.Closed.independent
+#check Quadrisecants.Spin.Surface.Closed.zero
+#check Quadrisecants.Spin.field_exists
+#check Quadrisecants.Trace.IndexValid.empty
+#check Quadrisecants.Trace.IndexValid.univ
+#check Quadrisecants.Trace.IndexValid.union
+#check Quadrisecants.Trace.IndexValid.of_split
+#check Quadrisecants.Trace.IndexValid.represent
+#check Quadrisecants.Trace.IndexValid.represent_disjoint
+#check Quadrisecants.Trace.LocalIndex.mass_eq
+#check Quadrisecants.Trace.LocalIndex.conservedOn
+#check Quadrisecants.Trace.LocalIndex.exists_weights
+#check Quadrisecants.Fiber.full_neighborhood
+#check Quadrisecants.Fiber.origins
+#check Quadrisecants.Fiber.NoCorner.pull
+#check Quadrisecants.Family.Patch.origins
+#check Quadrisecants.PeriodLift.unique
+#check Quadrisecants.PeriodLift.lift
+#check Quadrisecants.PeriodLift.same_periods
+#check Quadrisecants.PeriodLift.change_basepoint
+#check Quadrisecants.Trace.Atlas.descend
+#check Quadrisecants.Family.Patch.transfer
+#check Quadrisecants.Spin.exists_frame
+#check Quadrisecants.Spin.complex_linear
+#check Quadrisecants.Spin.Frame.smul
+#check Quadrisecants.Spin.Frame.dependent
+#check Quadrisecants.Spin.ratio_formula
+#check Quadrisecants.Spin.dot_self_ne_zero
+#check Quadrisecants.Spin.ratio_smul
+#check Quadrisecants.Spin.ratio_unique
+#check Quadrisecants.Spin.existsUnique_smul
+#check Quadrisecants.Spin.ratio_ne_zero
+#check Quadrisecants.Spin.ratio_self
+#check Quadrisecants.Spin.ratio_mul
+#check Quadrisecants.Spin.ratio_inv
+#check Quadrisecants.Spin.ratio_smul_right
+#check Quadrisecants.Spin.ratio_smul_left
+#check Quadrisecants.Spin.dot_cont
+#check Quadrisecants.Spin.ratio_continuous
+#check Quadrisecants.Spin.ratio_continuousOn
+#check Quadrisecants.Spin.ratio_cont
+#check Quadrisecants.Trace.Atlas.choose
+#check Quadrisecants.Trace.Lifts.average
+#check Quadrisecants.Trace.Origin.average
+#check Quadrisecants.Trace.Atlas.Choices.lifts
+#check Quadrisecants.Trace.Atlas.Choices.origin
+#check Quadrisecants.Trace.compact_fiber
+#check Quadrisecants.Trace.isLocallyConstantOn
+#check Quadrisecants.Trace.Conserved.isLocallyConstant
+#check Quadrisecants.Trace.Conserved.sectionTrace_apply
+#check Quadrisecants.Trace.fiberTrace_map
+#check Quadrisecants.Trace.fiberTrace_lift
+#check Quadrisecants.Trace.Parallel.restrict
+#check Quadrisecants.Trace.mean_lift
+#check Quadrisecants.Trace.mean_affine
+#check Quadrisecants.Trace.parallel_mean
+#check Quadrisecants.Trace.transfer
+#check Quadrisecants.Face.DiskTheorem.wild_family_coords
+#check Quadrisecants.Face.DiskTheorem.wild_patch_coords
+
+#print axioms Quadrisecants.Belt.open_upper
+#print axioms Quadrisecants.Belt.open_lower
+#print axioms Quadrisecants.Belt.cover
+#print axioms Quadrisecants.Belt.norm_eq
+#print axioms Quadrisecants.Belt.side
+#print axioms Quadrisecants.Belt.continuous_equator
+#print axioms Quadrisecants.Belt.equator_mem
+#print axioms Quadrisecants.Belt.continuous_includeEquator
+#print axioms Quadrisecants.Belt.continuous_longitude
+#print axioms Quadrisecants.Belt.longitude_includeEquator
+#print axioms Quadrisecants.Belt.continuous_diskProj
+#print axioms Quadrisecants.Belt.fill
+#print axioms Quadrisecants.Belt.extend
+#print axioms Quadrisecants.Belt.contractible_upper
+#print axioms Quadrisecants.Belt.contractible_lower
+#print axioms Quadrisecants.Belt.extend_loop
+#print axioms Quadrisecants.Belt.sphereEquiv
+#print axioms Quadrisecants.Belt.overlapEquiv
+#print axioms Quadrisecants.CapLift.Weight.Coherent.mono
+#print axioms Quadrisecants.CapLift.Weight.Coherent.refl
+#print axioms Quadrisecants.CapLift.Weight.Coherent.symm
+#print axioms Quadrisecants.CapLift.Weight.Potential.coherent
+#print axioms Quadrisecants.CapLift.Weight.Coherent.triangle
+#print axioms Quadrisecants.CapLift.Weight.Coherent.potential
+#print axioms Quadrisecants.CapLift.lift_potentials
+#print axioms Quadrisecants.CapLift.lift
+#print axioms Quadrisecants.Fiber.corner_line
+#print axioms Quadrisecants.Family.Patch.fiber_fst
+#print axioms Quadrisecants.Family.Patch.noCorner
+#print axioms Quadrisecants.Face.Crossing.window_coords
+#print axioms Quadrisecants.Fiber.NoCorner.mono
+#print axioms Quadrisecants.Fiber.NoCorner.swap
+#print axioms Quadrisecants.Fiber.NoCorner.cut
+#print axioms Quadrisecants.Fiber.Cut.split
+#print axioms Quadrisecants.Fiber.NoCorner.induction
+#print axioms Quadrisecants.Fiber.glue
+#print axioms Quadrisecants.Fiber.NoCorner.section_near
+#print axioms Quadrisecants.Fiber.NoCorner.section_local
+#print axioms Quadrisecants.Trace.Weights.mass_iUnion
+#print axioms Quadrisecants.Trace.Weights.integrate_eq_sum
+#print axioms Quadrisecants.Trace.Weights.integrate_factor
+#print axioms Quadrisecants.Trace.Weights.integrate_const
+#print axioms Quadrisecants.Trace.Weights.integrate_add
+#print axioms Quadrisecants.Trace.Weights.integrate_add_of_eq
+#print axioms Quadrisecants.Trace.Weights.integrate_map
+#print axioms Quadrisecants.Trace.Weights.integrate_smul
+#print axioms Quadrisecants.Spin.Box.closed
+#print axioms Quadrisecants.Spin.Box.maps
+#print axioms Quadrisecants.Spin.Box.cont
+#print axioms Quadrisecants.Spin.Box.compact
+#print axioms Quadrisecants.Spin.Box.contractible
+#print axioms Quadrisecants.Spin.Box.zero
+#print axioms Quadrisecants.Spin.Tile.restrict
+#print axioms Quadrisecants.Spin.Tile.row
+#print axioms Quadrisecants.Spin.Tile.col
+#print axioms Quadrisecants.Spin.Tile.integral
+#print axioms Quadrisecants.Spin.Tile.compose
+#print axioms Quadrisecants.Spin.Tile.extends_zero
+#print axioms Quadrisecants.Spin.Tile.independent
+#print axioms Quadrisecants.Spin.phase_mul
+#print axioms Quadrisecants.Spin.FieldOn.change
+#print axioms Quadrisecants.Spin.FieldOn.comp
+#print axioms Quadrisecants.Spin.increment_split
+#print axioms Quadrisecants.Spin.increment_comp
+#print axioms Quadrisecants.Spin.Surface.Data.integral
+#print axioms Quadrisecants.Spin.Surface.Closed.independent
+#print axioms Quadrisecants.Spin.Surface.Closed.zero
+#print axioms Quadrisecants.Spin.field_exists
+#print axioms Quadrisecants.Trace.IndexValid.empty
+#print axioms Quadrisecants.Trace.IndexValid.univ
+#print axioms Quadrisecants.Trace.IndexValid.union
+#print axioms Quadrisecants.Trace.IndexValid.of_split
+#print axioms Quadrisecants.Trace.IndexValid.represent
+#print axioms Quadrisecants.Trace.IndexValid.represent_disjoint
+#print axioms Quadrisecants.Trace.LocalIndex.mass_eq
+#print axioms Quadrisecants.Trace.LocalIndex.conservedOn
+#print axioms Quadrisecants.Trace.LocalIndex.exists_weights
+#print axioms Quadrisecants.Fiber.full_neighborhood
+#print axioms Quadrisecants.Fiber.origins
+#print axioms Quadrisecants.Fiber.NoCorner.pull
+#print axioms Quadrisecants.Family.Patch.origins
+#print axioms Quadrisecants.PeriodLift.unique
+#print axioms Quadrisecants.PeriodLift.lift
+#print axioms Quadrisecants.PeriodLift.same_periods
+#print axioms Quadrisecants.PeriodLift.change_basepoint
+#print axioms Quadrisecants.Trace.Atlas.descend
+#print axioms Quadrisecants.Family.Patch.transfer
+#print axioms Quadrisecants.Spin.exists_frame
+#print axioms Quadrisecants.Spin.complex_linear
+#print axioms Quadrisecants.Spin.Frame.smul
+#print axioms Quadrisecants.Spin.Frame.dependent
+#print axioms Quadrisecants.Spin.ratio_formula
+#print axioms Quadrisecants.Spin.dot_self_ne_zero
+#print axioms Quadrisecants.Spin.ratio_smul
+#print axioms Quadrisecants.Spin.ratio_unique
+#print axioms Quadrisecants.Spin.existsUnique_smul
+#print axioms Quadrisecants.Spin.ratio_ne_zero
+#print axioms Quadrisecants.Spin.ratio_self
+#print axioms Quadrisecants.Spin.ratio_mul
+#print axioms Quadrisecants.Spin.ratio_inv
+#print axioms Quadrisecants.Spin.ratio_smul_right
+#print axioms Quadrisecants.Spin.ratio_smul_left
+#print axioms Quadrisecants.Spin.dot_cont
+#print axioms Quadrisecants.Spin.ratio_continuous
+#print axioms Quadrisecants.Spin.ratio_continuousOn
+#print axioms Quadrisecants.Spin.ratio_cont
+#print axioms Quadrisecants.Trace.Atlas.choose
+#print axioms Quadrisecants.Trace.Lifts.average
+#print axioms Quadrisecants.Trace.Origin.average
+#print axioms Quadrisecants.Trace.Atlas.Choices.lifts
+#print axioms Quadrisecants.Trace.Atlas.Choices.origin
+#print axioms Quadrisecants.Trace.compact_fiber
+#print axioms Quadrisecants.Trace.isLocallyConstantOn
+#print axioms Quadrisecants.Trace.Conserved.isLocallyConstant
+#print axioms Quadrisecants.Trace.Conserved.sectionTrace_apply
+#print axioms Quadrisecants.Trace.fiberTrace_map
+#print axioms Quadrisecants.Trace.fiberTrace_lift
+#print axioms Quadrisecants.Trace.Parallel.restrict
+#print axioms Quadrisecants.Trace.mean_lift
+#print axioms Quadrisecants.Trace.mean_affine
+#print axioms Quadrisecants.Trace.parallel_mean
+#print axioms Quadrisecants.Trace.transfer
+#print axioms Quadrisecants.Face.DiskTheorem.wild_family_coords
+#print axioms Quadrisecants.Face.DiskTheorem.wild_patch_coords
