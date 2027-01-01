@@ -109,10 +109,10 @@ theorem bijOn_radial
 
 omit [NormedSpace ℝ E] in
 /-- Closed subsets of the compact domain have closed images. This gives
-relative continuity of the inverse on the entire closed ball. -/
-private theorem continuousOn_inverse {s : Set E} {f : E → E} (hs : IsCompact s)
-    (hc : ContinuousOn f s) (hb : BijOn f s s) :
-    ContinuousOn (Function.invFunOn f s) s := by
+relative continuity of the inverse on the entire image. -/
+theorem continuousOn_inverse {s u : Set E} {f : E → E} (hs : IsCompact s)
+    (hc : ContinuousOn f s) (hb : BijOn f s u) :
+    ContinuousOn (Function.invFunOn f s) u := by
   rw [continuousOn_iff_isClosed]
   intro t ht
   refine ⟨f '' (s ∩ t), ((hs.inter_right ht).image_of_continuousOn

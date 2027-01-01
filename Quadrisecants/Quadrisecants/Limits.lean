@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Limits of successive angular changes
 
-We work on a compact metric ambient space and allow the parameter space
+We work on a complete metric ambient space and allow the parameter space
 to be noncompact.  At each stage a compact family of pairs records gaps
 seen at any earlier stage.  A decreasing bound on consecutive displacements
 reserves enough of every such gap to survive passage to the limit.
@@ -80,15 +80,21 @@ theorem homeomorph_of_limits (H : ℕ → X ≃ₜ X) {f g : X → X}
 
 /-- Uniform continuity of the current inverse gives a forward tolerance
 sufficient for the inverse displacement estimate. -/
-theorem inverse_tolerance [CompactSpace X] (e : X ≃ₜ X) {ε : ℝ} (hε : 0 < ε) :
+theorem inverse_tolerance_of_uniform (e : X ≃ₜ X) (hu : UniformContinuous e.symm) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ d : X ≃ₜ X, (∀ x, dist (e x) (d x) ≤ δ) →
       ∀ x, dist (e.symm x) (d.symm x) ≤ ε := by
   obtain ⟨δ, hδ, hsmall⟩ := Metric.uniformContinuous_iff.mp
-    (CompactSpace.uniformContinuous_of_continuous e.symm.continuous) ε hε
+    hu ε hε
   refine ⟨δ / 2, half_pos hδ, fun d hd x => ?_⟩
   have h := (hd (d.symm x)).trans_lt (half_lt_self hδ)
   rw [d.apply_symm_apply, dist_comm] at h
   simpa using (hsmall h).le
+
+theorem inverse_tolerance [CompactSpace X] (e : X ≃ₜ X) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ d : X ≃ₜ X, (∀ x, dist (e x) (d x) ≤ δ) →
+      ∀ x, dist (e.symm x) (d.symm x) ≤ ε := by
+  exact inverse_tolerance_of_uniform e
+    (CompactSpace.uniformContinuous_of_continuous e.symm.continuous) hε
 
 /-- Joint uniform convergence for geometrically bounded maps and inverses. -/
 theorem homeomorph_limit [CompleteSpace X] (H : ℕ → X ≃ₜ X)
@@ -217,7 +223,7 @@ private theorem exists_history {Z : Type*} (z₀ : Z)
 
 section Construction
 
-variable {S : Type*} [TopologicalSpace T] [CompactSpace X] [CompleteSpace Y]
+variable {S : Type*} [TopologicalSpace T] [CompleteSpace Y]
 
 variable (K : ℕ → Set T) (A : S → T → Y) (H : S → X ≃ₜ X)
   (Good : ℕ → S → Prop) (R : ℕ → S → S → Prop)
@@ -248,9 +254,10 @@ It suffices to realize each prescribed step at an arbitrarily small
 positive scale in forward ambient and angular displacement while retaining
 all distinctions. We choose the scales, including inverse control, and
 obtain a limiting ambient homeomorphism and the exact angular fibers. -/
-theorem infinite_composition (s₀ : S) (h₀ : Good 0 s₀)
+theorem infinite_composition_complete [CompleteSpace X] (s₀ : S) (h₀ : Good 0 s₀)
     (hK : ∀ n, IsCompact (K n)) (hexh : ∀ t, ∀ᶠ n in atTop, t ∈ K n)
     (hc : ∀ n s, Good n s → Continuous (A s))
+    (uc : ∀ n s, Good n s → UniformContinuous (H s).symm)
     (hstep : ∀ n s, Good n s → ∀ ε : ℝ, 0 < ε → ∃ z,
       Good (n + 1) z ∧ R n s z ∧
       (∀ u v, A s u ≠ A s v → A z u ≠ A z v) ∧
@@ -285,7 +292,7 @@ theorem infinite_composition (s₀ : S) (h₀ : Good 0 s₀)
     obtain ⟨d, hd, hgap⟩ := positive_gap K (fun i => A (s i).1) n (hK n) hv.cont hv.stable
     let b := min ((s n).2 / 2) (d / 8)
     have hb : 0 < b := lt_min (half_pos hv.pos) (by positivity)
-    obtain ⟨δ, hδ, hsmall⟩ := inverse_tolerance (H (s n).1) hb
+    obtain ⟨δ, hδ, hsmall⟩ := inverse_tolerance_of_uniform (H (s n).1) (uc n _ hv.good) hb
     obtain ⟨z, good, made, stable, angular, forward⟩ :=
       hstep n (s n).1 hv.good (min b δ) (lt_min hb hδ)
     refine ⟨(z, b), good, made, hb, min_le_left _ _, stable,
@@ -321,6 +328,22 @@ theorem infinite_composition (s₀ : S) (h₀ : Good 0 s₀)
     (fun n => (hrun n).2.angle) (fun n => (hrun n).2.gap)
   exact ⟨fun n => (s n).1, e, f, congrArg Prod.fst hs,
     fun n => ⟨(hrun n).1.good, (hrun n).2.made⟩, he, hi, hf, hu, heq⟩
+
+theorem infinite_composition [CompactSpace X] (s₀ : S) (h₀ : Good 0 s₀)
+    (hK : ∀ n, IsCompact (K n)) (hexh : ∀ t, ∀ᶠ n in atTop, t ∈ K n)
+    (hc : ∀ n s, Good n s → Continuous (A s))
+    (hstep : ∀ n s, Good n s → ∀ ε : ℝ, 0 < ε → ∃ z,
+      Good (n + 1) z ∧ R n s z ∧
+      (∀ u v, A s u ≠ A s v → A z u ≠ A z v) ∧
+      (∀ u, dist (A s u) (A z u) ≤ ε) ∧ (∀ x, dist (H s x) (H z x) ≤ ε)) :
+    ∃ (s : ℕ → S) (e : X ≃ₜ X) (f : T → Y),
+      s 0 = s₀ ∧ (∀ n, Good n (s n) ∧ R n (s n) (s (n + 1))) ∧
+      TendstoUniformly (fun n x => H (s n) x) e atTop ∧
+      TendstoUniformly (fun n x => (H (s n)).symm x) e.symm atTop ∧
+      Continuous f ∧ TendstoUniformly (fun n => A (s n)) f atTop ∧
+      ∀ u v, f u = f v ↔ ∀ n, A (s n) u = A (s n) v := by
+  exact infinite_composition_complete K A H Good R s₀ h₀ hK hexh hc
+    (fun _ s _ => CompactSpace.uniformContinuous_of_continuous (H s).symm.continuous) hstep
 
 end Construction
 

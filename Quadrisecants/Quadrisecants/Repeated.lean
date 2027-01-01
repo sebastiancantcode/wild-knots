@@ -19,9 +19,9 @@ open Quadrisecants.Wild Quadrisecants.Columns
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [Nontrivial E]
 
-theorem flat_origin {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
+theorem flat_ordered {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
     (hc : ContinuousOn γ (Icc (-B) B)) (hi : InjOn γ (Icc (-B) B))
-    (h0 : γ 0 = 0) (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0})) :
+    (h0 : γ 0 = 0) (ha : Prescription.RadialOrder γ B) :
     FlatAt (γ '' Icc (-B) B) 0 := by
   obtain ⟨s,_,hmax⟩ := isCompact_Icc.exists_isMaxOn
     (nonempty_Icc.mpr (show -B ≤ B by linarith)) hc.norm
@@ -31,7 +31,7 @@ theorem flat_origin {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
   have hn (t : ℝ) (ht : t ∈ Icc (-B) B) : ‖γ t‖ < R :=
     ((hmax ht).trans (le_max_right B _)).trans_lt (lt_add_one _)
   obtain ⟨H,_,hend,hset⟩ :=
-    Prescription.prescribe_radius hB hBR hc hi h0 hn ha
+    Prescription.prescribe_ordered hB hBR hc hi h0 hn ha
   obtain ⟨e,hs,_,hz,he⟩ := Regrade.of_fixed_faces hR H
     (fun p h => hend p (.inl h)) (fun p h => hend p (.inr h))
   have hmaps : MapsTo γ (Icc (-B) B) e.source := by
@@ -51,6 +51,12 @@ theorem flat_origin {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
   rw [hp] at he'
   rw [he',Diameter.size (H p).2.property.1 (mem_sphere_zero_iff_norm.mp (H p).1.property)]
   exact hset p t ht hp
+
+theorem flat_origin {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
+    (hc : ContinuousOn γ (Icc (-B) B)) (hi : InjOn γ (Icc (-B) B))
+    (h0 : γ 0 = 0) (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0})) :
+    FlatAt (γ '' Icc (-B) B) 0 := by
+  exact flat_ordered hB hc hi h0 (Prescription.of_angular_inj h0 ha)
 
 theorem flat_of_injOn {B : ℝ} {γ : ℝ → E} (hB : 0 < B)
     (hc : ContinuousOn γ (Icc (-B) B)) (hi : InjOn γ (Icc (-B) B))

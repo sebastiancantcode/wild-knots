@@ -23,6 +23,19 @@ open Quadrisecants
 #check Star.dichotomy
 #check Star.exact_of_finite
 #check Wild.infinite_of_straightening
+#check Branches.feasible_iff
+#check Branches.flat_of_order
+#check Obstruction.strict_link
+#check Obstruction.small_witness
+#check Families.infinite_components
+#check Recurrence.local_alternatives
+#check Families.flat_of_opens
+#check Pipeline.flat_of_patches
+#check Stages.flat_two_phases
+#check Ambient.opening
+#check Patch.open_arc
+#check OpeningData.Paths.realize
+#check Boxes.orderedZeros_small_boxes
 
 #print axioms LineModel.closed_embedding
 #print axioms LineModel.exactly_two
@@ -75,4 +88,97 @@ open Quadrisecants
 #print axioms Wild.shrink_arc
 #print axioms Wild.local_of_straightening
 #print axioms Wild.infinite_of_straightening
+#print axioms Polar.continuousOn_inverse
+#print axioms Prescription.prescribe_ordered
+#print axioms Repeated.flat_ordered
+#print axioms Scale.asymmetric
+#print axioms Branches.reparameterize
+#print axioms Branches.positive_inner
+#print axioms Branches.extend_positive
+#print axioms Barrier.separate
+#print axioms Branches.compact_constraints
+#print axioms Branches.no_conflict
+#print axioms Branches.feasible_iff
+#print axioms Branches.flat_of_order
+#print axioms Branches.wild_order
+#print axioms Obstruction.strict_link
+#print axioms Obstruction.small_witness
+#print axioms Matching.pair_homeomorph
+#print axioms Matching.angular_homeomorph
+#print axioms Matching.radial_order
+#print axioms Matching.limit_mem_component
+#print axioms Fold.classify
+#print axioms Fold.IsFold.closed_homeomorph
+#print axioms Fold.IsFold.simple_arc
+#print axioms Fold.IsFold.disjoint
+#print axioms EndsOfPairs.exceptional_encard_le_four
+#print axioms EndsOfPairs.both_tails
+#print axioms EndsOfPairs.near_origin
+#print axioms CompactPairs.point_or_arc
+#print axioms CompactPairs.locate
+#print axioms CompactPairs.compact_component_cover
+#print axioms Families.visits_of_empty
+#print axioms Families.avoids_origin
+#print axioms Families.avoid_finite
+#print axioms Families.locate
+#print axioms Families.infinite_components
+#print axioms Families.flat_of_opens
+#print axioms Recurrence.recurring
+#print axioms Recurrence.local_alternatives
+#print axioms FoldCover.folds_countable
+#print axioms FoldCover.open_except_bases
+#print axioms FoldCover.reversedFolds_schedule
+#print axioms Schedule.recurrent_schedule
+#print axioms Schedule.compact_schedule
+#print axioms Limits.inverse_tolerance_of_uniform
+#print axioms Limits.infinite_composition_complete
+#print axioms Pipeline.opens_of_steps
+#print axioms Pipeline.flat_of_patches
+#print axioms Pipeline.realize_steps
+#print axioms Stages.compact_phase
+#print axioms Stages.combine
+#print axioms Stages.flat_two_phases
+#print axioms Glue.uniformContinuous_of_fixed_compl
+#print axioms Glue.glue_graph
+#print axioms Glue.of_compact_graph
+#print axioms Cone.compact_region
+#print axioms Cone.unique
+#print axioms Cone.boundary
+#print axioms Sector.compact_graph
+#print axioms Sector.exists_input
+#print axioms Sector.exists_output
+#print axioms Sector.input_unique
+#print axioms Sector.output_unique
+#print axioms Sector.bound
+#print axioms Sector.fixed
+#print axioms Motion.uniform_motion
+#print axioms Ambient.compact_physical
+#print axioms Ambient.unique_projections
+#print axioms Ambient.fixes_frontier
+#print axioms Ambient.extend
+#print axioms Ambient.opening
+#print axioms Patch.direction_eq_iff
+#print axioms Patch.open_arc
+#print axioms Collar.separator_disk
+#print axioms Opening.value_lt_value
+#print axioms Opening.continuousOn_value
+#print axioms Opening.value_eq_iff
+#print axioms Opening.image_punctured_Icc
+#print axioms Clamp.height_extension
+#print axioms Realize.realize
+#print axioms Realize.Realizes.fixes_center
+#print axioms Realize.Realizes.fixes_faces
+#print axioms Realize.Realizes.angular_bounds
+#print axioms OpeningData.Track.admissible
+#print axioms OpeningData.Paths.angular_eq_iff
+#print axioms OpeningData.Paths.split
+#print axioms OpeningData.Paths.realize
+#print axioms Rectangles.exists_thin_rectangles
+#print axioms Rectangles.exists_small_rectangles
+#print axioms Boxes.boxHomeomorph
+#print axioms Boxes.BoxCover.avoids_frontier
+#print axioms Boxes.BoxCover.clearance
+#print axioms Boxes.orderedZeros_boxes
+#print axioms Boxes.orderedZeros_disconnected_of_projection
+#print axioms Boxes.orderedZeros_small_boxes
 

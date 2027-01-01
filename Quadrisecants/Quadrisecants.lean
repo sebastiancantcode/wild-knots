@@ -11,4 +11,16 @@ import Quadrisecants.Projective
 import Quadrisecants.Kernel
 import Quadrisecants.Slides
 import Quadrisecants.Ends
+import Quadrisecants.Families
+import Quadrisecants.CompactPairs
+import Quadrisecants.Collar
+import Quadrisecants.Opening
+import Quadrisecants.Realize
+import Quadrisecants.Boxes
+import Quadrisecants.Scale
+import Quadrisecants.OpeningData
+import Quadrisecants.Pipeline
+import Quadrisecants.Recurrence
+import Quadrisecants.Stages
+import Quadrisecants.Patch
 

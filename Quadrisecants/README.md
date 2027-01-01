@@ -22,6 +22,44 @@ First consider a compact arc parameterized on $[-B,B]$ about $p=0$. If the angul
 * [Diameter](Quadrisecants/Diameter.lean), [Straighten](Quadrisecants/Straighten.lean), [Rays](Quadrisecants/Rays.lean) and [Repeated](Quadrisecants/Repeated.lean) turn this construction into the ambient local-flatness statement `Repeated.flat_of_injOn`. Thus every neighborhood of a nonflat point has a repeated ray. The set of participating noncentral points must be infinite, since shrinking the neighborhood avoids any finite set.
 * Every participating point belongs to either a four-point set through $p$ or a line with precisely the three indicated hits. Finitely many of each would cover only finitely many points. This finishes the count.
 
+## Which repeated rays can obstruct straightening?
+
+Write $s \prec t$ when the images lie on the same open ray and $s$ gives the nearer hit. For a compact arc centered at the origin, ask for a continuous strictly increasing change of time $\theta$ fixing zero, with $|\theta(s)|<|\theta(t)|$ whenever $s\prec t$. [`Branches.feasible_iff`](Quadrisecants/OrderCriterion.lean) gives a complete criterion. There are just two ways it can fail.
+
+* An inversion occurs on one branch, with $st>0$, $s\prec t$ and $|s|>|t|$.
+* Across the two branches there are $a\le b<0<c\le d$ with $a\prec c$ and $d\prec b$. They would force $|\theta(b)|\le |\theta(a)|<|\theta(c)|\le |\theta(d)|<|\theta(b)|$.
+
+The sufficiency proof fixes the negative time scale. [Constraints](Quadrisecants/Constraints.lean) puts upper and lower bounds for the positive time scale into two compact subsets of a square. [Barrier](Quadrisecants/Barrier.lean) constructs a strictly increasing graph separating them by balancing two weighted one-sided distances. [Branches](Quadrisecants/Branches.lean) handles the change of parameter. [`Branches.flat_of_order`](Quadrisecants/OrderCriterion.lean) then applies the radial extension and sphere straightening. This criterion is necessary and sufficient for the specified radial prescription. An arbitrary flat arc may have inversions.
+
+### What if there are only finitely many quadrisecants nearby?
+
+[`Recurrence.local_alternatives`](Quadrisecants/Recurrence.lean) gives a further unconditional result for a nonflat point. In every neighborhood, either there are infinitely many collinear four-point subsets, or there is a centered subarc in that neighborhood containing no such subset and displaying one of two recurring configurations. Consider the space of pairs $(s,t)$ in its open punctured time interval with $s<t$ and equal direction.
+
+1. At arbitrarily small scales there are inversions belonging to compact connected components of this space or to reversed folds.
+2. At arbitrarily small scales there are two pairs $(a,c),(b,d)$ with $a<b<0<c<d$, $a\prec c$ and $d\prec b$. They belong to different compact components and to different supporting lines.
+
+In each alternative **any finite list of components can be avoided**. The components refer to the one fixed arc. A fold pairs $[a,u)$ with $(u,b]$ along a simple angular arc traversed out and back. A reversed fold has the wrong radial order.
+
+The proof uses the bound of two visits per direction. [Matching](Quadrisecants/Matching.lean) shows the partner varies homeomorphically on each component. [EndsOfPairs](Quadrisecants/EndsOfPairs.lean) bounds the number of components reaching the four parameter ends by four. If a single component accumulated at $(0,0)$ it would pair both entire short tails with constant radial order. [Obstruction](Quadrisecants/Obstruction.lean) and [Families](Quadrisecants/Families.lean) rule this out at a nonflat point. Away from the ends [Fold](Quadrisecants/Fold.lean) classifies all noncompact components as folds. These facts give the two alternatives above.
+
+### From a finite change to an infinite construction
+
+[`Pipeline.flat_of_patches`](Quadrisecants/Pipeline.lean) is **conditional**. For each compact component one must supply a relatively open patch containing it, and each reversed fold must also be treated. From every permitted state, one must be able to separate the requested patch or fold on the tracked subarc, with arbitrarily small angular and ambient displacement. The new state must preserve radii, keep all previously distinct directions distinct and have uniformly continuous ambient inverse. An identity state is required. No bound on the number of contacts in a patch is imposed.
+
+[CompactPairs](Quadrisecants/CompactPairs.lean), [FoldCover](Quadrisecants/FoldCover.lean) and [Schedule](Quadrisecants/Schedule.lean) give the countability results. [Limits](Quadrisecants/Limits.lean) controls inverse convergence and protects every previously separated pair, even on the punctured interval. The limit is an ambient homeomorphism. The surviving pairs cannot violate the radial order criterion near the center.
+
+[`Stages.flat_two_phases`](Quadrisecants/Stages.lean) separates the work into two successive constructions. During the compact phase the finite states must preserve every original noncompact pair on the tracked arc. The theorem proves that the limit retains exactly these pairs. On a smaller arc a different system of moves can now process each reversed fold once. The fold hypothesis is imposed only after the first limit.
+
+### What a single chart achieves
+
+[Collar](Quadrisecants/Collar.lean) proves a disk restriction statement given a suitable parametrization. [Opening](Quadrisecants/Opening.lean), [Clamp](Quadrisecants/Clamp.lean), [Realize](Quadrisecants/Realize.lean) and [OpeningData](Quadrisecants/OpeningData.lean) give a splitting formula and homeomorphism in box coordinates under explicit sidedness, embedding and continuity hypotheses.
+
+[`Patch.open_arc`](Quadrisecants/Patch.lean) takes a spherical chart and compact path data covering all noncentral visits to that chart on a centered subarc. For every positive displacement bound it produces an ambient homeomorphism preserving radii and meeting the bound in both position and direction. The new ray pairs equal the old ones minus exactly the contacts assigned opposite sides.
+
+The key to the ambient extension is a compact graph. [Sector](Quadrisecants/Sector.lean) relates old and new angular heights using their products with the radius. [Cone](Quadrisecants/Cone.lean) and [Ambient](Quadrisecants/Ambient.lean) take this graph into physical coordinates. At radius zero the entire angular ambiguity collapses to one pair of origins. [Glue](Quadrisecants/Glue.lean) extends by the identity across the sector boundary. [Motion](Quadrisecants/Motion.lean) gives simultaneous control of angular and physical displacement.
+
+**Remaining geometric work.** Supply the charts and the side assignments, transport charts through earlier openings, and handle the vanishing width at a fold tip. In particular, the chart hypotheses in `Patch.open_arc` have yet to be derived for the required patches from the degree assumptions. The conditional stages theorem leaves this work explicit.
+
 ## Reproduce
 
 Run from the directory containing this README. The local toolchain file selects Lean 4.36.0. Mathlib is pinned by commit in the Lake configuration.
@@ -70,7 +108,7 @@ The other modules below address separate steps. They do not supply that input.
 
 | Files | Checked implication | Missing input or further step |
 | --- | --- | --- |
-| [Limits](Quadrisecants/Limits.lean) | Select tolerances and take the limit of successive changes, with protection against new angular coincidences | Construct arbitrarily small changes for the prescribed contacts |
+| [Rectangles](Quadrisecants/Rectangles.lean), [Boxes](Quadrisecants/Boxes.lean) | Enclose the ordered zeros in finitely many boxes with uniform boundary clearance. Total disconnectedness allows arbitrarily small subordinate boxes | Derive nonzero degree on a suitable box |
 | [Angular](Quadrisecants/Angular.lean) | Without four hits, angular fibers have at most two points. The ordered coincidence graph straightens by a shear | Extract a nonzero-degree family when straightening fails |
 | [Columns](Quadrisecants/Columns.lean), [Secant](Quadrisecants/Secant.lean) | Ordered remote arcs give one-hit boxes with continuous graph and clear caps. Two deformations preserve the zero conditions | Degree, selection of a disk, and local-coefficient transfer |
 | [Slides](Quadrisecants/Slides.lean) | Construct opposite slides and nullhomotopies under the column and cap assumptions | Use them to lift linking classes by excision and transfer |

@@ -2,7 +2,7 @@ import Quadrisecants.Height
 import Quadrisecants.Regrade
 
 /-!
-# Prescribing the radius on an arc with injective angular projection
+# Prescribing the radius on an arc in the order along each ray
 
 The polar cylinder keeps every direction over the center. The prescription
 is a closed relation obtained by projecting out the compact arc parameter.
@@ -73,9 +73,26 @@ private lemma entry_unique (hi : InjOn γ (Icc (-B) B))
   · exact (nr ht et hp).elim
   · exact eu.trans ev.symm
 
+/-- The target radius |t| respects the old strict order on each ray.
+Opposite rays impose no comparison. -/
+def RadialOrder (γ : ℝ → E) (B : ℝ) : Prop :=
+  ∀ s ∈ Icc (-B) B, ∀ t ∈ Icc (-B) B, 0 < ‖γ s‖ → ‖γ s‖ < ‖γ t‖ →
+    ‖γ s‖⁻¹ • γ s = ‖γ t‖⁻¹ • γ t → |s| < |t|
+
+lemma of_angular_inj (h0 : γ 0 = 0)
+    (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0})) :
+    RadialOrder γ B := by
+  intro s hs t ht hpos hlt he
+  have hs0 : s ≠ 0 := by rintro rfl; simp [h0] at hpos
+  have ht0 : t ≠ 0 := by
+    intro et
+    have h := hpos.trans hlt
+    simp [et,h0] at h
+  exact False.elim (hlt.ne (congrArg (fun r => ‖γ r‖) (ha ⟨hs,hs0⟩ ⟨ht,ht0⟩ he)))
+
 private lemma entry_strict (hB : 0 < B) (hBR : B < R)
     (hi : InjOn γ (Icc (-B) B)) (h0 : γ 0 = 0)
-    (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0}))
+    (ha : RadialOrder γ B)
     {p q : Cylinder E R} {u v : Segment 0 R} (hu : Entry γ B p u) (hv : Entry γ B q v)
     (hpq : p.1 = q.1) (hr : p.2 < q.2) : u < v := by
   change (p.2 : ℝ) < (q.2 : ℝ) at hr
@@ -95,26 +112,20 @@ private lemma entry_strict (hB : 0 < B) (hBR : B < R)
           rw [← es, point, ← h, zero_smul, h0]
         rw [he, abs_zero]
         exact abs_pos.mpr ht0
-      · have hs0 : s ≠ 0 := by
-          intro he
-          rw [← norm_point, es, he, h0, norm_zero] at h
-          exact h.false
-        have he : s = t := by
-          apply ha ⟨hs,hs0⟩ ⟨ht,ht0⟩
-          change ‖γ s‖⁻¹ • γ s = ‖γ t‖⁻¹ • γ t
-          rw [← es, ← et, direction_point h, direction_point hq, hpq]
-        rw [← norm_point p, ← norm_point q, es, et, he] at hr
-        exact hr.false.elim
+      · apply ha s hs t ht
+        · rwa [← es, norm_point]
+        · rwa [← es, ← et, norm_point, norm_point]
+        · rw [← es, ← et, direction_point h, direction_point hq, hpq]
     · rw [ev]
       exact (abs_le.mpr hs).trans_lt hBR
   · exact ((hr.trans_le q.2.property.2).ne hpr).elim
 
 /-- Change radii on the whole cylinder. Every polar representative of an
 arc point acquires the desired radius, including every representative of zero. -/
-theorem prescribe_radius [FiniteDimensional ℝ E] (hB : 0 < B) (hBR : B < R)
+theorem prescribe_ordered [FiniteDimensional ℝ E] (hB : 0 < B) (hBR : B < R)
     (hc : ContinuousOn γ (Icc (-B) B)) (hi : InjOn γ (Icc (-B) B))
     (h0 : γ 0 = 0) (hn : ∀ t ∈ Icc (-B) B, ‖γ t‖ < R)
-    (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0})) :
+    (ha : RadialOrder γ B) :
     ∃ H : Cylinder E R ≃ₜ Cylinder E R,
       (∀ p, (H p).1 = p.1) ∧
       (∀ p, (p.2 : ℝ) = 0 ∨ (p.2 : ℝ) = R → H p = p) ∧
@@ -159,5 +170,15 @@ theorem prescribe_radius [FiniteDimensional ℝ E] (hB : 0 < B) (hBR : B < R)
   · intro p t ht he
     let u : Segment 0 R := ⟨|t|,abs_nonneg _, (abs_le.mpr ht).trans hBR.le⟩
     rw [act p u (.inl ⟨t,ht,he,rfl⟩)]
+
+theorem prescribe_radius [FiniteDimensional ℝ E] (hB : 0 < B) (hBR : B < R)
+    (hc : ContinuousOn γ (Icc (-B) B)) (hi : InjOn γ (Icc (-B) B))
+    (h0 : γ 0 = 0) (hn : ∀ t ∈ Icc (-B) B, ‖γ t‖ < R)
+    (ha : InjOn (fun t => ‖γ t‖⁻¹ • γ t) (Icc (-B) B \ {0})) :
+    ∃ H : Cylinder E R ≃ₜ Cylinder E R,
+      (∀ p, (H p).1 = p.1) ∧
+      (∀ p, (p.2 : ℝ) = 0 ∨ (p.2 : ℝ) = R → H p = p) ∧
+      ∀ p, ∀ t ∈ Icc (-B) B, (p.2 : ℝ) • (p.1 : E) = γ t → ((H p).2 : ℝ) = |t| := by
+  exact prescribe_ordered hB hBR hc hi h0 hn (of_angular_inj h0 ha)
 
 end Quadrisecants.Prescription
